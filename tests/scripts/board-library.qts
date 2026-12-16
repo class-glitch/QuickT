@@ -1,0 +1,154 @@
+# Seed from tests/fixtures/board-library, placing legacy.png in refs/.
+wait 5
+key Ctrl+3
+expect board_view Canvas
+expect refs 1
+expect prompt_refs 1
+click 42 73
+expect board_view Grid
+expect board_order 42
+click 230 155
+expect board_focus 42
+click 107 73
+expect board_view Carousel
+expect board_focus 42
+click 182 73
+expect board_view Canvas
+expect board_focus 42
+expect board_camera 20,30,0.9
+# Rename and tag the legacy item without changing its image, notes or prompt attachment.
+click 42 73
+expect board_view Grid
+expect board_focus 42
+click 1014 221
+key Ctrl+A
+type Zeta Button
+click 1043 284
+type controller, primary
+click 979 320
+expect-contains selected_ref Zeta Button
+expect prompt_refs 1
+click 1001 123
+expect board_pinned 42
+expect prompt_refs 1
+click 53 276
+type Games
+key Enter
+expect board_scope Games
+expect board_order
+click 65 276
+type UI
+key Enter
+expect board_scope Games / UI
+expect board_order
+click 59 300
+key Ctrl+A
+type Interface
+key Enter
+expect board_scope Games / Interface
+click 60 299
+key Ctrl+A
+type UI
+key Enter
+expect board_scope Games / UI
+click 58 122
+click 1093 385
+wait 8
+click 1003 498
+click 47 344
+expect board_scope Games / UI
+expect board_order 42
+drop tests/fixtures/ref.png
+wait-until busy 0 5000
+expect refs 2
+expect board_order 73,42
+expect board_focus 73
+click 991 222
+key Ctrl+A
+type Zulu Button
+click 979 320
+expect-contains selected_ref Zulu Button
+# A moved legacy item and a new drop are both found through the ancestor name.
+key Ctrl+F
+type games
+expect board_order 73,42
+key Escape
+key Escape
+click 504 67
+wait 8
+key Escape
+expect board_focus 73
+click 504 67
+wait 8
+click 492 151
+expect board_order 42,73
+click 49 332
+expect board_scope Games
+expect board_order
+click 47 370
+expect board_scope Games / UI
+expect board_order 42,73
+key Ctrl+F
+type CONTROLLER
+expect board_order 42
+expect board_focus 73
+key Left
+expect board_focus 73
+expect board_query CONTROLLER
+key Escape
+key Delete
+expect refs 2
+expect board_focus 73
+key Escape
+key Left
+expect board_focus 42
+expect board_recent 42
+shot populated-grid
+key Ctrl+F
+key Shift+Tab
+key Shift+Tab
+key Enter
+expect board_view Carousel
+expect board_focus 42
+key Right
+expect board_focus 73
+key Left
+expect board_focus 42
+shot populated-carousel
+click 46 196
+expect board_scope Recent
+expect board_order 42,73
+key Right
+expect board_focus 73
+expect board_recent 73,42
+key Left
+expect board_focus 42
+click 45 160
+expect board_scope Pinned
+expect board_order 42
+expect board_focus 42
+expect board_pinned 42
+expect-contains compiled Compact spacing
+resize 760 520
+wait-until window_size 760x520 5000
+shot minimum-carousel
+click 51 122
+key Right
+expect board_focus 73
+wait 20
+shot minimum-carousel-scrolled
+click 47 159
+key Left
+expect board_focus 42
+move 680 410
+scroll 0 -480
+wait 20
+shot minimum-inspector-end
+key F1
+expect overlay help
+shot minimum-keyboard
+move 651 405
+scroll 0 -2000
+wait 30
+shot minimum-keyboard-end
+expect board_camera 20,30,0.9

@@ -1,0 +1,15 @@
+# A freshly pasted image is stored as a real file and copied back as image pixels.
+wait 5
+key Ctrl+3
+expect board_view Grid
+paste-image tests/fixtures/ref.png
+wait 10
+wait-until busy 0 5000
+expect refs 1
+expect board_focus 1
+sleep 400
+key Ctrl+C
+sleep 350
+expect toast Reference image copied
+say clipboard-ready
+sleep 1000

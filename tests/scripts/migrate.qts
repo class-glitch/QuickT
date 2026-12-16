@@ -1,0 +1,8 @@
+# An old brief.json (pre-Prompt Architect) becomes the first draft; the old file stays untouched
+wait 5
+expect drafts 1
+expect brief_title Old shop brief
+expect template Notebook brief (O·I·C·V)
+expect-contains sections Observation*
+expect-contains compiled Buttons look identical.
+expect-contains toast Prompt Architect

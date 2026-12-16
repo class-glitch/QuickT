@@ -1,0 +1,24 @@
+# Documentation screenshot helper: a fresh library with two titled references.
+wait 5
+key Ctrl+3
+expect board_view Grid
+drop tests/fixtures/board-library/legacy.png
+wait-until busy 0 3000
+wait 5
+click 1014 221
+key Ctrl+A
+type Upgrade panel
+click 979 320
+wait 5
+drop tests/fixtures/ref.png
+wait-until busy 0 3000
+wait 5
+click 1014 221
+key Ctrl+A
+type Button feedback
+click 979 320
+wait 5
+shot board
+click 107 73
+wait 8
+shot board-carousel

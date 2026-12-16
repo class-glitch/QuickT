@@ -1,0 +1,20 @@
+# Phase 1: create state, then quit (autosave + exit save)
+wait 5
+key Ctrl+2
+key D
+drag 300 300 500 360 16 30
+key R
+drag 600 200 760 320
+expect shapes 2
+key Ctrl+4
+wait 2
+key Enter
+wait 2
+click 300 70
+type Persisted brief
+key Escape
+key Ctrl+3
+paste-image tests/fixtures/ref.png
+wait 4
+wait-until busy 0 5000
+expect refs 1

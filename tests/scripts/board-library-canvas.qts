@@ -1,0 +1,24 @@
+# Run with an isolated legacy fixture to verify the original Canvas workflow.
+wait 5
+key Ctrl+3
+expect board_view Canvas
+click 184 245
+expect board_focus 42
+key Enter
+key Ctrl+A
+type Canvas note survives
+key Tab
+key Ctrl+A
+type Avoid glare
+key Escape
+expect-contains selected_ref Canvas note survives|Avoid glare|true
+key Ctrl+B
+expect prompt_refs 0
+key Ctrl+B
+expect prompt_refs 1
+key G
+expect-not board_camera 20,30,0.9
+key Delete
+expect refs 0
+key Ctrl+Z
+expect refs 1

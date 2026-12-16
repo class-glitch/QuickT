@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=QuickT
+GenericName=Prompt & Sketch Companion
+Comment=Find the right words, sketch the idea, collect references and write precise prompts for AI agents
+Exec=@BIN@
+Icon=quickt
+Terminal=false
+Categories=Graphics;Development;Utility;
+Keywords=prompt;sketch;reference;moodboard;glossary;ai;brief;
+StartupWMClass=quickt

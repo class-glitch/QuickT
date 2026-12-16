@@ -1,0 +1,125 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 986 >>
+stream
+BT
+/F2 10 Tf
+1 0 0 1 56 744 Tm
+(Design glossary) Tj
+/F1 10 Tf
+1 0 0 1 56 729 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 714 Tm
+(Quill lattice: A grid that) Tj
+/F1 10 Tf
+1 0 0 1 56 699 Tm
+(    aligns pen strokes.) Tj
+/F1 10 Tf
+1 0 0 1 56 684 Tm
+(Example: Align each stroke to a grid point.) Tj
+/F1 10 Tf
+1 0 0 1 56 669 Tm
+(Category: Drawing) Tj
+/F1 10 Tf
+1 0 0 1 56 654 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 639 Tm
+(- Spline anchor - A point that) Tj
+/F1 10 Tf
+1 0 0 1 56 624 Tm
+(    fixes the position of a curve.) Tj
+/F1 10 Tf
+1 0 0 1 56 609 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 594 Tm
+(Inkwell) Tj
+/F1 10 Tf
+1 0 0 1 56 579 Tm
+(    A reservoir that feeds a brush.) Tj
+/F1 10 Tf
+1 0 0 1 56 564 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 549 Tm
+(Motion) Tj
+/F1 10 Tf
+1 0 0 1 56 534 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 519 Tm
+(Easing curve is a function that controls acceleration.) Tj
+/F1 10 Tf
+1 0 0 1 56 504 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 489 Tm
+(Stagger is a method of starting related animations at slightly different times.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 405 >>
+stream
+BT
+/F1 10 Tf
+1 0 0 1 56 744 Tm
+(Gear ratio) Tj
+/F1 10 Tf
+1 0 0 1 56 729 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 714 Tm
+(A gear ratio is the relationship between the teeth of two gears.) Tj
+/F1 10 Tf
+1 0 0 1 56 699 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 684 Tm
+(Paper guide: Aligns the paper.    Job status: Active) Tj
+/F1 10 Tf
+1 0 0 1 56 669 Tm
+() Tj
+/F1 10 Tf
+1 0 0 1 56 654 Tm
+(Roller: A cylinder that feeds paper.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000001363 00000 n 
+0000001499 00000 n 
+0000001955 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2091
+%%EOF

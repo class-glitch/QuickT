@@ -1,0 +1,7 @@
+target/
+.gg/
+*.tmp
+/shots/
+__pycache__/
+*.pyc
+/docs/release-readiness.html

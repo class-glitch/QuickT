@@ -1,0 +1,19 @@
+# Real clipboard round trip: sketch → Copy PNG → system clipboard → Board paste
+wait 5
+key Ctrl+2
+key R
+drag 400 250 640 420
+key T
+click 420 280
+type Clipboard!
+key Ctrl+Enter
+key Ctrl+Shift+I
+expect-contains toast Sketch copied as PNG
+sleep 600
+key Ctrl+3
+request-paste
+wait 10
+wait-until busy 0 5000
+expect refs 1
+expect-contains selected_ref Pasted image
+shot 40-pasted-from-clipboard

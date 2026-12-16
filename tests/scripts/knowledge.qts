@@ -1,0 +1,42 @@
+# Knowledge: bundled cited references work offline, updates only queue real changes,
+# review queue → accept/reject → cited reference shown
+wait 5
+type affordance
+wait 4
+expect top Affordance
+expect-not reference none
+shot 09-bundled-reference
+key Ctrl+A
+network on
+key Ctrl+U
+expect overlay updates
+key Ctrl+R
+wait-until updating true 3000
+wait-until updating false 90000
+expect-lt pending 30
+shot 10-only-changes-queued
+say simulate an out-of-date bundle so every source becomes a proposal
+forget-bundled
+key Ctrl+R
+wait-until updating true 3000
+shot 10b-updates-progress
+wait-until updating false 90000
+expect-gt pending 100
+shot 11-updates-review
+key A
+expect accepted 1
+key X
+key Shift+A
+expect pending 0
+key Escape
+expect overlay none
+type affordance
+wait 4
+expect top Affordance
+shot 12-reference-cited
+key Ctrl+A
+type fitts
+wait 3
+expect top Fitts's law
+key Ctrl+Enter
+wait 30

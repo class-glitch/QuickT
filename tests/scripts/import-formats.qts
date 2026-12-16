@@ -1,0 +1,20 @@
+# Diverse Markdown import: headings, definition list, bullets, table, prose, duplicates.
+wait 5
+drop tests/fixtures/markdown-formats.md
+wait-until overlay import 3000
+wait-until import_preview 9 3000
+expect-contains import_summary 4 ready · 2 duplicates · 1 ambiguous · 2 to review · 1 unrecognized · 0 excluded
+shot 60-import-review
+key Ctrl+Enter
+wait 2
+expect-contains toast 4 imported · 2 duplicates · 1 ambiguous · 2 to review · 1 unrecognized · 0 excluded
+expect top Quill lattice
+expect user_terms Quill lattice,Brush taper,Inkwell,Spline anchor
+expect term_definition A grid that aligns pen strokes.
+expect term_category Drawing
+expect-contains term_source markdown-formats.md
+key Ctrl+A
+type Easing curve
+wait 3
+expect top Easing
+expect-not user_terms Quill lattice,Brush taper,Inkwell,Spline anchor,Tone map

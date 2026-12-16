@@ -1,0 +1,35 @@
+# Seed from tests/fixtures/board-library, placing legacy.png in refs/.
+wait 5
+key Ctrl+3
+expect board_view Canvas
+expect refs 1
+expect prompt_refs 1
+click 42 73
+expect board_view Grid
+expect board_order 42
+click 230 155
+expect board_focus 42
+click 107 73
+expect board_view Carousel
+expect board_focus 42
+click 182 73
+expect board_view Canvas
+expect board_focus 42
+expect board_camera 20,30,0.9
+click 42 73
+key Ctrl+F
+type ORIGINAL BUTTON
+expect board_query ORIGINAL BUTTON
+expect board_order 42
+key Left
+expect board_focus 42
+key Ctrl+A
+key Ctrl+C
+expect-lacks toast Reference image copied
+key Escape
+expect board_query ORIGINAL BUTTON
+key Ctrl+C
+sleep 350
+expect toast Reference image copied
+say clipboard-ready
+sleep 1000

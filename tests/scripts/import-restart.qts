@@ -1,0 +1,12 @@
+wait 5
+type Quill lattice
+expect top Quill lattice
+expect-contains term_source terminology.md
+expect term_definition A grid that aligns pen strokes.
+expect term_example Align each stroke to a grid point.
+expect term_category Drawing
+key Ctrl+A
+type Spline anchor
+expect top Spline anchor
+expect term_definition A point that fixes the position of a spline.
+expect term_category Drawing

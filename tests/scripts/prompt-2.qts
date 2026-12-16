@@ -1,0 +1,28 @@
+# Prompt Architect phase 2: drafts and view survive a restart
+wait 5
+expect mode Prompt
+expect drafts 2
+expect prompt_view Structure
+expect-contains sections Constraints*
+expect custom_templates Settings layout
+say typing right after a restart lands in the editor
+type Resumed-
+wait 2
+expect-contains compiled Resumed-
+say Lookup and back: no keystrokes lost on either side
+key Ctrl+1
+type quick
+wait 2
+expect query quick
+key Ctrl+4
+type Again-
+wait 2
+expect-contains compiled Again-
+key Ctrl+O
+key Down
+key Enter
+wait 2
+expect template UI/UX improvement
+expect-contains sections Acceptance criteria*
+expect-not pinned 
+shot 50-resumed

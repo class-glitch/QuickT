@@ -1,0 +1,63 @@
+# Sketch editing: create, select, move, resize, style, picker, eraser, duplicate, undo/redo, zoom, config reload
+wait 5
+key Ctrl+2
+expect tool Draw
+key R
+key 3
+drag 400 250 600 400
+expect shapes 1
+expect first_shape Rect c2 s1 f0 -190,-133
+key V
+click 400 320
+expect sel_count 1
+drag 500 250 560 300
+expect-contains first_shape Rect c2 s1 f0 -130,-83
+key F
+expect-contains first_shape f1
+key CloseBracket
+expect-contains first_shape s2
+key 6
+expect-contains first_shape c5
+key Ctrl+D
+expect shapes 2
+key Ctrl+Z
+expect shapes 1
+key Ctrl+Shift+Z
+expect shapes 2
+click 680 470
+key Delete
+expect shapes 1
+key O
+drag 700 450 800 550
+key I
+click 750 450
+expect color 5
+expect tool Ellipse
+key E
+drag 690 500 810 500
+expect shapes 1
+key Ctrl+Z
+expect shapes 2
+key V
+click 560 300
+drag 666 456 766 556
+shot 30-resized
+expect-contains bounds -130,-83,
+expect rect_size 306x256
+key Shift+1
+key Ctrl+Equals
+scroll 0 -120
+shot 31-zoomed
+config-append "tool.draw" = "S"
+expect keys_draw S
+key S
+expect tool Draw
+key Ctrl+Shift+Backspace
+expect shapes 0
+key Ctrl+Z
+expect shapes 2
+say stress
+stress-sketch 2000
+key Shift+1
+wait 60
+shot 32-stress

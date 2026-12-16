@@ -1,0 +1,37 @@
+wait 5
+drop tests/fixtures/terminology.md
+wait-until overlay import 3000
+wait-until import_preview 4 3000
+key Ctrl+Enter
+expect-contains toast 2 imported · 1 duplicates · 1 ambiguous · 0 to review · 2 unrecognized · 0 excluded
+expect top Quill lattice
+expect term_definition A grid that aligns pen strokes.
+drop tests/fixtures/terminology.md
+wait-until import_preview 4 3000
+key Ctrl+Enter
+expect-contains toast 0 imported · 4 duplicates · 0 ambiguous · 0 to review · 2 unrecognized · 0 excluded
+drop tests/fixtures/terminology.pdf
+wait-until import_preview 1 3000
+key Ctrl+Enter
+expect-contains toast 1 imported · 0 duplicates · 0 ambiguous · 0 to review · 0 unrecognized · 0 excluded
+expect top Spline anchor
+expect term_example Drag an anchor to reshape the curve.
+expect-contains term_source terminology.pdf — p. 1
+drop tests/fixtures/ref.png
+wait 15
+expect-contains import_error Unsupported file type
+key Escape
+expect overlay none
+drop tests/fixtures/terminology.pdf
+wait-until import_preview 1 3000
+click 303 253
+key Ctrl+Enter
+expect-contains toast 0 imported · 0 duplicates · 0 ambiguous · 0 to review · 0 unrecognized · 1 excluded
+drop tests/fixtures/terminology.pdf
+wait-until import_preview 1 3000
+click 430 310
+key Ctrl+A
+paste-text Revised spline anchor
+key Ctrl+Enter
+expect-contains toast 1 imported · 0 duplicates
+expect top Revised spline anchor

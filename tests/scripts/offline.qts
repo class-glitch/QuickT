@@ -1,0 +1,11 @@
+# Updates with no network: app stays fully usable, cached knowledge kept
+network on
+wait 5
+key Ctrl+U
+key Ctrl+R
+wait-until updating false 30000
+expect-contains update_note offline
+key Escape
+type affordance
+wait 3
+expect top Affordance

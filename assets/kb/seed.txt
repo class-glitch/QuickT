@@ -1,0 +1,261 @@
+# QuickT seed knowledge base. One entry per line:
+# Name | aliases (comma) | Category | Definition | Say it like (example phrasing) | Wikipedia title (or -) | Source (N<page> = Field Notebook page, C = QuickT curated)
+# --- Notebook: visual vocabulary (p.3)
+Visual hierarchy | hierarchy, emphasis order, where to look first, what stands out, reading order, everything looks equally important | Visual | The order in which the eye notices information. | Make the price the first thing the eye lands on; demote the secondary stats. | Visual hierarchy | N3
+Information density | density, data density, cramped, too much on screen, too sparse, crowded | Layout | How much information appears in a given space. | Lower the information density: fewer rows, more breathing room. | - | N3
+Affordance | perceived affordance, looks clickable, looks draggable, how do I know I can click it | Interaction | A property that suggests how something can be used. | The card has no affordance for dragging; make it look grabbable. | Affordance | N3
+Signifier | cue, visual cue, no hint, can't tell it's interactive | Interaction | A visible cue, such as a button label, that communicates an action. | Add a signifier that the row expands — a chevron on the right. | - | N3
+Typography | type, typesetting, fonts look off, text styling | Type | The typeface, size, weight, spacing and arrangement of text. | Tighten the typography: one family, two weights, consistent sizes. | Typography | N3
+Design tokens | tokens, design variables | Visual | Reusable values for color, spacing, typography and other styling. | Move hard-coded colors into design tokens so the theme stays consistent. | - | N3
+Diegetic UI | diegetic interface, in-world UI | Game | An interface that exists within the fictional game world. | Show ammo on the gun itself as diegetic UI instead of a HUD counter. | Diegesis | N3
+Skeuomorphism | skeuomorphic | Visual | Design that borrows features of familiar physical objects. | Keep it flat — no skeuomorphic leather or stitching. | Skeuomorph | N3
+Microinteraction | micro-interaction, microinteractions, little animation on click, small feedback | Motion | Small, purposeful feedback for a single action, such as a hover or purchase response. | Add a microinteraction when an item is saved: a quick check and fade. | - | N3
+Juiciness | juice, juicy, game juice, satisfying feedback, feels good to click, impactful | Motion | Satisfying audiovisual feedback that reinforces actions — squash, particles, sound, shake. | Make buying juicier: coin burst, a punchy sound and a short scale bounce. | - | N3
+Art direction | visual direction, art style, overall look, visual style, vibe | Visual | The cohesive visual language and creative identity of a product. | Keep the art direction consistent: industrial, muted, one warm accent. | Art director | N3
+Visual parity | parity, pixel parity | Method | A target of comparable appearance to an agreed visual reference. | Aim for visual parity with reference A in spacing and type, not colors. | - | N3
+# --- Notebook: methods (p.1–2, 4–9)
+O–I–C–V | OICV, observation intent change verification, feedback method | Method | Turn a feeling into a spec: Observation (what is happening), Intent (what should be felt or achieved), Change (what should change), Verification (how success is confirmed). | Observation: the panel gives equal weight to every action. Intent: … Change: … Verification: … | - | N2
+Observation | observe | Method | What is visible or happening now, described without vague judgment. | Observation: all five buttons share the same size and color. | - | N2
+Intent | design intent, goal | Method | What the user or player should feel or accomplish. | Intent: the player should feel the upgrade was a big, earned moment. | - | N2
+Verification | acceptance check, verify | Method | What can be observed, tested or compared to confirm success. | Verify it with a runtime screenshot and one real purchase. | - | N2
+Discovery step | discover, discovery phase | Method | Exploring the experience, references and unresolved decisions before implementation. | Before building, run a discovery step: list open decisions and 3 references. | - | N1
+Builder–reviewer loop | two-agent loop, builder reviewer | Agentic | One agent implements and tests; a fresh agent evaluates the result against the same target and evidence. | Use a builder–reviewer loop with a fixed rubric and runtime screenshots. | - | N1
+Reference board | moodboard, mood board, reference sheet | Method | A collection of 3–5 annotated examples showing what to borrow and what to avoid. | Here is my reference board: borrow the spacing of A, the toolbar of B. | Mood board | N4
+Reference rule | annotate references | Method | Collect 3–5 examples and annotate what to borrow and avoid; a screenshot without explanation leaves the agent guessing. | Borrow: the bottom toolbar. Avoid: its rounded pastel styling. | - | N4
+Prototype | prototyping, throwaway prototype | Method | A question you can play: a small experiment to discover the experience you want. | Make three tiny prototypes of the upgrade screen so I can compare feel. | Prototype | N5
+Grayboxing | greyboxing, blockout, blocking out, graybox, placeholder shapes, test layout without art | Game | Testing movement, interaction and layout using basic geometry before art. | Graybox the room first — plain boxes, no textures. | - | N6
+Core loop | gameplay loop, compulsion loop | Game | The recurring sequence of player actions and rewards. | Core loop: buy compute → train model → sell → upgrade. | Gameplay loop | N6
+Vertical slice | slice | Game | A small, representative section built at the intended final quality. | Build a vertical slice: one room, one purchase, final-quality polish. | Vertical slice | N6
+Progression | progression system | Game | How new abilities, rewards or decisions emerge over time. | Progression feels flat after minute 3; add a new decision every 2 minutes. | - | N6
+Game feel | feel, kinaesthetics, controls feel floaty, feels sluggish, responsive controls | Game | How controls, animation, sound and feedback make play feel. | The jump has weak game feel: add anticipation and a landing squash. | Game feel | N6
+Economy balancing | balancing, game economy | Game | Tuning costs, rewards and pacing to produce meaningful choices. | Rebalance the economy so the second upgrade takes about 90 seconds. | Game balance | N6
+Debug panel | dev panel, tuning panel, debug menu | Game | A developer-only panel to tune values like costs and timings without code changes. | Add a debug panel with sliders for cost and training time. | - | N6
+Component playground | storybook, component gallery | Visual | A page that shows every component in its hover, pressed, focus and disabled states. | Add a component playground showing every button state side by side. | - | N6
+Evaluation rubric | rubric, scoring rubric | Agentic | Weighted criteria a reviewer scores against: functionality, experience, visuals, reliability, performance, originality. | Score it with the rubric: functionality 25%, experience 25%, visuals 20%… | Rubric | N7
+Stopping rule | stop condition, definition of done, good enough, when to stop, stop polishing | Agentic | Treat 10/10 as practical completion; stop when remaining changes are low-value, speculative or risky. | Apply the stopping rule — no more polish unless a defect blocks use. | - | N7
+Diminishing returns | marginal returns, not worth more effort, barely improving | Method | Each additional iteration creates less value than the previous one. | We're in diminishing returns; ship it and note the remaining nits. | Diminishing returns | N7
+Negative returns | regression risk | Method | Further changes that make the result worse than before. | Stop here — more tweaks risk negative returns. | - | N7
+Opportunity cost | | Method | Value lost by spending effort on one thing instead of another. | Polishing this panel has a high opportunity cost; fix onboarding instead. | Opportunity cost | N7
+Fresh evaluator | independent reviewer, second opinion agent | Agentic | A new agent that independently assesses the result against the same brief, rubric and evidence. | Spawn a fresh evaluator; give it the brief, rubric and screenshots only. | - | N8
+Persistent project context | AGENTS.md, project memory, context files | Agentic | Short, current files that carry rules and decisions between sessions: AGENTS.md, DESIGN_SYSTEM.md, REFERENCES/. | Record this decision in DESIGN_SYSTEM.md so the next session reuses it. | - | N8
+Prompt compilation | envision and compile, spec compilation | Agentic | Translating rough intent into terminology, requirements, assumptions and observable acceptance criteria. | Compile my rough notes into a concise spec with acceptance criteria. | - | N8
+Acceptance criteria | acceptance test, success criteria | Agentic | Observable conditions that must be true for work to count as done. | Acceptance: clicking Buy deducts cost, plays sound, and the stat updates. | Acceptance testing | N5
+Main rule of prompting | better prompt, prompt length | Agentic | A better prompt is not necessarily longer: it removes ambiguity that matters and leaves room for judgment. | (Short prompt, precise constraints, explicit verification.) | - | N1
+Player fantasy | user fantasy, power fantasy | Game | The feeling the player wants to have: "I want to feel like…". | Player fantasy: I'm a ruthless tech CEO scaling a server empire. | - | N5
+Daily practice | 15-minute routine | Method | Read 5 minutes, observe a reference 5 minutes, articulate feedback 5 minutes. | — | - | N9
+# --- Visual design
+Contrast | visual contrast, hard to read, washed out, blends in | Visual | Difference in lightness, color, size or weight that makes elements distinguishable. | Raise the contrast of the active tab; it blends into the inactive ones. | Contrast (vision) | C
+Whitespace | negative space, white space, breathing room, cramped, needs room to breathe, too tight | Layout | Empty space around and between elements that groups, separates and calms. | Add more whitespace between sections; it feels cramped. | White space (visual arts) | C
+Alignment | aligned, grid alignment, things don't line up, misaligned, crooked | Layout | Placing elements along shared edges or centers so the layout reads as intentional. | The labels aren't aligned with the inputs; snap them to one left edge. | - | C
+Proximity | grouping, gestalt proximity | Layout | Items placed close together are perceived as related. | Move the price closer to its button so they read as one group. | Principles of grouping | C
+Gestalt principles | gestalt | Visual | Perception rules — proximity, similarity, closure, continuity — describing how we group visuals. | Use gestalt similarity: same color for all destructive actions. | Gestalt psychology | C
+Balance | visual balance, visual weight | Layout | Distribution of visual weight so a composition feels stable or deliberately tense. | The left column is too heavy; balance it with an image on the right. | - | C
+Visual weight | weight | Visual | How strongly an element attracts attention due to size, color, contrast or density. | Reduce the visual weight of the cancel button. | - | C
+Focal point | point of interest, hero element, nothing stands out, no center of attention | Visual | The single element a composition draws attention to first. | The screen has no focal point; make the play button the hero. | - | C
+Emphasis | accent, highlight | Visual | Making one element stand out deliberately from its surroundings. | Emphasize only one action per screen. | - | C
+Consistency | visual consistency, coherence, looks inconsistent, different styles everywhere | Visual | Same things look and behave the same everywhere. | Inconsistent radii — use 8px corners everywhere. | - | C
+Minimalism | minimal, minimalist | Visual | Reducing an interface to essential elements and decoration. | Go minimal: remove borders, keep one divider per group. | Minimalism | C
+Flat design | flat UI | Visual | A style without gradients, textures or realistic shadows. | Flat design, but keep subtle elevation for menus. | Flat design | C
+Neumorphism | soft UI | Visual | A soft, extruded look using matching background colors and paired light/dark shadows. | Avoid neumorphism — contrast is too low. | Neumorphism | C
+Glassmorphism | frosted glass, glass UI | Visual | Translucent, blurred panels that suggest frosted glass layered over content. | Use glassmorphism only on the overlay, not every card. | - | C
+Brutalism | brutalist design, neo-brutalism | Visual | Raw, bold, intentionally unpolished visuals — heavy borders, stark type, harsh colors. | Neo-brutalist cards: thick black borders and offset hard shadows. | Brutalism | C
+Elevation | depth, z-depth, shadow level, layers, what is on top, depth | Visual | Perceived layering of surfaces through shadow, tone or overlap. | Give the modal higher elevation than the toolbar. | - | C
+Drop shadow | shadow | Visual | A shadow offset behind an element to suggest it floats above the surface. | Soften the drop shadow — larger blur, lower opacity. | Drop shadow | C
+Corner radius | border radius, rounded corners, rounding | Visual | How rounded a shape's corners are. | Use a 12px corner radius on cards and 6px on buttons. | - | C
+Stroke | outline, border | Visual | The line drawn along a shape's edge. | Use a 1px hairline stroke instead of a heavy border. | - | C
+Hairline | hairline divider, 1px line | Visual | An extremely thin line used to separate content subtly. | Replace the gaps with hairline dividers. | - | C
+Iconography | icon set, icons | Visual | The style and system of icons in a product. | Unify iconography: same stroke width and corner style. | Iconography | C
+Visual noise | clutter, noise, too busy, cluttered, too much stuff, messy, distracting | Visual | Elements that compete for attention without adding meaning. | Too much visual noise — remove the background pattern. | - | C
+Polish | finish, fit and finish, feels unfinished, rough edges | Visual | Small details — alignment, states, timing — that make a product feel finished. | It works; now it needs polish: hover states and consistent spacing. | - | C
+Aesthetic-usability effect | aesthetic usability | UX | People perceive attractive designs as easier to use. | — | Aesthetic–usability effect | C
+Dark mode | dark theme | Visual | A color scheme with light content on a dark background. | Dark mode: true black background, grey surfaces, no pure white text. | Light-on-dark color scheme | C
+Texture | grain, noise texture | Visual | Surface detail like grain, paper or noise that adds tactile character. | Add a subtle film-grain texture to the background. | - | C
+Silhouette | readable shape | Game | The recognizable outline of a character or object. | Characters need distinct silhouettes so they read at a distance. | Silhouette | C
+Thumbnail sketch | thumbnail, thumbnails | Method | A tiny, fast drawing used to explore composition options. | Do six thumbnail sketches of the layout before committing. | Thumbnail | C
+Wireframe | wireframing, wires | UX | A low-fidelity layout showing structure and content placement without visual styling. | Here's a wireframe — keep the structure, design the styling yourself. | Website wireframe | C
+Mockup | mock-up, mock | UX | A static, visually detailed representation of a screen. | Make a high-fidelity mockup of the settings screen. | Mockup | C
+Fidelity | lo-fi, hi-fi, low fidelity, high fidelity | UX | How detailed and realistic a design artifact is. | Low fidelity is fine — I only need the layout. | - | C
+Style guide | brand guidelines | Visual | Documented rules for visual and verbal style. | Follow the style guide for buttons and headings. | Style guide | C
+Design system | component library, UI kit | Visual | A shared set of tokens, components and rules used across a product. | Build from the design system; don't invent new button styles. | Design system | C
+# --- Layout
+Grid | layout grid, column grid | Layout | Columns and gutters that structure where content sits. | Use a 12-column grid with 24px gutters. | Grid (graphic design) | C
+Gutter | column gap | Layout | The space between grid columns. | Widen the gutter so cards don't touch. | Gutter (typography) | C
+Spacing scale | 8pt grid, spacing system | Layout | A fixed set of spacing values, often multiples of 4 or 8. | Snap all spacing to an 8pt scale. | - | C
+Padding | inner spacing | Layout | Space inside an element between its edge and content. | Increase the button padding to 12×20. | - | C
+Margin | outer spacing | Layout | Space outside an element separating it from neighbors. | Remove the top margin above the first heading. | - | C
+Responsive design | responsive, breakpoints | Layout | Layouts that adapt to different screen sizes. | Make it responsive: stack columns below 700px. | Responsive web design | C
+Breakpoint | | Layout | A screen width where the layout changes. | Add a breakpoint at 900px to hide the sidebar. | - | C
+Above the fold | fold | Layout | Content visible without scrolling. | Keep the main CTA above the fold. | Above the fold | C
+F-pattern | Z-pattern, scanning pattern | UX | Common eye-scanning paths across text-heavy (F) or sparse (Z) layouts. | Place key info along the F-pattern: top bar and left edge. | - | C
+Card | card layout | Pattern | A contained surface grouping related content and actions. | Turn each project into a card with title, thumbnail and actions. | - | C
+Bento grid | bento layout | Layout | A grid of differently sized tiles, like a bento box. | Show the stats as a bento grid with one large tile. | - | C
+Split view | two-pane, master-detail, list-detail | Layout | A list on one side and the selected item's detail on the other. | Use a split view: list left, details right. | - | C
+Sidebar | side nav, navigation drawer | Pattern | A vertical panel for navigation or tools along a screen edge. | Collapse the sidebar to icons when narrow. | Sidebar (computing) | C
+Inspector panel | properties panel, contextual inspector | Pattern | A panel showing editable properties of the current selection. | Add a contextual inspector that shows the selected unit's stats. | - | C
+Sticky header | fixed header | Pattern | A header that stays visible while content scrolls. | Make the column headers sticky. | - | C
+Z-order | z-index, stacking order, layering | Layout | Which elements are drawn on top of others. | Bring the tooltip to the top of the z-order. | Z-order | C
+Safe area | safe zone, title safe | Layout | Screen region guaranteed visible, avoiding notches and edges. | Keep HUD elements inside the safe area. | - | C
+Edge-to-edge | full bleed, bleed | Layout | Content that extends to the edges of the screen without margins. | Make the hero image full bleed. | Bleed (printing) | C
+Overflow | truncation, ellipsis | Layout | Content exceeding its container, often clipped or truncated with an ellipsis. | Truncate long names with an ellipsis and show full text on hover. | - | C
+Aspect ratio | ratio | Layout | Proportion between width and height. | Lock thumbnails to a 16:9 aspect ratio. | Aspect ratio (image) | C
+# --- Typography
+Typeface | font family | Type | A family of related fonts sharing one design. | Use a geometric sans typeface for headings. | Typeface | C
+Font weight | weight, bold | Type | The thickness of a font's strokes (light, regular, bold…). | Headings bold, body regular — only two weights. | Font weight | C
+Type scale | modular scale | Type | A consistent set of font sizes derived from a ratio. | Use a 1.25 type scale: 12, 15, 19, 24, 30. | - | C
+Line height | leading, line spacing | Type | Vertical distance between lines of text. | Increase body line height to 1.5. | Leading | C
+Letter spacing | tracking, character spacing | Type | Uniform space added between letters. | Add +4% tracking to the all-caps labels. | Letter spacing | C
+Kerning | | Type | Adjusting space between specific letter pairs. | The "AV" in the logo needs kerning. | Kerning | C
+Sans-serif | sans, grotesk, grotesque | Type | Typefaces without decorative strokes at letter ends. | Switch to a grotesk sans-serif for a technical feel. | Sans-serif | C
+Serif | | Type | Typefaces with small strokes at the ends of letters. | Use a serif for long-form reading. | Serif | C
+Monospace | monospaced, fixed-width | Type | A typeface where every character has the same width. | Show numbers in monospace so columns align. | Monospaced font | C
+Tabular figures | tabular numbers, tnum, numbers don't line up, digits jump around | Type | Digits of equal width so numbers align in columns. | Use tabular figures in the price column. | - | C
+Line length | measure, characters per line | Type | Number of characters per line; 45–75 reads comfortably. | Cap paragraph line length at about 70 characters. | Line length | C
+Hierarchy of type | heading levels, type hierarchy | Type | Distinct styles for titles, headings, body and captions. | Make H2 clearly smaller than H1 but bolder than body. | - | C
+Widow and orphan | widow, orphan, rag | Type | A single word or line left alone at the end or start of a paragraph or column. | Fix the orphan in the hero headline. | Widows and orphans | C
+Eyebrow | overline, kicker | Type | A small label above a heading that gives context. | Add an eyebrow "NEW" above the feature title. | - | C
+# --- Color
+Color palette | palette, color scheme, colors clash, too many colors | Color | The defined set of colors used in a product. | Limit the palette to black, two greys and one orange accent. | Palette (computing) | C
+Accent color | brand color, primary color, highlight color, one pop of color | Color | A distinctive color reserved for emphasis and key actions. | Use the accent color only for the primary action. | - | C
+Monochrome | monochromatic, grayscale | Color | Using shades of a single hue or only greys. | Keep the UI monochrome so the user's images stand out. | Monochrome | C
+Saturation | chroma, vividness | Color | Intensity or purity of a color. | Desaturate the background greens; they fight the UI. | Colorfulness | C
+Hue | | Color | The attribute of color named by red, green, blue, etc. | Shift the warning hue from yellow to amber. | Hue | C
+Value | lightness, tonal value, luminance | Color | How light or dark a color is. | The two buttons have the same value; darken the secondary. | Lightness | C
+Complementary colors | complementary | Color | Hues opposite each other on the color wheel, creating strong contrast. | Use complementary orange on the blue scene for the pickups. | Complementary colors | C
+Analogous colors | analogous | Color | Hues next to each other on the color wheel, harmonious and calm. | Use an analogous teal-blue-indigo palette. | Analogous colors | C
+Color temperature | warm colors, cool colors | Color | Perceived warmth (reds, oranges) or coolness (blues) of colors. | Cool the shadows, warm the highlights. | Color temperature | C
+Semantic colors | status colors | Color | Colors with fixed meanings: success green, warning amber, error red. | Use semantic colors for status badges only. | - | C
+Contrast ratio | WCAG contrast | Color | Luminance ratio between text and background; WCAG asks 4.5:1 for body text. | Grey text fails contrast ratio; raise it to 4.5:1. | - | C
+Gradient | color ramp | Color | A gradual transition between colors. | Replace the flat fill with a subtle top-to-bottom gradient. | Color gradient | C
+Color grading | grading, LUT | Color | Adjusting overall colors of an image or scene for mood. | Grade the scene teal-and-orange for a cinematic feel. | Color grading | C
+60-30-10 rule | | Color | Proportion guideline: 60% dominant, 30% secondary, 10% accent color. | Follow 60-30-10: black, grey, orange accent. | - | C
+# --- Interaction
+Interaction state | states, UI states | Interaction | Visual variants of a component: default, hover, pressed, focus, disabled, loading. | Design all interaction states for the buy button. | - | C
+Hover state | hover | Interaction | How an element looks when the pointer is over it. | Add a subtle hover state: lighten the background 4%. | - | C
+Focus state | focus ring, keyboard focus | Interaction | Visual indicator of which element receives keyboard input. | Show a clear focus ring for keyboard users. | - | C
+Disabled state | disabled | Interaction | Appearance of controls that cannot currently be used. | Explain why it's disabled in a tooltip. | - | C
+Empty state | blank state, zero state, nothing here yet, blank screen | Pattern | What a screen shows when there's no content yet. | Design the empty state: a short hint and one action. | - | C
+Loading state | skeleton screen, spinner | Pattern | Feedback shown while content loads, such as skeletons or spinners. | Use skeleton screens instead of a spinner. | - | C
+Error state | error message, validation | Pattern | Feedback shown when something fails or input is invalid. | Show inline error states next to the field, not in a popup. | - | C
+Feedback | system feedback, response, nothing happens when I click, no response | Interaction | Any signal that confirms the system received and processed an action. | There's no feedback when I click Save; add a toast. | - | C
+Call to action | CTA, primary action, main button, buy button, what should I click | Interaction | The main action a screen wants the user to take. | Make the CTA unmistakable: full-width, accent color. | Call to action (marketing) | C
+Primary and secondary actions | button hierarchy | Interaction | Ranking actions by importance through visual treatment. | Only one primary action; make the rest ghost buttons. | - | C
+Ghost button | outline button, secondary button | Pattern | A button with only an outline or text, used for less important actions. | Use a ghost button for Cancel. | - | C
+Progressive disclosure | hide advanced options, show more on demand | UX | Showing only what's needed now and revealing advanced options on demand. | Use progressive disclosure: hide advanced settings behind "More". | Progressive disclosure | C
+Direct manipulation | | Interaction | Acting on objects directly — dragging, resizing — instead of through menus. | Let me resize the card by dragging its corner (direct manipulation). | Direct manipulation interface | C
+Drag and drop | DnD | Interaction | Moving items by pressing, dragging and releasing them on a target. | Support drag and drop to reorder the list. | Drag and drop | C
+Snapping | snap to grid, smart guides | Interaction | Automatically aligning moved items to grids, edges or guides. | Add snapping with smart guides when moving shapes. | - | C
+Keyboard-first | keyboard driven, keyboard centric | Interaction | Designing so every common action is fast from the keyboard. | Make it keyboard-first: every action has a shortcut shown in the UI. | - | C
+Command palette | quick launcher, omnibar, spotlight | Pattern | A searchable list of commands opened with a shortcut. | Add a command palette on Ctrl+K. | - | C
+Keyboard shortcut | hotkey, keybinding | Interaction | A key combination that triggers an action. | Show shortcuts next to menu items. | Keyboard shortcut | C
+Undo | undo/redo, history | Interaction | Reverting the last action, encouraging exploration without fear. | Support undo for deletes instead of a confirmation dialog. | Undo | C
+Confirmation dialog | confirm, are you sure | Pattern | A prompt that asks the user to confirm a consequential action. | Only confirm irreversible actions; otherwise offer undo. | - | C
+Modal | modal dialog, dialog | Pattern | A window that blocks interaction with the rest of the UI until dismissed. | Make it non-modal so I can keep working. | Modal window | C
+Toast | snackbar, notification toast, small popup message, temporary notice | Pattern | A brief, non-blocking message that disappears on its own. | Show a toast "Copied" for 1.5 seconds. | - | C
+Tooltip | hint, hover hint | Pattern | A small label shown on hover or focus that explains an element. | Add tooltips with the shortcut key. | Tooltip | C
+Popover | | Pattern | A small floating panel anchored to an element, with richer content than a tooltip. | Open the color options in a popover. | - | C
+Dropdown | select, combo box | Pattern | A control that reveals a list of options when activated. | Replace the dropdown with segmented buttons; there are only 3 options. | Drop-down list | C
+Segmented control | segmented buttons, toggle group | Pattern | A row of mutually exclusive buttons. | Use a segmented control for S / M / L. | - | C
+Toggle | switch | Pattern | A control that flips a setting on or off immediately. | Use a toggle — it applies instantly. | - | C
+Slider | range slider | Pattern | A control for choosing a value along a range by dragging. | Use a slider for volume with a live preview. | Slider (computing) | C
+Stepper | number input | Pattern | Plus/minus buttons for adjusting a number. | Use a stepper for quantity. | - | C
+Tabs | tab bar | Pattern | Switch between views at the same level. | Split settings into tabs: General, Keys, Sources. | Tab (interface) | C
+Breadcrumb | breadcrumbs | Pattern | A trail showing where you are in a hierarchy. | Add breadcrumbs above the title. | Breadcrumb navigation | C
+Accordion | collapsible section | Pattern | Sections that expand and collapse to reveal content. | Put FAQ answers in an accordion. | - | C
+Carousel | slider gallery | Pattern | Horizontally cycling content items. | Avoid a carousel; show items in a grid. | - | C
+Infinite canvas | whiteboard, zoomable canvas | Pattern | A pannable, zoomable workspace with no fixed edges. | Use an infinite canvas for the references. | - | C
+Pan and zoom | panning, zooming | Interaction | Navigating a large space by moving and scaling the view. | Space-drag to pan, Ctrl-scroll to zoom. | - | C
+Fitts's law | Fitts | UX | Time to hit a target depends on its distance and size: big, close targets are faster. | Per Fitts's law, make the main button larger and closer. | Fitts's law | C
+Hick's law | Hick-Hyman | UX | Decision time grows with the number of choices. | Hick's law: cut the menu to five options. | Hick's law | C
+Mental model | user mental model | UX | A user's belief about how a system works. | This breaks the mental model of a trash can — items should be recoverable. | Mental model | C
+Cognitive load | mental effort, overwhelming, too many decisions, confusing | UX | The mental effort needed to use an interface. | Reduce cognitive load: fewer options per screen. | Cognitive load | C
+Discoverability | findability | UX | How easily users can find features on their own. | Shortcuts have poor discoverability; show them in the footer. | - | C
+Learnability | | UX | How quickly new users become competent. | — | Learnability | C
+Friction | frictionless | UX | Anything that slows users down or adds effort; sometimes deliberate. | Remove friction from export — one key, no dialog. | - | C
+Flow state | flow | UX | Deep, focused engagement where the tool disappears. | Don't break flow with popups. | Flow (psychology) | C
+Onboarding | first-run experience, FTUE | UX | How a product introduces itself to new users. | Onboarding: one hint per screen, dismissible. | User onboarding | C
+User flow | user journey, task flow | UX | The steps a user takes to complete a task. | Map the user flow from summon to export. | - | C
+Information architecture | IA, navigation structure | UX | How content is organized, labeled and navigated. | The IA is confusing; group settings by task. | Information architecture | C
+Dark pattern | deceptive design | UX | Interface tricks that push users into unintended actions. | No dark patterns: make cancel as visible as subscribe. | Dark pattern | C
+Usability testing | user testing, playtest | UX | Watching real people use a product to find problems. | Run a quick usability test with three people. | Usability testing | C
+Heuristic evaluation | Nielsen heuristics | UX | Reviewing an interface against established usability principles. | Do a heuristic evaluation before polishing. | Heuristic evaluation | C
+Accessibility | a11y | UX | Designing so people with disabilities can use the product. | Check accessibility: contrast, focus order, screen reader labels. | Accessibility | C
+Affordance vs signifier | | Interaction | Affordance is what an object allows; the signifier is the cue that reveals it. | — | - | C
+Latency | lag, responsiveness, feels slow, laggy, delay after clicking | Interaction | Delay between action and visible response; under ~100 ms feels instant. | The search has noticeable latency; results must update under 50 ms. | Latency (engineering) | C
+Optimistic UI | optimistic update | Interaction | Showing the result of an action immediately before the server confirms. | Use optimistic UI for likes. | - | C
+# --- Motion
+Easing | ease in, ease out, easing curve, motion feels robotic, linear animation, smooth acceleration | Motion | How an animation accelerates and decelerates over time. | Use ease-out on enter, ease-in on exit. | Inbetweening | C
+Duration | animation timing | Motion | How long an animation lasts; UI motion is usually 100–300 ms. | Shorten the panel animation to 150 ms. | - | C
+Spring animation | spring physics, bounce | Motion | Motion driven by spring physics, producing natural overshoot and settle. | Use a spring with slight overshoot for the card drop. | - | C
+Squash and stretch | | Motion | Deforming an object to convey weight and elasticity. | Add squash and stretch when the coin lands. | Squash and stretch | C
+Anticipation | wind-up | Motion | A small preparatory motion before a main action. | Add anticipation: the button dips before launching. | Anticipation (animation) | C
+Follow-through | overlapping action | Motion | Parts continuing to move after the main motion stops. | Give the cape follow-through after the character stops. | Follow through and overlapping action | C
+Screen shake | camera shake, impact shake, camera jolt | Motion | Briefly shaking the view to emphasize impact. | Add a tiny screen shake on big purchases — 120 ms, 4px. | - | C
+Hitstop | hit pause, freeze frame, freeze on impact, hits feel weak | Motion | Briefly freezing the game on impact to make hits feel heavy. | Add 60 ms hitstop on critical hits. | - | C
+Particle effect | particles, VFX | Motion | Many small sprites simulating sparks, smoke, dust, etc. | Emit a burst of particles when a level completes. | Particle system | C
+Transition | page transition, screen transition | Motion | Animation that connects one state or screen to another. | Add a quick crossfade transition between tabs. | - | C
+Shared element transition | hero animation, magic move | Motion | An element morphing from one screen into its position on the next. | Use a shared element transition when opening a card. | - | C
+Stagger | staggered animation, cascade | Motion | Animating list items one after another with small delays. | Stagger the list items by 30 ms. | - | C
+Parallax | parallax scrolling | Motion | Layers moving at different speeds to create depth. | Subtle parallax on the background layers. | Parallax scrolling | C
+Tweening | in-betweening, tween | Motion | Generating intermediate frames between two states. | Tween the health bar instead of jumping. | Inbetweening | C
+Motion design | motion language | Motion | Purposeful use of movement to communicate and add personality. | Define a motion language: fast, snappy, no bounces. | Motion graphic design | C
+Reduced motion | prefers-reduced-motion | Motion | A setting that minimizes animation for comfort and accessibility. | Respect reduced motion: replace slides with fades. | - | C
+Haptics | haptic feedback, rumble | Motion | Touch feedback such as vibration. | Add a light haptic tick on toggle. | Haptic technology | C
+Sound design | SFX, audio feedback | Motion | Creating sounds that give feedback and mood. | Each button needs a short, soft click sound. | Sound design | C
+Positive reinforcement | reward | Game | Rewarding a behavior to encourage repetition. | Positive reinforcement: confetti on the first export. | Reinforcement (psychology) | C
+Delight | delightful, surprise and delight | UX | Small unexpected touches that create emotional pleasure. | Add a moment of delight on the empty state. | - | C
+# --- Game design
+Game loop | update loop, tick | Game | The engine cycle that processes input, updates state and renders each frame. | Move the logic out of the render loop into the game loop. | Video game programming | C
+Meta loop | metagame, outer loop | Game | The longer-term loop of progression around the core loop. | The meta loop is upgrading the HQ between runs. | Metagame | C
+Feedback loop | positive feedback loop, snowballing | Game | A system where outcomes amplify (positive) or dampen (negative) further outcomes. | Add a negative feedback loop so the leader doesn't snowball. | Feedback | C
+HUD | heads-up display, overlay | Game | Persistent on-screen info like health, ammo or money. | Minimal HUD: only money and time. | HUD (video games) | C
+Onscreen prompt | button prompt, contextual prompt | Game | A hint telling the player which input to press. | Show a contextual prompt "E to Buy" near the terminal. | - | C
+Difficulty curve | pacing, ramp | Game | How challenge increases over time. | Smooth the difficulty curve in level 3. | Difficulty curve | C
+Risk–reward | risk vs reward | Game | Decisions where greater risk offers greater payoff. | Add risk–reward: overclock for profit but risk a crash. | - | C
+Emergent gameplay | emergence | Game | Complex situations arising from simple interacting rules. | I want emergent gameplay from a few simple systems. | Emergent gameplay | C
+Idle game | incremental game, clicker | Game | A game where progress continues with little or no input. | Make it an idle game: offline earnings when you return. | Incremental game | C
+Tycoon game | business sim, management sim | Game | A simulation about building and running a business. | Tycoon feel: watch numbers grow, invest, expand. | Business simulation game | C
+Roguelike | roguelite | Game | Run-based games with procedural levels and permadeath (roguelites keep some progress). | A roguelite structure with permanent upgrades between runs. | Roguelike | C
+Level design | | Game | Crafting spaces, encounters and pacing of a level. | The level design hides the objective; add a landmark. | Level design | C
+Telegraphing | tell, wind-up cue | Game | Signaling an upcoming event so the player can react. | Telegraph the boss attack with a red glow. | - | C
+Affordance in games | readability | Game | How clearly the game communicates what can be interacted with. | Interactive objects need a consistent highlight. | - | C
+Camera | camera rig, framing | Game | How the view follows and frames the action. | The camera lags too much; tighten the follow. | Virtual camera system | C
+Isometric | isometric view, 2.5D | Game | A projected view at fixed angles showing three sides of objects. | Isometric pixel art office. | Isometric video game graphics | C
+Pixel art | | Game | Digital art made deliberately at the pixel level. | 16-bit style pixel art, limited palette. | Pixel art | C
+Low poly | low-poly | Game | 3D art style with visible, simple polygons. | Low poly with flat shading. | Low poly | C
+Cel shading | toon shading | Game | Rendering 3D with flat color bands to look hand-drawn. | Cel shading with dark outlines. | Cel shading | C
+Sprite | sprite sheet | Game | A 2D image used for characters or objects, often animated from a sheet. | Pack all frames into one sprite sheet. | Sprite (computer graphics) | C
+Tilemap | tileset, tiles | Game | A level built from a grid of reusable image tiles. | Build the floor with a tilemap. | Tile-based video game | C
+# --- Agentic development / prompting
+Spec | specification, PRD | Agentic | A concise description of what to build, constraints and how success is judged. | Here's the spec: goal, constraints, acceptance criteria. | Specification (technical standard) | C
+Constraint | requirement, guardrail | Agentic | A rule the solution must respect. | Constraint: no new dependencies. | - | C
+Non-goal | out of scope, anti-goal | Agentic | Something explicitly not to build or change. | Non-goals: no login, no cloud sync. | - | C
+Context window | context, tokens, context length, memory limit, forgets earlier messages, long chat, conversation too long | Agentic | The amount of text a model can consider at once. | Keep context small: only attach files relevant to the task. | - | C
+Few-shot prompting | examples, few-shot | Agentic | Giving the model examples of the desired output. | Here are two examples of the tone I want. | Prompt engineering | C
+Role prompting | persona | Agentic | Asking the model to act as a specific expert or role. | Act as a senior game UI designer reviewing this screen. | - | C
+Chain of thought | step by step, reasoning | Agentic | Having a model reason through intermediate steps. | Think through edge cases before writing code. | Prompt engineering | C
+Hallucination | confabulation, made up, made up api, invented facts, fake function | Agentic | When a model states something false as fact. | Don't guess APIs — check the source to avoid hallucination. | Hallucination (artificial intelligence) | C
+Grounding | grounded, cite sources | Agentic | Tying model output to provided sources or evidence. | Ground the answer in the attached docs and cite them. | - | C
+Agent | AI agent, coding agent | Agentic | An AI that plans and takes actions with tools to reach a goal. | Let the agent run the tests itself. | Intelligent agent | C
+Subagent | child agent, delegate | Agentic | A separate agent launched for a focused subtask with its own context. | Use a subagent to review, so it doesn't share my assumptions. | - | C
+Tool use | function calling | Agentic | A model invoking external tools like shells, browsers or APIs. | — | - | C
+Checkpoint | git checkpoint, commit | Agentic | A saved state you can return to if later changes go wrong. | Commit a checkpoint before refactoring. | - | C
+Regression | regression bug, it used to work, broke after change | Agentic | Something that used to work and broke after a change. | Add a regression test for the export bug. | Software regression | C
+Regression test | | Agentic | A test that guards against a previously fixed bug returning. | — | Regression testing | C
+Smoke test | sanity check | Agentic | A quick test that the main paths work at all. | Run a smoke test: launch, search, sketch, export. | Smoke testing (software) | C
+Runtime evidence | screenshots, logs, proof | Agentic | Proof from actually running the software: screenshots, logs, measurements. | Show runtime evidence, not just "it compiles". | - | C
+Scope creep | feature creep, keeps growing, too many features added | Agentic | Gradual expansion beyond the agreed task. | Avoid scope creep — only the export flow. | Scope creep | C
+Refactor | refactoring | Agentic | Restructuring code without changing behavior. | Refactor only if it's needed for this feature. | Code refactoring | C
+Technical debt | tech debt | Agentic | Shortcuts that make future changes harder. | Note the tech debt; don't fix it now. | Technical debt | C
+MVP | minimum viable product | Agentic | The smallest version that delivers core value. | Build the MVP first: search and copy only. | Minimum viable product | C
+Proof of concept | PoC, spike | Agentic | A quick build to test whether an idea is feasible. | Do a throwaway spike to test performance. | Proof of concept | C
+YAGNI | you aren't gonna need it | Agentic | Don't build features until they're actually needed. | YAGNI — skip plugin support. | You aren't gonna need it | C
+Edge case | corner case | Agentic | Unusual input or situation at the extremes of operation. | Handle edge cases: empty list, very long names. | Edge case | C
+Happy path | golden path | Agentic | The default flow where everything goes right. | Test beyond the happy path. | Happy path | C
+Idempotent | idempotence | Agentic | An operation that has the same effect no matter how many times it runs. | Make the install script idempotent. | Idempotence | C
+Offline-first | local-first | Agentic | Software that works fully without a network and syncs opportunistically. | Offline-first: cache everything locally. | - | C
+Benchmark | perf test | Agentic | A repeatable measurement of performance. | Benchmark startup time before and after. | Benchmark (computing) | C
+Frame budget | 16 ms, frame time | Agentic | Time available per frame to keep a target frame rate (16.7 ms at 60 fps). | Stay within the 16 ms frame budget while drawing. | - | C
+# --- Prompt templates (Enter copies the template)
+Envision + compile prompt | envision prompt, compile prompt | Prompt | Extract my intended experience from my rough instructions. Identify relevant terminology, explicit requirements, assumptions and uncertainties. Use references where useful. If the direction is unclear, propose small distinct prototypes. Translate the selected direction into a concise specification and observable acceptance criteria. Do not inflate simple tasks. | — | - | N8
+Build + verify prompt | builder prompt | Prompt | Inspect the existing project and agreed brief. Implement the smallest coherent solution that achieves the target. Reuse the project design system. Run relevant tests and the actual application; capture visual evidence where relevant. Report failures, unverified behavior and meaningful trade-offs. | — | - | N8
+Fresh evaluator prompt | evaluator prompt, reviewer prompt | Prompt | Independently assess the result against the same brief and rubric. Inspect actual evidence, identify blocking defects and prioritize actionable fixes. Do not invent criticism to prolong the loop. Consider diminishing returns, regression risk and token cost. Recommend stop, targeted fix or human decision, with reasons. | — | - | N8

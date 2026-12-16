@@ -1,0 +1,22 @@
+# Text PDFs: wrapped definitions, metadata, inline headings, prose and a column table.
+wait 5
+drop tests/fixtures/pdf-formats.pdf
+wait-until overlay import 3000
+wait-until import_preview 7 3000
+expect-contains import_summary 3 ready · 0 duplicates · 0 ambiguous · 4 to review · 1 unrecognized · 0 excluded
+shot 61-pdf-import-review
+key Ctrl+Enter
+wait 2
+expect-contains toast 3 imported · 0 duplicates · 0 ambiguous · 4 to review · 1 unrecognized · 0 excluded
+expect top Quill lattice
+expect user_terms Quill lattice,Spline anchor,Roller
+expect term_definition A grid that aligns pen strokes.
+expect term_example Align each stroke to a grid point.
+expect term_category Drawing
+expect-contains term_source pdf-formats.pdf — p. 1
+drop tests/fixtures/pdf-table.pdf
+wait-until import_preview 3 3000
+expect-contains import_summary 0 ready · 0 duplicates · 0 ambiguous · 3 to review · 0 unrecognized · 0 excluded
+shot 62-pdf-table-review
+key Escape
+expect overlay none

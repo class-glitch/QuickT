@@ -1,0 +1,20 @@
+# Phase 2: everything is back after restart
+wait 5
+wait-semantic
+expect mode Board
+expect refs 1
+expect shapes 2
+expect brief_title Persisted brief
+say clear the canvas and start another prompt, then quit
+key Ctrl+2
+key Ctrl+Shift+Backspace
+expect shapes 0
+key Ctrl+1
+type new prompt from
+key Enter
+wait 2
+expect-contains prompt_overlay Templates
+key Enter
+wait 2
+expect drafts 2
+expect-not brief_title Persisted brief

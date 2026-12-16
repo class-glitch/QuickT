@@ -1,0 +1,42 @@
+# Global mode cycling, help shortcut, remaining sketch tools and prompt shortcuts.
+wait 5
+key Ctrl+Tab
+expect mode Sketch
+key Ctrl+Tab
+expect mode Board
+key Ctrl+Tab
+expect mode Prompt
+key Ctrl+Tab
+expect mode Lookup
+key Ctrl+Slash
+expect overlay help
+key Escape
+expect overlay none
+key Ctrl+2
+key L
+drag 300 300 500 300
+expect shapes 1
+key Shift+0
+key H
+expect tool Hand
+key V
+expect tool Select
+key O
+drag 600 300 700 400
+expect shapes 2
+key Ctrl+4
+key Ctrl+N
+expect-contains prompt_overlay Templates
+key Enter
+wait 2
+expect drafts 1
+expect prompt_view Write
+type Draft text for review.
+wait 2
+key Ctrl+Shift+R
+wait 2
+expect-contains toast Review request copied
+key Ctrl+T
+expect-contains prompt_overlay Templates
+key Escape
+expect prompt_overlay None

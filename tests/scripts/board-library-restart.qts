@@ -1,0 +1,16 @@
+# Run after board-library.qts with the same scratch home.
+wait 5
+key Ctrl+3
+expect board_view Carousel
+expect board_scope All
+expect board_order 42,73
+expect board_camera 20,30,0.9
+expect board_pinned 42
+expect board_recent 42,73
+click 48 160
+expect board_order 42
+key Right
+expect board_focus 42
+expect-contains selected_ref Zeta Button
+expect-contains compiled Compact spacing
+expect-contains compiled Glossy edges

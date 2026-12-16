@@ -1,0 +1,4 @@
+# Phase 3: sketch.json was corrupted; previous save is restored, damaged copy kept
+wait 5
+expect-not shapes 0
+expect-contains toast restored the previous save

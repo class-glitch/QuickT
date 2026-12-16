@@ -1,0 +1,115 @@
+# Prompt Architect: template → sections → terms → critique → compile → export; freeform → sorted
+wait 5
+wait-semantic
+key Ctrl+4
+expect mode Prompt
+expect drafts 0
+shot 40-start-screen
+say pick "UI/UX improvement" with the keyboard (row 2, column 3)
+key Down
+key Right
+key Right
+key Enter
+wait 3
+expect template UI/UX improvement
+expect prompt_view Structure
+expect active_section Observation
+type The shop buttons all look the same, so buying feels like closing a menu.
+key Alt+Down
+wait 2
+expect active_section Objective
+type Make buying an upgrade feel clean and rewarding.
+shot 41-structure
+key Alt+3
+expect prompt_view Critique
+expect-contains findings No definition of done
+expect-contains findings "clean"
+shot 42-critique
+key Alt+2
+wait 2
+say find a precise term from a fuzzy description and insert it at the cursor
+key Ctrl+J
+type the important thing should stand out first
+wait 3
+key Enter
+wait 2
+expect-not pinned 
+expect-contains sections Objective*
+expect active_section Objective
+shot 43-term-inserted
+key Alt+H
+wait 2
+shot 43b-section-hint
+key Alt+H
+key Alt+Down
+key Alt+Down
+key Alt+Down
+key Alt+Down
+key Alt+Down
+wait 2
+expect active_section Acceptance criteria
+type It's done when the buy button is the most prominent element and a purchase shows feedback within 100 ms.
+key Alt+Down
+wait 2
+type Screenshot of the shop before and after.
+key Alt+X
+expect-contains sections Verification-
+key Alt+X
+expect-contains sections Verification*
+key Alt+Shift+Up
+wait 2
+expect-contains sections Verification*,Acceptance criteria*
+key Alt+3
+wait 2
+expect-lacks findings No definition of done
+shot 44-critique-after
+key Alt+4
+expect prompt_view Compile
+expect-contains compiled ## Acceptance criteria
+expect-contains compiled ## Vocabulary
+expect-lacks compiled ## Vision
+shot 45-compile
+key Ctrl+Shift+C
+wait 2
+expect-contains toast Prompt copied
+key Ctrl+E
+wait 2
+key Ctrl+A
+type /tmp/qt-prompt-proj
+key Enter
+wait 4
+expect-file last_export prompt.md
+say freeform: write messy notes, then sort them into sections
+key Ctrl+N
+expect-contains prompt_overlay Templates
+key Enter
+wait 2
+expect drafts 2
+expect prompt_view Write
+paste-text I want a settings screen where players can remap controls.\n\nRight now input is hard-coded in player.gd and the game uses Godot 4.\n\nConstraints:\n- no new plugins\n- keep it keyboard and gamepad friendly\n\nIt's done when a remapped key survives a restart.\n\nIt should feel calm and readable, like Celeste's options menu.
+wait 2
+shot 46-freeform
+key Ctrl+Shift+Enter
+wait 2
+expect prompt_view Structure
+expect-contains sections Objective*
+expect-contains sections Constraints*
+expect-contains sections Acceptance criteria*
+expect-contains sections Vision*
+expect-contains sections Context*
+expect-lacks compiled ## Notes
+shot 47-sorted
+key Ctrl+O
+expect-contains prompt_overlay Drafts
+shot 48-drafts
+key Escape
+say save this layout as a template; the typed name replaces the suggestion
+key Ctrl+1
+type save prompt layout
+key Enter
+wait 2
+expect-contains prompt_overlay SaveTemplate
+type Settings layout
+key Enter
+wait 2
+expect custom_templates Settings layout

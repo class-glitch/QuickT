@@ -1,0 +1,35 @@
+# Phase 3: undo across sessions — restore the cleared sketch; resume, delete and restore a draft
+wait 5
+wait-semantic
+expect shapes 0
+expect drafts 2
+key Ctrl+1
+type restore previous sketch
+key Enter
+wait 3
+expect mode Sketch
+expect shapes 2
+shot 30-restored-sketch
+key Ctrl+4
+key Ctrl+O
+expect-contains prompt_overlay Drafts
+key Down
+key Enter
+wait 2
+expect brief_title Persisted brief
+shot 31-resumed-draft
+say delete the draft, then bring it back
+key Ctrl+O
+key Down
+key Delete
+expect drafts 1
+key Escape
+expect prompt_overlay None
+key Ctrl+1
+key Ctrl+A
+type restore deleted prompt
+key Enter
+wait 2
+expect mode Prompt
+expect drafts 2
+expect brief_title Persisted brief

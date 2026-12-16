@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "items": [{"id":42,"file":"legacy.png","pos":[115.0,140.0],"w":192.0,"h":120.0,"px":[1280,800],"kind":"File","source":"/original/Original Button.png","title":"Legacy Button","added":1700000000,"borrow":"Compact spacing","avoid":"Glossy edges","in_brief":true}],
+  "next_id": 73,
+  "camera": {"x":20.0,"y":30.0,"zoom":0.9}
+}
