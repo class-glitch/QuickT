@@ -119,7 +119,7 @@ if ([IO.File]::ReadAllText((Join-Path $m 'data\brief.json')) -ceq $brief) {
 $h = Join-Path $out 'h-prompt'
 Run-Script 'prompt-1' $h 'prompt-1'
 Run-Script 'prompt-2' $h 'prompt-2'
-Run-Script 'offline' (Join-Path $out 'h-offline') 'offline' @{ HTTPS_PROXY = 'http://127.0.0.1:9'; https_proxy = 'http://127.0.0.1:9' }
+Run-Script 'offline' (Join-Path $out 'h-offline') 'offline' @{ HTTPS_PROXY = 'http://127.0.0.1:9' }  # env names are case-insensitive here
 
 Say '== headless benchmark'
 $env:QUICKT_HOME = Join-Path $out 'h-bench'
