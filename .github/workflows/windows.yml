@@ -39,6 +39,14 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets --locked -- -D warnings
 
+      - name: TEMP pdftotext diagnostics
+        continue-on-error: true
+        shell: bash
+        run: |
+          which -a pdftotext; pdftotext -v 2>&1
+          pdftotext -layout -enc UTF-8 -q tests/fixtures/pdf-formats.pdf - | od -c | head -c 400; echo
+          pdftotext -layout -enc UTF-8 -q tests/fixtures/pdf-formats.pdf - | tr -d '\r' | cat -A
+
       - name: Unit tests
         run: cargo test --release --locked
 
