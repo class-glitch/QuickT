@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 pub static SEED: &str = include_str!("../assets/kb/seed.txt");
+const SUPPLEMENT: &str = include_str!("../assets/kb/notebook.txt");
 pub const NOTEBOOK: &str = "Field Notebook";
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -341,15 +342,53 @@ fn tokens(s: &str) -> Vec<String> {
         .collect()
 }
 
+// One Unicode scalar insertion, deletion, substitution or adjacent transposition.
+// Only compare complete words and avoid allocating an edit-distance matrix.
+fn near(a: &str, b: &str) -> bool {
+    if a.len().abs_diff(b.len()) > 4 {
+        return false;
+    }
+    let (mut a, mut b) = (a.chars(), b.chars());
+    loop {
+        let (x, y) = (a.next(), b.next());
+        if x == y {
+            if x.is_none() {
+                return true;
+            }
+            continue;
+        }
+        let (u, v) = (a.as_str(), b.as_str());
+        return u == v
+            || x.and_then(|c| v.strip_prefix(c)) == Some(u)
+            || y.and_then(|c| u.strip_prefix(c)) == Some(v)
+            || (x.is_some()
+                && y.is_some()
+                && a.next() == y
+                && b.next() == x
+                && a.as_str() == b.as_str());
+    }
+}
+
 struct Prepared {
+    words: Vec<String>,
+    category: String,
+    examples: Vec<String>,
     name: String,
+    key_words: Vec<String>,
     keys: Vec<String>,
     def_tokens: Vec<String>,
 }
 
 pub struct Index {
     prepared: Vec<Prepared>,
+    by_key: HashMap<String, usize>,
+    last_related: std::cell::RefCell<Option<Related>>,
     pub vectors: Option<Vec<Vec<f32>>>,
+}
+struct Related {
+    source: usize,
+    semantic: bool,
+    results: Vec<usize>,
 }
 
 #[derive(Clone, Debug)]
@@ -363,18 +402,45 @@ pub struct Hit {
 
 impl Index {
     pub fn new(entries: &[Entry]) -> Index {
+        let mut by_key = HashMap::new();
         let prepared = entries
             .iter()
-            .map(|e| Prepared {
-                name: norm_key(&e.name),
-                keys: e.keys().collect(),
-                def_tokens: tokens(&format!("{} {} {}", e.def, e.category, e.aliases.join(" "))),
+            .enumerate()
+            .map(|(i, e)| {
+                let keys: Vec<_> = e.keys().collect();
+                for key in &keys {
+                    by_key.entry(key.clone()).or_insert(i);
+                }
+                Prepared {
+                    words: tokens(&e.name),
+                    examples: tokens(&e.say),
+                    category: e.category.clone(),
+                    name: norm_key(&e.name),
+                    key_words: keys
+                        .iter()
+                        .flat_map(|k| k.split_whitespace())
+                        .map(String::from)
+                        .collect(),
+                    keys,
+                    def_tokens: tokens(&format!(
+                        "{} {} {}",
+                        e.def,
+                        e.category,
+                        e.aliases.join(" ")
+                    )),
+                }
             })
             .collect();
         Index {
             prepared,
+            by_key,
+            last_related: Default::default(),
             vectors: None,
         }
+    }
+
+    pub fn key_match(&self, normalized: &str) -> Option<usize> {
+        self.by_key.get(normalized).copied()
     }
 
     pub fn embed_text(e: &Entry) -> String {
@@ -397,19 +463,36 @@ impl Index {
         }
         if !qt.is_empty() {
             let mut hits = 0.0;
+            let mut approximate = 0;
             for t in qt {
-                if p.keys.iter().any(|k| {
-                    k.split(' ')
-                        .any(|w| w == t || (t.len() >= 4 && w.starts_with(t.as_str())))
-                }) {
-                    hits += 1.0;
-                } else if p
-                    .def_tokens
+                if p.key_words
                     .iter()
-                    .any(|w| w == t || (t.len() >= 5 && w.starts_with(&t[..t.len() - 1])))
+                    .any(|w| w == t || (t.len() >= 4 && w.starts_with(t.as_str())))
                 {
+                    hits += 1.0;
+                } else if t.chars().take(4).count() == 4 && p.words.iter().any(|w| near(t, w)) {
+                    hits += 0.86;
+                    approximate += 1;
+                } else if p.def_tokens.iter().any(|w| {
+                    w == t
+                        || (t.len() >= 5
+                            && t.char_indices()
+                                .next_back()
+                                .is_some_and(|(end, _)| end >= 4 && w.starts_with(&t[..end])))
+                }) {
                     hits += 0.45;
+                } else if p.examples.contains(t) {
+                    hits += 0.37;
                 }
+            }
+            if approximate > 0
+                && qt.len() == p.words.len()
+                && qt
+                    .iter()
+                    .zip(&p.words)
+                    .all(|(a, b)| a == b || (a.chars().count() >= 4 && near(a, b)))
+            {
+                s = s.max(0.79);
             }
             s = s.max(0.5 * hits / qt.len() as f32 + 0.1 * (hits / 3.0f32).min(1.0));
         }
@@ -432,7 +515,10 @@ impl Index {
                 _ => 0.0,
             };
             // Long descriptive queries lean on meaning; short ones on names.
-            let score = if long_query {
+            let score = if lex >= 0.9 {
+                // Preserve exact aliases and names even for long natural-language queries.
+                2.0 * lex + 0.1 * sem
+            } else if long_query {
                 lex * 0.7 + sem
             } else {
                 lex + sem * 0.5
@@ -452,7 +538,7 @@ impl Index {
         });
         // Keep results relative to the best match so weak tails don't add noise.
         if let Some(best) = hits.first().map(|h| h.score) {
-            let floor = (best * 0.55).max(0.18);
+            let floor = (best.min(1.25) * 0.55).max(0.18);
             hits.retain(|h| h.score >= floor);
         }
         hits.truncate(limit);
@@ -460,15 +546,52 @@ impl Index {
     }
 
     pub fn related(&self, i: usize, n: usize) -> Vec<usize> {
-        let Some(vs) = &self.vectors else {
-            return Vec::new();
-        };
-        let mut scored: Vec<(usize, f32)> = (0..vs.len())
-            .filter(|&j| j != i)
-            .map(|j| (j, dot(&vs[i], &vs[j])))
+        let semantic = self.vectors.is_some();
+        if let Some(prev) = self.last_related.borrow().as_ref()
+            && prev.source == i
+            && prev.semantic == semantic
+        {
+            return prev.results.iter().take(n).copied().collect();
+        }
+        let source = &self.prepared[i];
+        let mut scored: Vec<_> = self
+            .prepared
+            .iter()
+            .enumerate()
+            .filter_map(|(j, p)| {
+                if i == j {
+                    return None;
+                }
+                let score = if let Some(v) = &self.vectors {
+                    dot(&v[i], &v[j])
+                } else {
+                    let overlap = source
+                        .def_tokens
+                        .iter()
+                        .filter(|t| t.len() > 3 && p.def_tokens.contains(t))
+                        .count();
+                    let mentions = source.words.iter().any(|w| p.def_tokens.contains(w))
+                        || p.words.iter().any(|w| source.def_tokens.contains(w));
+                    overlap as f32
+                        + if mentions { 4. } else { 0. }
+                        + if source.category == p.category {
+                            2.
+                        } else {
+                            0.
+                        }
+                };
+                (score > 0.).then_some((j, score))
+            })
             .collect();
         scored.sort_by(|a, b| b.1.total_cmp(&a.1));
-        scored.into_iter().take(n).map(|(j, _)| j).collect()
+        let results: Vec<_> = scored.into_iter().map(|(j, _)| j).collect();
+        let top = results.iter().take(n).copied().collect();
+        self.last_related.replace(Some(Related {
+            source: i,
+            semantic,
+            results,
+        }));
+        top
     }
 }
 
@@ -498,6 +621,7 @@ impl Kb {
     pub fn build(user: KbUser) -> Kb {
         let mut all = parse_seed(SEED);
         all.extend(user.entries.iter().cloned());
+        all.extend(parse_seed(SUPPLEMENT));
         let (entries, folded) = dedupe(all);
         let index = Index::new(&entries);
         let bundled = bundled_refs(&entries);
@@ -528,6 +652,7 @@ impl Kb {
         let (entries, folded) = dedupe({
             let mut all = parse_seed(SEED);
             all.extend(self.user.entries.iter().cloned());
+            all.extend(parse_seed(SUPPLEMENT));
             all
         });
         let same_len = vectors
@@ -553,7 +678,7 @@ impl Kb {
         if k.is_empty() {
             return None;
         }
-        self.entries.iter().position(|e| e.keys().any(|x| x == k))
+        self.index.key_match(&k)
     }
 
     pub fn add_user_entry(
@@ -562,9 +687,10 @@ impl Kb {
         def: &str,
         category: &str,
         aliases: Vec<String>,
+        example: &str,
     ) -> Result<String, String> {
         let name = name.trim();
-        if name.is_empty() || def.trim().is_empty() {
+        if norm_key(name).is_empty() || def.trim().is_empty() {
             return Err("Name and definition are required".into());
         }
         if let Some(i) = self.duplicate_of(name) {
@@ -572,6 +698,9 @@ impl Kb {
                 "Already in the dictionary as “{}”",
                 self.entries[i].name
             ));
+        }
+        if let Some(alias) = aliases.iter().find(|a| self.duplicate_of(a).is_some()) {
+            return Err(format!("Alias “{alias}” is already in use"));
         }
         let mut id = format!("my-{}", util::slug(name));
         while self.find(&id).is_some() {
@@ -587,7 +716,7 @@ impl Kb {
                 category.trim().to_string()
             },
             def: def.trim().to_string(),
-            say: String::new(),
+            say: example.trim().to_string(),
             wiki: Some(name.to_string()),
             origin: Origin::User,
             citations: vec![Citation {
@@ -836,6 +965,33 @@ mod tests {
     }
 
     #[test]
+    fn offline_notebook_and_flexible_lookup() {
+        let kb = Kb::build(KbUser::default());
+        for (q, name) in [
+            ("typogrpahy", "Typography"),
+            ("visul hierachy", "Visual hierarchy"),
+            ("keybaord focus", "Focus state"),
+            ("early button press", "Input buffering"),
+            ("spelling mistakes", "Fuzzy search"),
+        ] {
+            let hits = kb.index.search(q, None, 5);
+            assert!(
+                hits.iter().any(|h| kb.entries[h.idx].name == name),
+                "{q}: {hits:?}"
+            );
+        }
+        for term in parse_seed(SUPPLEMENT) {
+            let i = kb.find(&term.id).expect(&term.name);
+            assert!(!kb.index.related(i, 4).is_empty());
+        }
+        assert!(near("café", "cafe"));
+        assert!(!near("front", "fonts"));
+        kb.index.search("字体大小 café", None, 4);
+        let i = kb.find("juiciness").unwrap();
+        assert!(kb.index.related(i, 6).iter().all(|j| *j != i));
+    }
+
+    #[test]
     fn lexical_search_ranks_names_first() {
         let kb = Kb::build(KbUser::default());
         let hits = kb.index.search("affordance", None, 5);
@@ -850,11 +1006,11 @@ mod tests {
     fn user_entries_dedupe_and_review_flow() {
         let mut kb = Kb::build(KbUser::default());
         assert!(
-            kb.add_user_entry("Micro-interactions", "x", "", vec![])
+            kb.add_user_entry("Micro-interactions", "x", "", vec![], "")
                 .is_err()
         );
         let id = kb
-            .add_user_entry("Chunky buttons", "Big, tactile buttons", "", vec![])
+            .add_user_entry("Chunky buttons", "Big, tactile buttons", "", vec![], "")
             .unwrap();
         let ex = Extract {
             text: "t".into(),

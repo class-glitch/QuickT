@@ -215,6 +215,7 @@ enum Overlay {
     AddTerm {
         name: String,
         def: String,
+        example: String,
         aliases: String,
         category: String,
         focus: bool,
@@ -572,10 +573,8 @@ impl App {
                 .filter_map(|id| self.kb.find(id))
                 .collect();
             self.rows.extend(recent.iter().map(|&i| Row::Entry(i)));
-            for (i, e) in self.kb.entries.iter().enumerate() {
-                if (e.origin == Origin::Notebook || e.origin == Origin::User || e.is_prompt())
-                    && !recent.contains(&i)
-                {
+            for i in 0..self.kb.entries.len() {
+                if !recent.contains(&i) {
                     self.rows.push(Row::Entry(i));
                 }
             }
@@ -739,6 +738,7 @@ impl App {
                 self.overlay = Overlay::AddTerm {
                     name,
                     def: String::new(),
+                    example: String::new(),
                     aliases: String::new(),
                     category: String::new(),
                     focus: true,
@@ -1193,8 +1193,10 @@ impl App {
         let p = ui.painter_at(r);
         p.hline(r.x_range(), r.max.y - 0.5, Stroke::new(1.0, theme::LINE));
         let mut x = r.min.x + 18.0;
-        p.circle_filled(pos2(x + 4.0, r.center().y), 4.5, theme::ACCENT);
-        x += 14.0;
+        if theme::pip(ui, pos2(x + 13., r.center().y)) {
+            self.toast("Pip here. I collect words and crumbs.");
+        }
+        x += 38.;
         let w = p
             .text(
                 pos2(x, r.center().y),
@@ -1207,30 +1209,27 @@ impl App {
         x += w + 26.0;
         for (m, label, action) in MODES {
             let active = self.mode == m;
-            let g = p.layout_no_wrap(label.to_string(), theme::display(14.0), Color32::WHITE);
-            let key = self.cfg.label(action).replace("Ctrl+", "^");
-            let kg = p.layout_no_wrap(key, theme::mono(10.0), Color32::WHITE);
-            let tw = g.size().x + kg.size().x + 22.0;
+            let g = p.layout_no_wrap(
+                label.to_string(),
+                if active {
+                    theme::display(14.0)
+                } else {
+                    theme::body(14.)
+                },
+                if active { theme::TEXT } else { theme::MUTED },
+            );
+            let tw = g.size().x + 24.;
             let tr = Rect::from_min_size(pos2(x, r.min.y + 8.0), vec2(tw, r.height() - 16.0));
             let resp = ui.interact(tr, ui.scope_id().with(("tab", label)), Sense::click());
-            if active {
-                p.rect_filled(tr, 8, theme::RAISED);
-            } else if resp.hovered() {
-                p.rect_filled(tr, 8, theme::SURFACE2);
+            if resp.hovered() {
+                p.rect_filled(tr, 6, theme::SURFACE2);
             }
             p.galley(
-                pos2(tr.min.x + 9.0, tr.center().y - g.size().y / 2.0),
+                pos2(tr.left() + 12., tr.center().y - g.size().y / 2.),
                 g,
                 if active { theme::TEXT } else { theme::MUTED },
             );
-            p.galley(
-                pos2(
-                    tr.max.x - 9.0 - kg.size().x,
-                    tr.center().y - kg.size().y / 2.0 + 1.0,
-                ),
-                kg,
-                if active { theme::ACCENT } else { theme::FAINT },
-            );
+            let resp = resp.on_hover_text(self.cfg.label(action));
             if resp.clicked() {
                 self.mode = m;
                 self.overlay = Overlay::None;
@@ -1245,18 +1244,9 @@ impl App {
         let mut rx = r.max.x - 16.0;
         let help = Rect::from_center_size(pos2(rx - 12.0, r.center().y), vec2(24.0, 24.0));
         let hr = ui.interact(help, ui.scope_id().with("help"), Sense::click());
-        p.circle_stroke(
-            help.center(),
-            10.0,
-            Stroke::new(
-                1.0,
-                if hr.hovered() {
-                    theme::TEXT
-                } else {
-                    theme::LINE_STRONG
-                },
-            ),
-        );
+        if hr.hovered() {
+            p.circle_filled(help.center(), 12., theme::RAISED);
+        }
         p.text(
             help.center(),
             Align2::CENTER_CENTER,
@@ -1267,8 +1257,25 @@ impl App {
         if hr.clicked() {
             self.overlay = Overlay::Help;
         }
-        rx -= 36.0;
-        if pending > 0 || self.update_job.is_some() {
+        rx -= 36.;
+        if matches!(self.overlay, Overlay::None) && rx - x >= 190. {
+            let import = Rect::from_center_size(pos2(rx - 35., r.center().y), vec2(70., 30.));
+            if ui
+                .put(import, egui::Button::new("Import").frame(false))
+                .on_hover_text("Import a Markdown or PDF glossary")
+                .clicked()
+            {
+                self.mode = Mode::Lookup;
+                self.start_import(&ctx, None);
+            }
+            let note = import.translate(vec2(-91., 0.)).expand2(vec2(19., 0.));
+            if ui.put(note, egui::Button::new("+ New note")).clicked() {
+                self.mode = Mode::Lookup;
+                self.run_cmd(Cmd::AddTerm, &ctx);
+            }
+            rx -= 200.;
+        }
+        if (pending > 0 || self.update_job.is_some()) && rx - x > 186. {
             let label = if self.update_job.is_some() {
                 "updating…".to_string()
             } else {
@@ -1399,6 +1406,34 @@ impl App {
             v
         };
         for (i, (label, key)) in pairs.iter().enumerate() {
+            if self.mode == Mode::Lookup && i > 0 {
+                let primary = key == "Enter";
+                let w = if primary { 148. } else { 106. };
+                let rect = Rect::from_center_size(pos2(x - w / 2., r.center().y), vec2(w, 30.));
+                let text = egui::RichText::new(format!("{label}   {key}"))
+                    .font(theme::display(12.5))
+                    .color(if primary { theme::BG } else { theme::TEXT });
+                if ui
+                    .put(
+                        rect,
+                        egui::Button::new(text).fill(if primary {
+                            theme::TEXT
+                        } else {
+                            theme::SURFACE2
+                        }),
+                    )
+                    .clicked()
+                    && matches!(self.overlay, Overlay::None)
+                {
+                    if primary {
+                        self.copy_selected(false);
+                    } else {
+                        self.pending_cmd = Some(Cmd::Pin);
+                    }
+                }
+                x -= w + 8.;
+                continue;
+            }
             let kw = theme::keycap(&p, pos2(x, r.center().y), key);
             x -= kw + 7.0;
             let lw = p
@@ -1459,7 +1494,7 @@ impl App {
             None => {
                 let mut job = egui::text::LayoutJob::simple_singleline(
                     status,
-                    theme::mono(11.0),
+                    theme::body(12.0),
                     theme::FAINT,
                 );
                 job.wrap = egui::text::TextWrapping {
@@ -1561,7 +1596,7 @@ impl App {
         );
         let field = Rect::from_min_max(
             pos2(bar.min.x + 50.0, bar.min.y + 12.0),
-            pos2(bar.max.x - 251.0, bar.max.y - 12.0),
+            pos2(bar.max.x - 24.0, bar.max.y - 12.0),
         );
         let mut child = ui.new_child(
             egui::UiBuilder::new()
@@ -1584,7 +1619,7 @@ impl App {
                     egui::RichText::new("Describe what you mean, or type a term…")
                         .color(theme::FAINT),
                 )
-                .font(theme::display(20.0))
+                .font(theme::body(20.0))
                 .frame(egui::Frame::NONE)
                 .desired_width(field.width())
                 .return_key(None),
@@ -1592,37 +1627,6 @@ impl App {
         if wants_focus && !te.has_focus() {
             te.request_focus();
         }
-        let import_rect =
-            Rect::from_center_size(pos2(bar.max.x - 194.0, bar.center().y), vec2(78.0, 32.0));
-        if ui
-            .put(
-                import_rect,
-                egui::Button::new(egui::RichText::new("Import").font(theme::display(13.0))),
-            )
-            .on_hover_text("Choose a Markdown or PDF file, or drop it into Lookup")
-            .clicked()
-            && !overlay_open
-        {
-            self.start_import(&ctx, None);
-        }
-        let sem_ready = self.semantic_ready();
-        p.text(
-            pos2(bar.max.x - 22.0, bar.center().y),
-            Align2::RIGHT_CENTER,
-            if sem_ready {
-                "Concept search"
-            } else {
-                "Quick lookup"
-            },
-            theme::body(13.0),
-            theme::FAINT,
-        );
-        p.circle_filled(
-            pos2(bar.max.x - 140.0, bar.center().y),
-            3.5,
-            if sem_ready { theme::GOOD } else { theme::FAINT },
-        );
-
         if self.query != self.last_query {
             self.last_query = self.query.clone();
             self.run_search();
@@ -1635,12 +1639,12 @@ impl App {
         }
 
         let body = Rect::from_min_max(pos2(rect.min.x, bar.max.y), rect.max);
-        let list_w = (body.width() * 0.45).clamp(320.0, 520.0);
+        let list_w = (body.width() * 0.32).clamp(232.0, 420.0);
         let list = Rect::from_min_max(body.min, pos2(body.min.x + list_w, body.max.y));
         let detail = Rect::from_min_max(pos2(list.max.x, body.min.y), body.max);
         p.vline(list.max.x, body.y_range(), Stroke::new(1.0, theme::LINE));
         self.results(ui, list);
-        self.detail(ui, detail.shrink2(vec2(28.0, 22.0)));
+        self.detail(ui, detail.shrink2(vec2(36.0, 28.0)));
     }
 
     fn row_section(&self, i: usize) -> &'static str {
@@ -1657,7 +1661,7 @@ impl App {
                     } else if entry.origin == Origin::User {
                         "My terms"
                     } else {
-                        "From your notebook"
+                        "Notebook"
                     }
                 } else {
                     "Relevant concepts"
@@ -1712,12 +1716,23 @@ impl App {
                         );
                     }
                     let (r, resp) =
-                        ui.allocate_exact_size(vec2(ui.available_width(), 56.0), Sense::click());
+                        ui.allocate_exact_size(vec2(ui.available_width(), 45.0), Sense::click());
                     let selected = i == self.sel;
+                    if !ui.is_rect_visible(r) && !(selected && self.scroll_to_sel) {
+                        continue;
+                    }
                     let pr = ui.painter();
                     let inner = r.shrink2(vec2(8.0, 2.0));
                     if selected {
-                        pr.rect_filled(inner, 9, theme::RAISED);
+                        pr.rect_filled(
+                            inner,
+                            6,
+                            if matches!(self.rows[i], Row::Entry(_)) {
+                                theme::TEXT
+                            } else {
+                                theme::RAISED
+                            },
+                        );
                     } else if resp.hovered() {
                         pr.rect_filled(inner, 9, theme::SURFACE2);
                     }
@@ -1729,32 +1744,20 @@ impl App {
                                 .prompt
                                 .draft()
                                 .is_some_and(|d| d.pinned.contains(&entry.id));
-                            pr.text(
-                                pos2(tx, inner.min.y + 9.0),
-                                Align2::LEFT_TOP,
-                                &entry.name,
-                                theme::display(15.0),
-                                theme::TEXT,
+                            let mut job = egui::text::LayoutJob::simple_singleline(
+                                entry.name.clone(),
+                                if selected {
+                                    theme::display(15.)
+                                } else {
+                                    theme::body(15.)
+                                },
+                                if selected { theme::BG } else { theme::TEXT },
                             );
-                            let def_w = inner.width() - 60.0;
-                            let g = pr.layout(
-                                entry.def.clone(),
-                                theme::body(12.5),
-                                theme::MUTED,
-                                f32::INFINITY,
-                            );
-                            let def = if g.size().x > def_w {
-                                truncate(pr, &entry.def, def_w)
-                            } else {
-                                entry.def.clone()
-                            };
-                            pr.text(
-                                pos2(tx, inner.min.y + 31.0),
-                                Align2::LEFT_TOP,
-                                def,
-                                theme::body(12.5),
-                                theme::MUTED,
-                            );
+                            job.wrap.max_width = inner.width() - 68.;
+                            job.wrap.max_rows = 1;
+                            job.wrap.break_anywhere = true;
+                            let g = pr.layout_job(job);
+                            pr.galley(pos2(tx, inner.center().y - g.size().y / 2.), g, theme::TEXT);
                             // Copy affordance (as in the concept-search reference).
                             let cr = Rect::from_center_size(
                                 pos2(inner.max.x - 22.0, inner.min.y + 18.0),
@@ -1763,7 +1766,9 @@ impl App {
                             let cresp =
                                 ui.interact(cr, ui.scope_id().with(("copy", i)), Sense::click());
                             if selected || resp.hovered() || cresp.hovered() {
-                                let col = if cresp.hovered() {
+                                let col = if selected {
+                                    theme::BG
+                                } else if cresp.hovered() {
                                     theme::TEXT
                                 } else {
                                     theme::FAINT
@@ -1784,7 +1789,7 @@ impl App {
                                     ),
                                     2,
                                     if selected {
-                                        theme::RAISED
+                                        theme::TEXT
                                     } else {
                                         theme::SURFACE2
                                     },
@@ -1807,7 +1812,7 @@ impl App {
                                 pr.circle_filled(
                                     pos2(inner.max.x - 46.0, inner.min.y + 18.0),
                                     3.5,
-                                    theme::ACCENT,
+                                    if selected { theme::BG } else { theme::ACCENT },
                                 );
                             }
                         }
@@ -1832,7 +1837,7 @@ impl App {
                             pr.text(
                                 pos2(tx, inner.center().y),
                                 Align2::LEFT_CENTER,
-                                format!("+  Add “{}” to my dictionary", self.query.trim()),
+                                "+  Create a new note",
                                 theme::display(14.5),
                                 theme::ACCENT,
                             );
@@ -1903,16 +1908,11 @@ impl App {
         egui::ScrollArea::vertical().id_salt(("detail", i)).auto_shrink([false, false]).show(&mut child, |ui| {
             ui.spacing_mut().item_spacing.y = 6.0;
             ui.horizontal(|ui| {
-                chip(ui, &e.category.to_uppercase(), theme::MUTED);
-                if !e.category.eq_ignore_ascii_case(e.origin.label()) {
-                    chip(ui, &e.origin.label().to_uppercase(), if e.origin == Origin::Notebook { theme::ACCENT } else { theme::FAINT });
-                }
-                if pinned {
-                    chip(ui, "PINNED", theme::GOOD);
-                }
+                ui.label(egui::RichText::new(format!("{}   /   {}", e.origin.label(),e.category)).font(theme::body(13.)).color(theme::MUTED));
+                if pinned {ui.label("· Pinned");}
             });
             ui.add_space(4.0);
-            ui.add(egui::Label::new(egui::RichText::new(&e.name).font(theme::display(32.0)).color(theme::TEXT)).wrap());
+            ui.add(egui::Label::new(egui::RichText::new(&e.name).font(theme::display(37.0)).color(theme::TEXT)).wrap());
             if e.is_prompt() {
                 ui.add_space(4.0);
                 egui::Frame::new().fill(theme::SURFACE).stroke(Stroke::new(1.0, theme::LINE)).corner_radius(10).inner_margin(14).show(ui, |ui| {
@@ -1920,24 +1920,20 @@ impl App {
                 });
                 ui.label(egui::RichText::new("Enter copies this prompt").font(theme::mono(11.0)).color(theme::FAINT));
             } else {
-                ui.add(egui::Label::new(egui::RichText::new(&e.def).font(theme::body(17.0)).color(theme::TEXT)).wrap());
+                ui.add(egui::Label::new(egui::RichText::new(&e.def).font(theme::body(18.0)).color(theme::TEXT)).wrap());
             }
             if !e.say.is_empty() {
                 ui.add_space(10.0);
-                ui.label(egui::RichText::new("SAY IT LIKE").font(theme::mono(10.5)).color(theme::FAINT));
-                let resp = egui::Frame::new().fill(theme::SURFACE).corner_radius(8).inner_margin(egui::Margin { left: 14, right: 12, top: 10, bottom: 10 }).show(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.add(egui::Label::new(egui::RichText::new(format!("“{}”", e.say)).font(theme::body(14.0)).color(theme::MUTED)).wrap());
-                });
-                let r = resp.response.rect;
-                ui.painter().vline(r.min.x + 1.0, r.y_range().shrink(6.0), Stroke::new(2.0, theme::ACCENT));
+                ui.label(egui::RichText::new("Prompt example").font(theme::display(15.)));
+                ui.add(egui::Label::new(egui::RichText::new(&e.say).font(theme::body(16.)).color(theme::MUTED)).wrap());
             }
             if !e.aliases.is_empty() {
                 ui.add_space(6.0);
-                ui.add(egui::Label::new(egui::RichText::new(format!("Also: {}", e.aliases.join(", "))).font(theme::mono(11.5)).color(theme::FAINT)).wrap());
+                ui.add(egui::Label::new(egui::RichText::new(format!("Also called {}", e.aliases.join(", "))).font(theme::body(13.5)).color(theme::FAINT)).wrap());
             }
             ui.add_space(12.0);
-            ui.label(egui::RichText::new("REFERENCE").font(theme::mono(10.5)).color(theme::FAINT));
+            if accepted.is_some() || e.wiki.is_some() || pending {
+            ui.label(egui::RichText::new("Reference").font(theme::display(15.)));
             match &accepted {
                 Some(x) => {
                     ui.add(egui::Label::new(egui::RichText::new(updates::clamp_text(&x.text)).font(theme::body(13.5)).color(theme::MUTED)).wrap());
@@ -1959,21 +1955,23 @@ impl App {
                     ui.label(egui::RichText::new(msg).font(theme::body(13.0)).color(theme::FAINT));
                 }
             }
+            }
             if !related.is_empty() {
                 ui.add_space(12.0);
-                ui.label(egui::RichText::new("RELATED").font(theme::mono(10.5)).color(theme::FAINT));
+                ui.label(egui::RichText::new("Related terms").font(theme::display(15.)));
                 ui.horizontal_wrapped(|ui| {
+                    ui.spacing_mut().item_spacing.x=16.;
                     for (j, name) in &related {
-                        if ui.add(egui::Button::new(egui::RichText::new(name).font(theme::body(13.0))).corner_radius(14)).clicked() {
+                        if ui.add(egui::Button::new(egui::RichText::new(name).font(theme::body(14.0)).underline()).frame(false)).clicked() {
                             jump = Some(*j);
                         }
                     }
                 });
             }
             ui.add_space(12.0);
-            ui.label(egui::RichText::new("SOURCES").font(theme::mono(10.5)).color(theme::FAINT));
+            ui.label(egui::RichText::new("Sources").font(theme::display(15.)));
             for c in &e.citations {
-                ui.label(egui::RichText::new(c.short()).font(theme::mono(11.0)).color(theme::MUTED));
+                ui.label(egui::RichText::new(c.short()).font(theme::body(13.0)).color(theme::MUTED));
             }
             ui.add_space(20.0);
         });
@@ -2131,7 +2129,7 @@ impl App {
                 let r = Rect::from_center_size(
                     content.center(),
                     vec2(
-                        content.width().min(660.0) - 32.0,
+                        content.width().min(980.0) - 32.0,
                         content.height().min(620.0) - 32.0,
                     ),
                 );
@@ -2142,7 +2140,9 @@ impl App {
                         .layout(egui::Layout::top_down(egui::Align::Min)),
                 );
                 c.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Import terminology").font(theme::display(20.0)));
+                    ui.label(
+                        egui::RichText::new("Review imported terms").font(theme::display(20.0)),
+                    );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         close |= ui.button("Close").clicked();
                     });
@@ -2190,61 +2190,60 @@ impl App {
                             .show(&mut c, |ui| {
                                 for (index, term) in doc.terms.iter_mut().enumerate() {
                                     ui.push_id(index, |ui| {
+                                        let status = match preview.rows[index] {
+                                            Status::Duplicate => "Duplicate · skipped",
+                                            Status::Ambiguous => "Conflicting definition",
+                                            Status::Review => "Needs review",
+                                            Status::Unrecognized => "Missing text",
+                                            Status::Excluded => "Skipped",
+                                            Status::Ready => "Ready",
+                                        };
                                         ui.horizontal(|ui| {
-                                            ui.checkbox(&mut term.include, "Include");
-                                            ui.label(
-                                                egui::RichText::new(&term.locator)
-                                                    .font(theme::mono(11.0))
-                                                    .color(theme::MUTED),
+                                            ui.checkbox(&mut term.include, "")
+                                                .on_hover_text("Include this term");
+                                            let width = ui.available_width();
+                                            ui.add(
+                                                egui::TextEdit::singleline(&mut term.name)
+                                                    .hint_text("Term")
+                                                    .desired_width(width * 0.25),
                                             );
-                                            match preview.rows[index] {
-                                                Status::Duplicate => {
-                                                    ui.colored_label(
-                                                        theme::BAD,
-                                                        "Duplicate — won't overwrite",
-                                                    );
-                                                }
-                                                Status::Ambiguous => {
-                                                    ui.colored_label(
-                                                        theme::BAD,
-                                                        "Ambiguous — same term listed above; edit or exclude",
-                                                    );
-                                                }
-                                                Status::Review => {
-                                                    ui.colored_label(
-                                                        theme::ACCENT,
-                                                        "Needs review — tick Include to confirm",
-                                                    );
-                                                }
-                                                Status::Unrecognized => {
-                                                    ui.colored_label(
-                                                        theme::BAD,
-                                                        "Name and definition required",
-                                                    );
-                                                }
-                                                _ => {}
-                                            }
+                                            ui.add(
+                                                egui::TextEdit::singleline(&mut term.def)
+                                                    .hint_text("Definition")
+                                                    .desired_width(width * 0.75 - 184.),
+                                            )
+                                            .on_hover_text(&term.def);
+                                            ui.label(
+                                                egui::RichText::new(status)
+                                                    .font(theme::body(13.))
+                                                    .color(
+                                                        if preview.rows[index] == Status::Ready {
+                                                            theme::TEXT
+                                                        } else {
+                                                            theme::MUTED
+                                                        },
+                                                    ),
+                                            );
                                         });
-                                        ui.label("Term");
-                                        ui.add(
-                                            egui::TextEdit::singleline(&mut term.name)
-                                                .desired_width(f32::INFINITY),
-                                        );
-                                        ui.label("Definition");
-                                        ui.add(
-                                            egui::TextEdit::multiline(&mut term.def)
-                                                .desired_width(f32::INFINITY)
-                                                .desired_rows(2),
-                                        );
-                                        ui.label("Example");
-                                        ui.add(
-                                            egui::TextEdit::singleline(&mut term.example)
-                                                .desired_width(f32::INFINITY),
-                                        );
-                                        ui.label("Category");
-                                        ui.add(
-                                            egui::TextEdit::singleline(&mut term.category)
-                                                .desired_width(f32::INFINITY),
+                                        ui.collapsing(
+                                            format!("{} · Example and category", term.locator),
+                                            |ui| {
+                                                ui.add(
+                                                    egui::TextEdit::multiline(&mut term.def)
+                                                        .hint_text("Full definition")
+                                                        .desired_rows(2)
+                                                        .desired_width(f32::INFINITY),
+                                                );
+                                                ui.add(
+                                                    egui::TextEdit::singleline(&mut term.example)
+                                                        .hint_text("Prompt example")
+                                                        .desired_width(f32::INFINITY),
+                                                );
+                                                ui.add(
+                                                    egui::TextEdit::singleline(&mut term.category)
+                                                        .hint_text("Category"),
+                                                );
+                                            },
                                         );
                                         ui.separator();
                                     });
@@ -2267,47 +2266,49 @@ impl App {
                 name,
                 def,
                 aliases,
+                example,
                 category,
                 focus,
             } => {
-                let r = Rect::from_center_size(content.center(), vec2(560.0, 340.0));
+                let r = Rect::from_center_size(content.center(), vec2(580.0, 422.0));
                 crate::canvas::float_panel(&p, r);
                 let mut c = ui.new_child(
                     egui::UiBuilder::new()
                         .max_rect(r.shrink(22.0))
                         .layout(egui::Layout::top_down(egui::Align::Min)),
                 );
-                c.label(egui::RichText::new("Add a term").font(theme::display(20.0)));
+                c.label(egui::RichText::new("New note").font(theme::display(20.0)));
                 c.add_space(6.0);
                 c.label(
-                    egui::RichText::new("NAME")
-                        .font(theme::mono(10.5))
-                        .color(theme::FAINT),
+                    egui::RichText::new("Term")
+                        .font(theme::body(13.))
+                        .color(theme::MUTED),
                 );
-                let n = c.add(
+                let name_id = c.make_persistent_id("note-name");
+                if std::mem::take(focus) {
+                    c.memory_mut(|m| m.request_focus(name_id));
+                }
+                c.add(
                     egui::TextEdit::singleline(name)
+                        .id(name_id)
                         .font(theme::body(15.0))
                         .desired_width(f32::INFINITY)
                         .margin(vec2(8.0, 6.0)),
                 );
-                if std::mem::take(focus) {
-                    n.request_focus();
-                }
                 let dup = self.kb.duplicate_of(name);
-                if let Some(d) = dup {
+                if dup.is_some() {
                     c.label(
-                        egui::RichText::new(format!(
-                            "Already in the dictionary as “{}” — no duplicate will be created",
-                            self.kb.entries[d].name
-                        ))
+                        egui::RichText::new(
+                            "That term or alias already exists. Choose another name.",
+                        )
                         .font(theme::body(12.0))
                         .color(theme::BAD),
                     );
                 }
                 c.label(
-                    egui::RichText::new("DEFINITION (in your own words)")
-                        .font(theme::mono(10.5))
-                        .color(theme::FAINT),
+                    egui::RichText::new("Definition")
+                        .font(theme::body(13.))
+                        .color(theme::MUTED),
                 );
                 c.add(
                     egui::TextEdit::multiline(def)
@@ -2316,11 +2317,21 @@ impl App {
                         .desired_width(f32::INFINITY)
                         .margin(vec2(8.0, 6.0)),
                 );
-                c.label(
-                    egui::RichText::new("ALIASES (comma separated) · CATEGORY")
-                        .font(theme::mono(10.5))
-                        .color(theme::FAINT),
-                );
+                c.horizontal(|ui| {
+                    ui.allocate_ui(vec2(300., 16.), |ui| {
+                        ui.set_width(300.);
+                        ui.label(
+                            egui::RichText::new("Aliases (comma separated)")
+                                .font(theme::body(13.))
+                                .color(theme::MUTED),
+                        );
+                    });
+                    ui.label(
+                        egui::RichText::new("Category")
+                            .font(theme::body(13.))
+                            .color(theme::MUTED),
+                    );
+                });
                 c.horizontal(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(aliases)
@@ -2336,11 +2347,33 @@ impl App {
                             .margin(vec2(8.0, 6.0)),
                     );
                 });
+                c.label(
+                    egui::RichText::new("Prompt example (optional)")
+                        .font(theme::body(13.))
+                        .color(theme::MUTED),
+                );
+                c.add(
+                    egui::TextEdit::singleline(example)
+                        .hint_text("How would you use this term?")
+                        .desired_width(f32::INFINITY)
+                        .margin(vec2(8., 6.)),
+                );
                 c.add_space(8.0);
                 let save_key = ctx.input(|i| i.key_pressed(Key::Enter) && i.modifiers.ctrl);
                 let save_btn = c.horizontal(|ui| {
-                    let b = ui.add(egui::Button::new(egui::RichText::new("Save term   Ctrl+Enter").font(theme::display(13.0)).color(theme::BG)).fill(theme::ACCENT));
-                    ui.label(egui::RichText::new("Esc cancels · a cited Wikipedia reference is looked up on the next update").font(theme::body(11.5)).color(theme::FAINT));
+                    let b = ui.add(
+                        egui::Button::new(
+                            egui::RichText::new("Save note   Ctrl+Enter")
+                                .font(theme::display(13.0))
+                                .color(theme::BG),
+                        )
+                        .fill(theme::ACCENT),
+                    );
+                    ui.label(
+                        egui::RichText::new("Esc cancels · Wikipedia lookup on the next update")
+                            .font(theme::body(11.5))
+                            .color(theme::FAINT),
+                    );
                     b.clicked()
                 });
                 if (save_key || save_btn.inner) && dup.is_none() {
@@ -2350,7 +2383,7 @@ impl App {
                         .filter(|s| !s.is_empty())
                         .collect();
                     let (nm, df, ct) = (name.clone(), def.clone(), category.clone());
-                    match self.kb.add_user_entry(&nm, &df, &ct, al) {
+                    match self.kb.add_user_entry(&nm, &df, &ct, al, example) {
                         Ok(id) => {
                             self.kb_dirty = true;
                             self.query = nm.clone();
@@ -2362,7 +2395,6 @@ impl App {
                         Err(e) => self.toasts.push((e, f64::NAN)),
                     }
                 }
-                close = close && !blocker.clicked() || close;
             }
             Overlay::Updates { sel } => {
                 let pending = self.kb.user.pending.clone();
@@ -2415,7 +2447,7 @@ impl App {
                     r.min + vec2(22.0, 50.0),
                     Align2::LEFT_TOP,
                     status,
-                    theme::mono(11.0),
+                    theme::body(12.0),
                     theme::FAINT,
                 );
                 p.text(
@@ -2867,45 +2899,6 @@ impl App {
             Row::AddTerm => "+add".into(),
         }
     }
-}
-
-fn chip(ui: &mut egui::Ui, text: &str, col: Color32) {
-    let g = ui
-        .painter()
-        .layout_no_wrap(text.to_string(), theme::mono(10.0), col);
-    let (r, _) = ui.allocate_exact_size(vec2(g.size().x + 14.0, 20.0), Sense::hover());
-    ui.painter().rect_stroke(
-        r,
-        10,
-        Stroke::new(1.0, col.gamma_multiply(0.6)),
-        egui::StrokeKind::Inside,
-    );
-    ui.painter()
-        .galley(pos2(r.min.x + 7.0, r.center().y - g.size().y / 2.0), g, col);
-}
-
-fn truncate(p: &egui::Painter, s: &str, max_w: f32) -> String {
-    let chars: Vec<char> = s.chars().collect();
-    let (mut lo, mut hi) = (0, chars.len());
-    while lo < hi {
-        let mid = (lo + hi).div_ceil(2);
-        let t: String = chars[..mid].iter().collect::<String>() + "…";
-        if p.layout_no_wrap(t, theme::body(12.5), Color32::WHITE)
-            .size()
-            .x
-            <= max_w
-        {
-            lo = mid;
-        } else {
-            hi = mid - 1;
-        }
-    }
-    chars[..lo]
-        .iter()
-        .collect::<String>()
-        .trim_end()
-        .to_string()
-        + "…"
 }
 
 impl eframe::App for App {

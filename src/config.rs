@@ -188,7 +188,7 @@ pub const ACTIONS: &[(&str, &[&str], &str)] = &[
     (
         "board.note",
         &["Enter"],
-        "Canvas: edit borrow / avoid notes",
+        "Canvas: notes · Carousel: enlarge",
     ),
     ("board.copy", &["Ctrl+C"], "Copy reference image"),
     ("board.search", &["Ctrl+F"], "Search references"),

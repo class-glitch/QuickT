@@ -1,0 +1,27 @@
+# QuickT 1.1 supplemental notebook. User definitions take priority over these entries.
+Fuzzy search | typo tolerance, spelling mistakes, misspelled words, approximate matching | Search | Find likely matches even when a letter is missing, added, swapped or mistyped. | Suggest hierarchy for hierachy without replacing the typed query. | - | C
+Semantic search | search by meaning, related concepts, natural language search | Search | Rank results by how closely their meaning matches a query. | Find visual hierarchy when I describe not knowing where to look. | - | C
+Faceted search | filter by category, narrow results, filters | Search | Narrow a result set by choosing values such as source, date or category. | Let me limit results to entries imported from my notebook. | - | C
+Autocomplete | typeahead, search suggestions, predictive text | Search | Suggest completions while the user types. | Offer matching term names as soon as I type the first few letters. | - | C
+Search ranking | result relevance, best result first | Search | The rules that order results by estimated usefulness. | Rank an exact title above a passing mention in a definition. | - | C
+Synonym | alternate wording, same meaning, aliases | Search | A word or phrase that shares a meaning with another expression. | Let breathing room find whitespace. | - | C
+Disambiguation | multiple meanings, conflicting definitions | Search | Distinguish entries with similar names but different meanings. | Show whether scale refers to typography or a canvas transform. | - | C
+Focus order | tab order, keyboard navigation, tabbing | Accessibility | The sequence of controls visited by keyboard navigation. | Move from search to the result list before the detail actions. | - | C
+Focus trap | trapped keyboard, modal focus | Accessibility | A boundary that keeps keyboard focus within a region until it closes. | Keep Tab inside the dialog and return focus when it closes. | - | C
+Accessible name | screen reader label, icon label | Accessibility | The label assistive technology announces for a control. | Announce the magnifier as Search references. | - | C
+Hit target | target size, tap area, tiny buttons, hard to click | Interaction | The area in which a click or tap activates a control. | Enlarge the hit target without enlarging the icon. | - | C
+Hover preview | peek, magnify on hover, bigger on hover | Interaction | Show more detail after a pointer rests on an item without changing selection. | Enlarge the image after a brief pause and dismiss it on pointer exit. | - | C
+Scroll snapping | snap scrolling, paging, snap to item | Interaction | Settle a scrolling view at a meaningful boundary. | Center the selected image when moving through the carousel. | - | C
+Object fit | contain vs cover, letterboxing, cropping | Layout | How an image fits a box when their aspect ratios differ. | Show the entire image without stretching or cropping it. | - | C
+Baseline grid | text baselines, vertical rhythm | Type | A repeated spacing interval that aligns text across columns. | Align the first line of each label with the adjacent value. | - | C
+Optical alignment | looks off center, visual centering | Layout | Adjust placement for perceived balance rather than geometric bounds alone. | Shift the play triangle slightly right so it looks centered. | - | C
+Layout shift | jumping content, things move while loading | Layout | A change in the position of visible elements as a page updates. | Keep the save action still while the preview loads. | - | C
+Debouncing | wait until typing stops, delay repeated input | Development | Run work once after a burst of events settles. | Wait until typing pauses before sending the request. | - | C
+Throttling | limit event rate, rate limiting | Development | Cap how often work runs during repeated events. | Limit progress updates while decoding images. | - | C
+Virtual scrolling | windowing, long lists, lazy rows | Development | Render only the visible part of a long collection and a small buffer. | Draw just the rows in the viewport. | - | C
+Input buffering | queued input, early button press, input queue | Game | Store an early action briefly so it can run when allowed. | Remember a jump pressed just before landing. | - | C
+Coyote time | late jump, ledge grace period | Game | A short window in which a player can still jump after leaving a ledge. | Allow a jump for a few frames after walking off a platform. | - | C
+Input latency | input lag, slow controls, delayed reaction | Game | The time from an input to its observable response. | Start the pressed state immediately on pointer down. | - | C
+Focus restoration | return focus, lost selection | Accessibility | Return keyboard control to the element that opened a temporary view. | Restore the selected thumbnail after closing the preview. | - | C
+Progress indicator | progress bar, remaining work | Interaction | A visual measure of how much work is complete. | Show the number of processed files out of the total. | - | C
+Empty search results | no results, nothing found | Search | A search state with no suitable matches and a path to recovery. | Keep my query visible and offer to create a note from it. | - | C

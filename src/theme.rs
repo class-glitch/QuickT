@@ -1,19 +1,19 @@
 use eframe::egui::{self, Color32, FontData, FontDefinitions, FontFamily, FontId};
 use std::sync::Arc;
 
-pub const BG: Color32 = Color32::from_rgb(0, 0, 0);
-pub const SURFACE: Color32 = Color32::from_rgb(12, 12, 13);
-pub const SURFACE2: Color32 = Color32::from_rgb(20, 20, 22);
-pub const RAISED: Color32 = Color32::from_rgb(28, 28, 31);
-pub const LINE: Color32 = Color32::from_rgb(36, 36, 40);
-pub const LINE_STRONG: Color32 = Color32::from_rgb(58, 58, 64);
-pub const TEXT: Color32 = Color32::from_rgb(242, 242, 240);
-pub const MUTED: Color32 = Color32::from_rgb(146, 146, 152);
-pub const FAINT: Color32 = Color32::from_rgb(92, 92, 99);
-pub const ACCENT: Color32 = Color32::from_rgb(255, 106, 43);
-pub const ACCENT_DIM: Color32 = Color32::from_rgb(70, 32, 16);
-pub const GOOD: Color32 = Color32::from_rgb(120, 220, 140);
-pub const BAD: Color32 = Color32::from_rgb(255, 92, 92);
+pub const BG: Color32 = Color32::from_gray(0);
+pub const SURFACE: Color32 = Color32::from_gray(10);
+pub const SURFACE2: Color32 = Color32::from_gray(23);
+pub const RAISED: Color32 = Color32::from_gray(38);
+pub const LINE: Color32 = Color32::from_gray(39);
+pub const LINE_STRONG: Color32 = Color32::from_gray(77);
+pub const TEXT: Color32 = Color32::from_gray(248);
+pub const MUTED: Color32 = Color32::from_gray(185);
+pub const FAINT: Color32 = Color32::from_gray(151);
+pub const ACCENT: Color32 = Color32::from_gray(255);
+pub const ACCENT_DIM: Color32 = Color32::from_gray(52);
+pub const GOOD: Color32 = Color32::from_gray(224);
+pub const BAD: Color32 = Color32::from_gray(255);
 
 pub fn display(size: f32) -> FontId {
     FontId::new(size, FontFamily::Name("display".into()))
@@ -25,19 +25,19 @@ pub fn mono(size: f32) -> FontId {
     FontId::new(size, FontFamily::Monospace)
 }
 
-pub static SPACE_GROTESK_BOLD: &[u8] = include_bytes!("../assets/fonts/SpaceGrotesk-Bold.ttf");
-pub static SPACE_GROTESK_MEDIUM: &[u8] = include_bytes!("../assets/fonts/SpaceGrotesk-Medium.ttf");
+pub static ADWAITA_SEMIBOLD: &[u8] = include_bytes!("../assets/fonts/AdwaitaSans-600.ttf");
+pub static ADWAITA_REGULAR: &[u8] = include_bytes!("../assets/fonts/AdwaitaSans-400.ttf");
 pub static JETBRAINS_BOLD: &[u8] = include_bytes!("../assets/fonts/JetBrainsMono-Bold.ttf");
 
 pub fn install(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
     fonts.font_data.insert(
-        "sg-bold".into(),
-        Arc::new(FontData::from_static(SPACE_GROTESK_BOLD)),
+        "adwaita-semibold".into(),
+        Arc::new(FontData::from_static(ADWAITA_SEMIBOLD)),
     );
     fonts.font_data.insert(
-        "sg-medium".into(),
-        Arc::new(FontData::from_static(SPACE_GROTESK_MEDIUM)),
+        "adwaita-regular".into(),
+        Arc::new(FontData::from_static(ADWAITA_REGULAR)),
     );
     fonts.font_data.insert(
         "jb-bold".into(),
@@ -49,13 +49,13 @@ pub fn install(ctx: &egui::Context) {
         .cloned()
         .unwrap_or_default();
     let chain = |first: &str| {
-        // JetBrains Mono carries arrows and symbols the grotesk lacks.
+        // JetBrains Mono carries arrows and symbols Adwaita lacks.
         let mut v = vec![first.to_string(), "jb-bold".to_string()];
         v.extend(fallbacks.iter().cloned());
         v
     };
-    let display_chain = chain("sg-bold");
-    let body_chain = chain("sg-medium");
+    let display_chain = chain("adwaita-semibold");
+    let body_chain = chain("adwaita-regular");
     let mono_chain = chain("jb-bold");
     fonts
         .families
@@ -80,6 +80,7 @@ pub fn install(ctx: &egui::Context) {
         let v = &mut style.visuals;
         *v = egui::Visuals::dark();
         v.panel_fill = BG;
+        v.widgets.open.bg_stroke = egui::Stroke::NONE;
         v.window_fill = SURFACE;
         v.extreme_bg_color = SURFACE2;
         v.faint_bg_color = SURFACE;
@@ -102,12 +103,12 @@ pub fn install(ctx: &egui::Context) {
         v.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0, LINE);
         v.widgets.inactive.bg_fill = SURFACE2;
         v.widgets.inactive.weak_bg_fill = SURFACE2;
-        v.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, LINE);
+        v.widgets.inactive.bg_stroke = egui::Stroke::NONE;
         v.widgets.hovered.bg_fill = RAISED;
         v.widgets.hovered.weak_bg_fill = RAISED;
-        v.widgets.hovered.bg_stroke = egui::Stroke::new(1.0, LINE_STRONG);
+        v.widgets.hovered.bg_stroke = egui::Stroke::NONE;
         v.widgets.active.bg_fill = RAISED;
-        v.widgets.active.bg_stroke = egui::Stroke::new(1.0, ACCENT);
+        v.widgets.active.bg_stroke = egui::Stroke::NONE;
         style.spacing.scroll = egui::style::ScrollStyle::thin();
     });
 }
@@ -121,18 +122,52 @@ pub fn keycap(painter: &egui::Painter, right_center: egui::Pos2, label: &str) ->
         egui::vec2(w, 20.0),
     );
     painter.rect_filled(rect, 5, SURFACE2);
-    painter.rect_stroke(
-        rect,
-        5,
-        egui::Stroke::new(1.0, LINE),
-        egui::StrokeKind::Inside,
-    );
     painter.galley(
         egui::pos2(rect.min.x + 5.0, rect.center().y - galley.size().y / 2.0),
         galley,
         MUTED,
     );
     w
+}
+
+/// Pip shares the title bar with the wordmark. Draw at integral pixels for sharp edges.
+pub fn pip(ui: &mut egui::Ui, center: egui::Pos2) -> bool {
+    let r = egui::Rect::from_center_size(center, egui::vec2(32., 32.));
+    let response = ui.interact(r, ui.scope_id().with("pip"), egui::Sense::click());
+    let hover = response.hovered();
+    let start = r.min.round() + egui::vec2(0., if hover { -2. } else { 0. });
+    let rows = [
+        "   ##      ##   ",
+        "   ###    ###   ",
+        "   # #    # #   ",
+        "   # #    # #   ",
+        "   ###    ###   ",
+        "    ########    ",
+        "   ##########   ",
+        "  ############  ",
+        "  ####  #### #  ",
+        "  ####  #### #  ",
+        " ############## ",
+        " ############## ",
+        "  #######  ###  ",
+        "   ##########   ",
+        "   ###   ###    ",
+    ];
+    for (y, row) in rows.iter().enumerate() {
+        for (x, c) in row.bytes().enumerate() {
+            if c == b'#' || (hover && y == 8 && (x == 6 || x == 7 || x == 12)) {
+                ui.painter().rect_filled(
+                    egui::Rect::from_min_size(
+                        start + egui::vec2(x as f32 * 2., y as f32 * 2.),
+                        egui::vec2(2., 2.),
+                    ),
+                    0,
+                    TEXT,
+                );
+            }
+        }
+    }
+    response.on_hover_text("Pet Pip").clicked()
 }
 
 #[cfg(test)]
@@ -142,8 +177,8 @@ mod tests {
     #[test]
     fn ui_symbols_have_glyphs() {
         let fonts = [
-            super::SPACE_GROTESK_BOLD,
-            super::SPACE_GROTESK_MEDIUM,
+            super::ADWAITA_SEMIBOLD,
+            super::ADWAITA_REGULAR,
             super::JETBRAINS_BOLD,
         ];
         let fonts: Vec<FontRef> = fonts

@@ -53,7 +53,7 @@ pub fn render(shapes: &[Shape], scale: f32) -> Option<Pixmap> {
     let mut pix = Pixmap::new(w, h)?;
     pix.fill(tiny_skia::Color::from_rgba8(BG.r(), BG.g(), BG.b(), 255));
     let tf = Transform::from_translate(-bounds.min.x, -bounds.min.y).post_scale(scale, scale);
-    let font = FontRef::try_from_slice(crate::theme::SPACE_GROTESK_BOLD).ok()?;
+    let font = FontRef::try_from_slice(crate::theme::ADWAITA_SEMIBOLD).ok()?;
     let map = |p: Pos2| pos2((p.x - bounds.min.x) * scale, (p.y - bounds.min.y) * scale);
 
     for s in shapes {

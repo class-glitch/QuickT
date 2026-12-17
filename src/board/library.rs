@@ -3,7 +3,6 @@ use egui::{Align, Layout, RichText, ScrollArea, StrokeKind, UiBuilder};
 
 const GAP: f32 = 8.0;
 const GRID_TILE: egui::Vec2 = vec2(124.0, 112.0);
-const STRIP_TILE: egui::Vec2 = vec2(170.0, 148.0);
 
 #[derive(Default)]
 pub(super) struct Library {
@@ -15,6 +14,11 @@ pub(super) struct Library {
     pub(super) reveal: bool,
     pub(super) focus_search: bool,
     columns: usize,
+    details: bool,
+    enlarged: bool,
+    pub(super) preview: Option<u64>,
+    hover: Option<(u64, f64)>,
+    keyboard: bool,
 }
 
 struct FolderEdit {
@@ -45,6 +49,10 @@ impl Board {
     pub(super) fn set_view(&mut self, view: BoardView) {
         if view != self.doc.view {
             self.doc.view = view;
+            self.library.enlarged = false;
+            self.library.hover = None;
+            self.library.preview = None;
+            self.library.keyboard = false;
             self.drag = Drag::None;
             self.focus_notes = false;
             self.library.reveal = view != BoardView::Canvas;
@@ -82,6 +90,11 @@ impl Board {
     }
 
     pub(super) fn escape_library(&mut self) -> bool {
+        if std::mem::take(&mut self.library.enlarged) || self.library.preview.is_some() {
+            self.library.keyboard = true;
+            self.library.preview = None;
+            return true;
+        }
         if self.library.folder_edit.take().is_some() {
             return true;
         }
@@ -98,6 +111,20 @@ impl Board {
     }
 
     pub(super) fn library_keys(&mut self, ctx: &egui::Context, cfg: &Config) {
+        if self.doc.view == BoardView::Carousel
+            && ctx.memory(|m| m.focused().is_none())
+            && crate::config::take(ctx, cfg, "board.note")
+        {
+            let ids = self.library_results();
+            if let Some(&first) = ids.first() {
+                if !self.selected.is_some_and(|id| ids.contains(&id)) {
+                    self.select_reference(first);
+                }
+                self.library.enlarged = !self.library.enlarged;
+                self.library.keyboard = true;
+            }
+            return;
+        }
         let stride = if self.doc.view == BoardView::Carousel {
             1
         } else {
@@ -122,6 +149,7 @@ impl Board {
             .position(|id| Some(*id) == self.selected)
             .map_or(0, |i| i.saturating_add_signed(delta).min(ids.len() - 1));
         self.select_reference(ids[index]);
+        self.library.keyboard = true;
         self.library.reveal = true;
         ctx.memory_mut(|m| {
             if let Some(id) = m.focused() {
@@ -204,14 +232,86 @@ impl Board {
         let body = rect.shrink(10.0);
         let sidebar = Rect::from_min_max(body.min, pos2(body.left() + 156.0, body.bottom()));
         let inspector = Rect::from_min_max(pos2(body.right() - 244.0, body.top()), body.max);
+        let strip = self.doc.view == BoardView::Carousel;
+        let details = !strip || self.library.details;
         let gallery = Rect::from_min_max(
             pos2(sidebar.right() + 10.0, body.top()),
-            pos2(inspector.left() - 10.0, body.bottom()),
+            pos2(
+                if details {
+                    inspector.left() - 10.0
+                } else {
+                    body.right()
+                },
+                body.bottom(),
+            ),
         );
+        let preview_painter = ui.painter_at(body);
+        let mut library_ui = pane(ui, rect, "library-body");
+        let ui = &mut library_ui;
+        if self.library.enlarged {
+            ui.disable();
+            if ui.input(|i| {
+                i.pointer.primary_clicked()
+                    && i.pointer.hover_pos().is_some_and(|p| body.contains(p))
+            }) {
+                self.library.enlarged = false;
+                self.library.keyboard = true;
+            }
+        }
         self.library_sidebar(ui, sidebar);
         let ids = self.library_results();
-        self.gallery(ui, gallery, &ids);
-        self.library_inspector(ui, inspector, &ids, cfg);
+        if strip {
+            if ui.input(|i| i.pointer.delta() != egui::Vec2::ZERO) {
+                self.library.keyboard = false;
+            }
+            if !self.selected.is_some_and(|id| ids.contains(&id)) {
+                self.library.enlarged = false;
+            }
+        }
+        let previous = self.library.hover.take();
+        self.gallery(ui, gallery, &ids, cfg);
+        if details {
+            self.library_inspector(ui, inspector, &ids, cfg);
+        }
+        if strip {
+            let mut preview = self.selected.filter(|_| self.library.enlarged);
+            if let Some((id, now)) = self.library.hover
+                && !self.library.keyboard
+                && preview.is_none()
+            {
+                let start = previous.filter(|p| p.0 == id).map_or(now, |p| p.1);
+                self.library.hover = Some((id, start));
+                if now - start >= 0.38 {
+                    preview = Some(id)
+                } else {
+                    ui.ctx()
+                        .request_repaint_after(std::time::Duration::from_millis(390));
+                }
+            }
+            self.library.preview = preview;
+            if let Some(id) = preview
+                && let Some(texture) = self.thumb(ui.ctx(), id)
+                && let Some(item) = self.doc.items.iter().find(|it| it.id == id)
+            {
+                let p = preview_painter;
+                let px = vec2(item.px[0].max(1) as f32, item.px[1].max(1) as f32);
+                let scale = ((body.width() - 40.) / px.x).min((body.height() - 72.) / px.y);
+                p.rect_filled(body, 0, Color32::from_black_alpha(242));
+                p.image(
+                    texture,
+                    Rect::from_center_size(body.center() - vec2(0., 16.), px * scale),
+                    Rect::from_min_max(Pos2::ZERO, pos2(1., 1.)),
+                    Color32::WHITE,
+                );
+                p.text(
+                    body.center_bottom() - vec2(0., 12.),
+                    Align2::CENTER_BOTTOM,
+                    &item.title,
+                    theme::display(16.),
+                    theme::TEXT,
+                );
+            }
+        }
     }
 
     fn library_sidebar(&mut self, ui: &mut egui::Ui, rect: Rect) {
@@ -351,7 +451,7 @@ impl Board {
             });
     }
 
-    fn gallery(&mut self, ui: &mut egui::Ui, rect: Rect, ids: &[u64]) {
+    fn gallery(&mut self, ui: &mut egui::Ui, rect: Rect, ids: &[u64], cfg: &Config) {
         let mut child = pane(ui, rect, "board-gallery");
         child.horizontal(|ui| {
             let scope = match self.library.scope {
@@ -386,7 +486,47 @@ impl Board {
             return;
         }
         let strip = self.doc.view == BoardView::Carousel;
-        let tile = if strip { STRIP_TILE } else { GRID_TILE };
+        let tile = if strip {
+            child.horizontal_wrapped(|ui| {
+                if ui
+                    .button(if self.library.details {
+                        "Hide details"
+                    } else {
+                        "Details"
+                    })
+                    .clicked()
+                {
+                    self.library.details = !self.library.details;
+                    self.library.reveal = true;
+                }
+                if ui.button("Enlarge").clicked() {
+                    if !self.selected.is_some_and(|id| ids.contains(&id)) {
+                        self.select_reference(ids[0]);
+                    }
+                    self.library.enlarged = true;
+                }
+                ui.label(
+                    RichText::new(format!(
+                        "{} / {} Browse    {} Enlarge    {} Attach",
+                        cfg.label("board.left"),
+                        cfg.label("board.right"),
+                        cfg.label("board.note"),
+                        cfg.label("board.toggle_brief")
+                    ))
+                    .color(theme::MUTED)
+                    .font(theme::body(12.)),
+                );
+            });
+            let size = (child.available_width() * 0.42)
+                .clamp(270., 460.)
+                .min(child.available_width() - 12.)
+                .min(child.available_height() - 70.)
+                .max(100.);
+            child.add_space(((child.available_height() - size - 54.) * 0.42).max(0.));
+            vec2(size, size + 34.)
+        } else {
+            GRID_TILE
+        };
         let step = tile + vec2(GAP, GAP);
         let width = child.available_width();
         let columns = if strip {
@@ -432,7 +572,10 @@ impl Board {
                 }
                 if reveal && let Some(index) = ids.iter().position(|id| Some(*id) == self.selected)
                 {
-                    ui.scroll_to_rect(tile_rect(index % columns, index / columns), None);
+                    ui.scroll_to_rect(
+                        tile_rect(index % columns, index / columns),
+                        strip.then_some(Align::Center),
+                    );
                 }
             });
     }
@@ -522,7 +665,20 @@ impl Board {
         if r.clicked() {
             self.select_reference(id);
         }
-        r.on_hover_text(label);
+        if self.doc.view == BoardView::Carousel {
+            if r.hovered() && !self.library.keyboard {
+                self.library.hover = Some((id, ui.input(|i| i.time)));
+            }
+            if r.clicked() {
+                self.library.keyboard = true;
+                r.surrender_focus();
+            }
+            if r.double_clicked() {
+                self.library.enlarged = true;
+            }
+        } else {
+            r.on_hover_text(label);
+        }
     }
 
     fn library_inspector(&mut self, ui: &mut egui::Ui, rect: Rect, ids: &[u64], cfg: &Config) {

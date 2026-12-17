@@ -21,6 +21,8 @@ cargo build --release -q || exit 1
 echo "== install/uninstall"
 tests/install-test.sh || fail=1
 echo "== runtime scripts"
+run notebook "$OUT/h-notebook" tests/scripts/notebook.qts
+run carousel "$OUT/h-carousel" tests/scripts/carousel.qts
 run smoke   "$OUT/h-smoke"  tests/scripts/smoke.qts
 if command -v pdftotext >/dev/null && command -v timeout >/dev/null; then
   run import-terms "$OUT/h-import" tests/scripts/import-terms.qts

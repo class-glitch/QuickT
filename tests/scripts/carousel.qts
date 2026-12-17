@@ -1,0 +1,39 @@
+wait 5
+key Ctrl+3
+drop tests/fixtures/board-library/legacy.png
+wait-until busy 0 5000
+# Separate timestamps so Newest has a deterministic order.
+sleep 1050
+drop tests/fixtures/ref.png
+wait-until busy 0 5000
+expect board_order 2,1
+click 107 73
+expect board_view Carousel
+key Left
+wait 8
+shot strip
+move 710 356
+sleep 520
+wait 3
+expect board_preview 1
+expect board_focus 2
+shot hover
+key Right
+wait 5
+expect board_preview
+key Enter
+wait 8
+expect board_preview 1
+shot enlarged
+key Left
+wait 5
+expect board_preview 2
+shot enlarged-next
+key Escape
+wait 5
+expect board_preview
+resize 760 520
+wait-until window_size 760x520 5000
+key Right
+sleep 420
+shot narrow

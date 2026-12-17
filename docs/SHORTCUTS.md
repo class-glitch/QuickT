@@ -77,7 +77,8 @@ Space-drag or wheel pans; `Ctrl`+wheel zooms; `Shift` constrains drawing.
 | `Ctrl+C` | Copy the selected reference image (original pixels) |
 | `Ctrl+B` | Attach / detach the selected reference to the prompt |
 | `G` | Tidy references into a grid (Canvas) |
-| `Enter` | Edit borrow / avoid notes (Canvas) |
+| `Enter` | Enlarge or close the selected image in Carousel, edit notes in Canvas |
+| `Esc` | Close the enlarged image or hover preview |
 | `Delete` / `Backspace` | Remove the selected reference (undoable) |
 | `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / redo reference removal and metadata edits |
 | `Ctrl+V` | Paste an image, image URL or absolute file path |

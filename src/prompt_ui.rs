@@ -88,10 +88,10 @@ fn term_id() -> Id {
     pid("pa-term")
 }
 
-fn mono_label(ui: &mut egui::Ui, text: impl Into<String>, color: Color32) {
+fn section_label(ui: &mut egui::Ui, text: impl Into<String>, color: Color32) {
     ui.label(
         egui::RichText::new(text.into())
-            .font(theme::mono(10.5))
+            .font(theme::display(12.5))
             .color(color),
     );
 }
@@ -1071,12 +1071,7 @@ impl Prompt {
             vec2(total, 32.0),
         );
         p.rect_filled(seg, 9, theme::SURFACE);
-        p.rect_stroke(
-            seg,
-            9,
-            Stroke::new(1.0, theme::LINE),
-            egui::StrokeKind::Inside,
-        );
+
         for (i, (v, label, action)) in VIEWS.iter().enumerate() {
             let pr = Rect::from_min_size(
                 pos2(seg.min.x + 3.0 + i as f32 * pill_w, seg.min.y + 3.0),
@@ -1210,9 +1205,9 @@ impl Prompt {
             });
             c.add_space(6.0);
         } else {
-            mono_label(
+            section_label(
                 &mut c,
-                "WRITE FREELY · half sentences are fine · autosaved, nothing leaves this machine",
+                "Write freely. QuickT saves your draft locally.",
                 theme::FAINT,
             );
             c.add_space(8.0);
@@ -1418,7 +1413,7 @@ impl Prompt {
                             Some(sp) => {
                                 ui.label(egui::RichText::new(sp.explain).font(theme::body(13.0)).color(theme::MUTED));
                                 ui.add_space(6.0);
-                                mono_label(ui, "EXAMPLE", theme::FAINT);
+                                section_label(ui, "EXAMPLE", theme::FAINT);
                                 ui.label(egui::RichText::new(sp.example).font(theme::body(13.0)).color(theme::FAINT).italics());
                                 if s.body.trim().is_empty() && ui.add(egui::Button::new(egui::RichText::new("Start from this example").font(theme::body(12.0))).corner_radius(6)).clicked() {
                                     s.body = sp.example.to_string();
@@ -1585,7 +1580,7 @@ impl Prompt {
         let pinned: Vec<String> = self.draft().map(|d| d.pinned.clone()).unwrap_or_default();
         egui::ScrollArea::vertical().id_salt("pa-critique").auto_shrink([false, false]).show(&mut c, |ui| {
             ui.add_space(16.0);
-            mono_label(ui, format!("LOCAL CHECKS · rule-based, offline, {took:.1} ms · they check structure and wording, not whether the idea is right"), theme::FAINT);
+            section_label(ui, format!("LOCAL CHECKS · rule-based, offline, {took:.1} ms · they check structure and wording, not whether the idea is right"), theme::FAINT);
             ui.add_space(6.0);
             let headline = if findings.is_empty() {
                 "Nothing flagged — this reads clearly.".to_string()
@@ -1598,7 +1593,7 @@ impl Prompt {
                 let selected = i == sel;
                 let frame = egui::Frame::new()
                     .fill(if selected { theme::SURFACE2 } else { theme::SURFACE })
-                    .stroke(Stroke::new(1.0, if selected { theme::LINE_STRONG } else { theme::LINE }))
+
                     .corner_radius(10)
                     .inner_margin(egui::Margin::symmetric(16, 12));
                 let resp = frame
@@ -1606,8 +1601,8 @@ impl Prompt {
                         ui.set_width(ui.available_width());
                         ui.horizontal(|ui| {
                             let (tag, col) = match f.severity {
-                                Severity::Important => ("IMPORTANT", theme::ACCENT),
-                                Severity::Suggestion => ("SUGGESTION", theme::MUTED),
+                                Severity::Important => ("Important", theme::ACCENT),
+                                Severity::Suggestion => ("Suggestion", theme::MUTED),
                             };
                             ui.label(egui::RichText::new(tag).font(theme::mono(10.5)).color(col));
                             ui.label(egui::RichText::new(format!("· {}", f.category.to_uppercase())).font(theme::mono(10.5)).color(theme::FAINT));
@@ -1680,12 +1675,7 @@ impl Prompt {
         );
         let p = ui.painter_at(main);
         p.rect_filled(foot, 10, theme::SURFACE);
-        p.rect_stroke(
-            foot,
-            10,
-            Stroke::new(1.0, theme::LINE),
-            egui::StrokeKind::Inside,
-        );
+
         p.text(
             foot.min + vec2(16.0, 18.0),
             Align2::LEFT_CENTER,
@@ -1796,7 +1786,7 @@ impl Prompt {
             }
         }
         c.horizontal(|ui| {
-            mono_label(ui, "TERMS", theme::ACCENT);
+            section_label(ui, "Terms", theme::ACCENT);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.label(
                     egui::RichText::new(format!("{} · Enter inserts", cfg.label("prompt.terms")))
@@ -1862,7 +1852,7 @@ impl Prompt {
             if list.is_empty() {
                 c.label(egui::RichText::new("Suggestions appear as you write. Or describe a fuzzy idea above to find its precise term.").font(theme::body(12.5)).color(theme::FAINT));
             } else {
-                mono_label(&mut c, "SUGGESTED FOR WHAT YOU'RE WRITING", theme::FAINT);
+                section_label(&mut c, "SUGGESTED FOR WHAT YOU'RE WRITING", theme::FAINT);
             }
         } else if list.is_empty() {
             c.label(
@@ -1921,9 +1911,9 @@ impl Prompt {
             .iter()
             .map(|e| (e.id.clone(), e.name.clone()))
             .collect();
-        mono_label(
+        section_label(
             &mut c,
-            format!("IN THIS PROMPT · {}", terms.len()),
+            format!("In this prompt · {}", terms.len()),
             theme::ACCENT,
         );
         c.add_space(2.0);
@@ -1986,12 +1976,12 @@ impl Prompt {
         let include_sketch = self.draft().is_some_and(|d| d.include_sketch);
         let has_sketch = !sk.doc.shapes.is_empty();
         c.horizontal(|ui| {
-            mono_label(
+            section_label(
                 ui,
                 if has_sketch && include_sketch {
-                    "SKETCH · ATTACHED"
+                    "Sketch · Attached"
                 } else {
-                    "SKETCH"
+                    "Sketch"
                 },
                 theme::ACCENT,
             );
@@ -2029,10 +2019,10 @@ impl Prompt {
         c.add_space(12.0);
         let attached: Vec<u64> = self.draft().map(|d| d.refs.clone()).unwrap_or_default();
         c.horizontal(|ui| {
-            mono_label(
+            section_label(
                 ui,
                 format!(
-                    "REFERENCES · {} OF {}",
+                    "References · {} of {}",
                     attached.len(),
                     board.doc.items.len()
                 ),
@@ -2202,7 +2192,7 @@ impl Prompt {
             .collect();
         egui::ScrollArea::vertical().id_salt("pa-compile").auto_shrink([false, false]).show(&mut l, |ui| {
             ui.spacing_mut().item_spacing.y = 4.0;
-            mono_label(ui, "WHAT GOES IN · only what you wrote or attached", theme::FAINT);
+            section_label(ui, "WHAT GOES IN · only what you wrote or attached", theme::FAINT);
             ui.add_space(6.0);
             if let Some(d) = self.doc.current_mut() {
                 let mut empty = Vec::new();
@@ -2227,7 +2217,7 @@ impl Prompt {
                 }
             }
             ui.add_space(14.0);
-            mono_label(ui, format!("VOCABULARY · {}", terms.len()), theme::ACCENT);
+            section_label(ui, format!("VOCABULARY · {}", terms.len()), theme::ACCENT);
             if terms.is_empty() {
                 ui.label(egui::RichText::new(format!("None — insert terms from the rail ({}) or pin them in Lookup ({}).", cfg.label("prompt.terms"), cfg.label("kb.pin"))).font(theme::body(12.0)).color(theme::FAINT));
             } else {
@@ -2460,15 +2450,16 @@ impl Prompt {
                                     theme::SURFACE
                                 },
                             );
-                            p.rect_stroke(
-                                r,
-                                10,
-                                Stroke::new(
-                                    if sel { 1.5 } else { 1.0 },
-                                    if sel { theme::ACCENT } else { theme::LINE },
-                                ),
-                                egui::StrokeKind::Inside,
-                            );
+                            if sel {
+                                p.rect_filled(
+                                    Rect::from_min_size(
+                                        r.left_center() - vec2(0., 12.),
+                                        vec2(3., 24.),
+                                    ),
+                                    1,
+                                    theme::ACCENT,
+                                );
+                            }
                             p.text(
                                 r.min + vec2(14.0, 14.0),
                                 Align2::LEFT_TOP,

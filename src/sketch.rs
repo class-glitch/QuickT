@@ -689,7 +689,7 @@ impl Sketch {
         }
         if let Drag::Marquee { start } = self.drag {
             let r = Rect::from_two_pos(cam.to_screen(origin, start), ptr.unwrap_or(origin));
-            painter.rect_filled(r, 2, Color32::from_rgba_unmultiplied(255, 106, 43, 18));
+            painter.rect_filled(r, 2, Color32::from_rgba_unmultiplied(255, 255, 255, 18));
             painter.rect_stroke(
                 r,
                 2,

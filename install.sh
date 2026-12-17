@@ -15,9 +15,9 @@ HOTKEY="<Super>space"
 WANT_HOTKEY=1
 [[ "${1:-}" == "--no-hotkey" ]] && WANT_HOTKEY=0
 
-say() { printf '\033[1;38;5;208m▸\033[0m %s\n' "$*"; }
+say() { printf '\033[1;37m▸\033[0m %s\n' "$*"; }
 
-if [[ ! -x target/release/quickt || -n "$(find src assets Cargo.toml -newer target/release/quickt -print -quit)" ]]; then
+if [[ ! -x target/release/quickt || -n "$(find src assets Cargo.toml Cargo.lock -newer target/release/quickt -print -quit)" ]]; then
   say "Building release binary (cargo build --release --locked)…"
   cargo build --release --locked
 fi
@@ -30,7 +30,7 @@ mv -f "$BIN_DIR/quickt.new" "$BIN_DIR/quickt"
 say "Installing semantic model (potion-base-8M, MIT) → $DATA_DIR/model"
 install -m 644 assets/model/config.json assets/model/tokenizer.json assets/model/model.safetensors "$DATA_DIR/model/"
 install -m 644 LICENSE THIRD_PARTY_NOTICES.md assets/model/MODEL-README.md \
-  assets/fonts/SpaceGrotesk-OFL.txt assets/fonts/JetBrainsMono-OFL.txt "$DATA_DIR/licenses/"
+  assets/fonts/AdwaitaSans-OFL.txt assets/fonts/JetBrainsMono-OFL.txt "$DATA_DIR/licenses/"
 
 say "Installing desktop entry and icon"
 sed "s|@BIN@|$BIN_DIR/quickt|" packaging/quickt.desktop > "$APP_DIR/quickt.desktop"

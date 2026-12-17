@@ -1,0 +1,27 @@
+wait-semantic
+type visul hierachy
+wait 3
+expect top Visual hierarchy
+shot typo
+key Ctrl+A
+type Rhythm marker
+key Ctrl+N
+expect overlay addterm
+key Tab
+type A cue for a beat in a sequence.
+key Tab
+type timing cue
+key Tab
+type Motion
+key Tab
+type Put one marker on each beat.
+shot note
+key Ctrl+Enter
+wait 4
+expect overlay none
+expect top Rhythm marker
+expect term_example Put one marker on each beat.
+key Ctrl+A
+type timing cue
+wait 4
+expect top Rhythm marker

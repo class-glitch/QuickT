@@ -14,6 +14,8 @@ pub fn model_dir_candidates(data_dir: &std::path::Path) -> Vec<PathBuf> {
         v.push(dir.join("../share/quickt/model"));
         v.push(dir.join("../../assets/model"));
     }
+    // Dev/test only: keeps the build machine's checkout path out of release binaries.
+    #[cfg(any(test, debug_assertions))]
     v.push(PathBuf::from(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/assets/model"

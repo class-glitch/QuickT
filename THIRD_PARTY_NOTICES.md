@@ -7,6 +7,7 @@ The following components are included in, or used by, QuickT.
 
 | Component | Where | License / attribution |
 |---|---|---|
+| Adwaita Sans | `assets/fonts/AdwaitaSans-*.ttf` | Static regular and semibold instances from Adwaita Sans. SIL Open Font License 1.1, see `assets/fonts/AdwaitaSans-OFL.txt`. |
 | Space Grotesk | `assets/fonts/SpaceGrotesk-*.ttf` | SIL Open Font License 1.1; see `assets/fonts/SpaceGrotesk-OFL.txt`. Copyright 2020 The Space Grotesk Project Authors. |
 | JetBrains Mono | `assets/fonts/JetBrainsMono-*.ttf` | SIL Open Font License 1.1; see `assets/fonts/JetBrainsMono-OFL.txt`. Copyright 2020 The JetBrains Mono Project Authors. |
 | potion-base-8M | `assets/model/*` | Model2Vec static embedding model by Minish Lab, MIT; model card in `assets/model/MODEL-README.md`. |

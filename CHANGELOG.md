@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-12-17
+
+* Introduced Pip, monochrome controls and Adwaita Sans. Lookup gives the selected definition more space.
+* Enlarged Board carousel images and added hover preview, keyboard zoom and an optional inspector.
+* Added 26 bundled terms, typo matching, example search and offline related terms. Fixed a Unicode search crash.
+* Added a direct New note action, prompt examples, compact import review and a [Markdown starter](docs/examples/notebook.md).
+* Reused indexed keys and related results and skipped offscreen result text layout.
+
 ## 1.0.0 — 2026-12-16
 
 First public release of QuickT: a summonable, offline-first Linux desktop companion

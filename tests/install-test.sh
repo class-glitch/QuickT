@@ -17,11 +17,12 @@ test -f "$tmp/data/applications/quickt.desktop"
 test -f "$tmp/data/icons/hicolor/scalable/apps/quickt.svg"
 test -f "$tmp/data/quickt/model/model.safetensors"
 test -f "$tmp/data/quickt/licenses/LICENSE"
+test -f "$tmp/data/quickt/licenses/AdwaitaSans-OFL.txt"
 test -f "$tmp/data/quickt/licenses/THIRD_PARTY_NOTICES.md"
 test -f "$tmp/data/quickt/licenses/MODEL-README.md"
 version=$(env HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" \
   "$tmp/home/.local/bin/quickt" --version)
-[[ "$version" == "quickt 1.0.0" ]]
+[[ "$version" == "quickt 1.1.0" ]]
 echo "keep" > "$tmp/data/quickt/user-data"
 env HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" \
   PATH="$tmp/bin:$PATH" ./uninstall.sh >/dev/null

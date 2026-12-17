@@ -24,12 +24,12 @@ key Escape
 expect overlay none
 drop tests/fixtures/terminology.pdf
 wait-until import_preview 1 3000
-click 303 253
+click 144 253
 key Ctrl+Enter
 expect-contains toast 0 imported · 0 duplicates · 0 ambiguous · 0 to review · 0 unrecognized · 1 excluded
 drop tests/fixtures/terminology.pdf
 wait-until import_preview 1 3000
-click 430 310
+click 275 253
 key Ctrl+A
 paste-text Revised spline anchor
 key Ctrl+Enter

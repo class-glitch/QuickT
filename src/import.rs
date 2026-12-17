@@ -87,7 +87,6 @@ impl Preview {
 
 impl Document {
     pub fn preview(&self, kb: &Kb) -> Preview {
-        let known: HashSet<String> = kb.entries.iter().flat_map(Entry::keys).collect();
         let mut local: HashMap<String, String> = HashMap::new();
         let mut preview = Preview {
             rows: Vec::with_capacity(self.terms.len()),
@@ -111,7 +110,7 @@ impl Document {
             } else if key.is_empty() || term.def.trim().is_empty() {
                 preview.unrecognized += 1;
                 Status::Unrecognized
-            } else if known.contains(&key) {
+            } else if kb.index.key_match(&key).is_some() {
                 preview.duplicates += 1;
                 Status::Duplicate
             } else if let Some(previous) = local.get(&key) {
@@ -2108,6 +2107,18 @@ fn parse(text: &str, pdf: bool) -> Document {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn published_notebook_imports_cleanly() {
+        let doc = parse(include_str!("../docs/examples/notebook.md"), false);
+        let mut kb = Kb::build(Default::default());
+        assert_eq!(doc.preview(&kb).ready, 3);
+        doc.import(&mut kb);
+        assert_eq!(doc.preview(&kb).duplicates, 3);
+        let entry = &kb.entries[kb.duplicate_of("Rhythm marker").unwrap()];
+        assert_eq!(entry.category, "Motion");
+        assert_eq!(entry.say, "Put a small marker on each beat.");
+    }
 
     fn names(doc: &Document) -> Vec<&str> {
         doc.terms.iter().map(|t| t.name.as_str()).collect()

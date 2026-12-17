@@ -446,6 +446,10 @@ impl Board {
         };
         match key {
             "board_view" => format!("{:?}", self.doc.view),
+            "board_preview" => self
+                .library
+                .preview
+                .map_or_else(String::new, |id| id.to_string()),
             "board_order" => ids(&self.library_results()),
             "board_focus" => self
                 .selected_item()
@@ -1232,7 +1236,7 @@ impl Board {
             painter.rect_filled(
                 rect.shrink(10.0),
                 14,
-                Color32::from_rgba_unmultiplied(255, 106, 43, 20),
+                Color32::from_rgba_unmultiplied(255, 255, 255, 20),
             );
             painter.rect_stroke(
                 rect.shrink(10.0),

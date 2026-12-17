@@ -1,6 +1,6 @@
 # QuickT
 
-**Version 1.0.0** — a summonable, keyboard-first companion for talking to AI agents precisely:
+**Version 1.1.0** — a summonable, keyboard-first companion for talking to AI agents precisely:
 **find the right words → sketch the idea → collect references → write and check the prompt → export it.**
 Black, fast, offline-first, free. Built in Rust for Linux (GNOME tested).
 
@@ -24,7 +24,7 @@ Black, fast, offline-first, free. Built in Rust for Linux (GNOME tested).
   `QUICKT_WAYLAND=1` but is not the tested default. macOS and Windows are not supported.
 * An OpenGL-capable graphics driver (QuickT draws through `glow`/OpenGL).
 * Rust **1.95 or newer** (the bundled `eframe`/`egui` 0.38 dependencies declare MSRV 1.95;
-  edition 2024) and Cargo only if building from source. The 1.0.0 release was built and
+  edition 2024) and Cargo only if building from source. The 1.1.0 build was compiled and
   tested with Rust 1.100.0. A C linker and the usual OpenGL/X11 or Wayland development
   libraries may be needed by the Rust toolchain.
 * Optional runtime tools:
@@ -61,6 +61,11 @@ cargo build --release --locked
 
 `Cargo.lock` is committed and `install.sh` uses `--locked`.
 
+For a portable Linux build, run `./packaging/portable.sh`. It writes a compressed archive
+and SHA-256 checksum to `target/`. Extract it and launch `bin/quickt`. Keep `share/` next
+to `bin/` for offline search. This uses the same user data as the installed app unless you
+set `QUICKT_HOME` to a separate directory.
+
 ## Where things live
 
 * Data: `~/.local/share/quickt/` — `kb.json` (your terms, reviewed references, review queue),
@@ -79,9 +84,16 @@ cargo build --release --locked
 
 ## Knowledge base
 
-Seeded from the *Field Notebook* (with page citations) plus ~200 curated design,
-game and agentic-development terms and the notebook's prompt templates. Cited Wikipedia
-intros for 131 terms ship with the app (`assets/kb/seed-refs.json`), so references work
+QuickT opens with 272 entries, including the *Field Notebook*, design and development
+terms, interaction patterns, game vocabulary and prompt templates. Browse the list with
+an empty search. Try `visul hierachy`, `early button press` or `everything feels cramped`.
+Lookup searches names, aliases, definitions, categories and example wording. Related terms
+use the local model when available and shared vocabulary and categories otherwise.
+
+Use **New note** to save a term with aliases, a category and an optional prompt example.
+For bulk imports, see the [Markdown guide](docs/NOTEBOOK.md) and [starter notebook](docs/examples/notebook.md).
+
+Cited Wikipedia intros for 131 terms ship with the app (`assets/kb/seed-refs.json`), so references work
 offline from the first launch. Every 7 days (configurable, 0 = off) QuickT checks English
 Wikipedia again; only text whose revision changed waits for your review (`Ctrl+U`: `A`
 accept, `X` reject, `Shift+A` accept all). Everything works offline; the network is only
@@ -110,7 +122,7 @@ Supported structures:
   `pdftotext` tool.
 
 Valid candidates are shown as editable rows with a status: **Ready**, **Duplicate**,
-**Ambiguous**, **Needs review** or **Excluded**. Malformed table/PDF rows and text blocks
+**Conflicting definition**, **Needs review** or **Skipped**. Malformed table/PDF rows and text blocks
 that yield no candidate increment the separate **Unrecognized** counter but are not shown
 as editable rows:
 
@@ -118,11 +130,11 @@ as editable rows:
   proposed as ready. Plain non-bullet Markdown `Term: Definition` lines are ready only
   inside a glossary section; elsewhere they are offered for review.
 * Inferred associations (heading → paragraph, prose sentences, PDF heading/paragraph and
-  column-table layout) are marked **Needs review** and start unchecked. Tick **Include**
+  column-table layout) are marked **Needs review** and start unchecked. Check the box
   after checking the term and definition.
 * A name already in your dictionary (or one of its aliases) is **Duplicate** and is not
   overwritten. Two rows for the same term with different definitions in one document are
-  **Ambiguous**. Identical repeats are **Duplicate**. Rows missing a name or definition
+  **Conflicting definition**. Identical repeats are **Duplicate**. Rows missing a name or definition
   are **Unrecognized**.
 * Definitions come from the source text without generated wording; prose-inferred entries
   normalize whitespace and capitalize the first letter, and Markdown markers that are part
@@ -144,6 +156,10 @@ all local.
 * Choose **Grid**, **Carousel**, or **Canvas** in the Board toolbar. New libraries start in
   Grid; older boards open in Canvas until you choose another view. QuickT remembers the
   last view.
+* **Carousel** shows a horizontal strip of large, uncropped images. Pause over a picture
+  to peek without changing selection. Press **Enter** to enlarge the selection, use
+  **Left / Right** to browse at that size, and press **Esc** to return. **Details** opens
+  the inspector. **Ctrl+B** attaches or detaches the selected reference.
 * **Search references** (`Ctrl+F`) by file name, title, folder name, or tag. The **arrow
   keys** move reference focus in Grid and Carousel when you're not typing. Use Tab and
   Enter for toolbar buttons.
@@ -220,7 +236,7 @@ default reference is also in [docs/SHORTCUTS.md](docs/SHORTCUTS.md).
 | Global | `Ctrl+1`–`Ctrl+4` switch modes · `Ctrl+Tab` next mode · `Ctrl+K` actions · `F1` / `Ctrl+/` help · `Esc` back / dismiss |
 | Lookup | type to search · arrows / PageUp / PageDown navigate · `Enter` copy term · `Ctrl+Enter` copy term with definition · `Ctrl+P` pin · `Ctrl+N` add term · `Ctrl+U` review updates · `Ctrl+O` open source |
 | Sketch | `V H D P E R B O A L T N I` tools · `1`–`9` colour · `[` `]` size · `F` fill · `Ctrl+Z` / `Ctrl+Shift+Z` undo/redo · `Shift+1` fit · `Shift+0` 100% · `Ctrl+Equals` / `Ctrl+Minus` zoom |
-| Board | `Ctrl+F` search · arrows move focus · `Ctrl+C` copy image · `Ctrl+B` attach to prompt · `G` tidy (Canvas) · `Enter` canvas notes · `Delete` remove · `Ctrl+Z` undo |
+| Board | `Ctrl+F` search · arrows move focus · `Ctrl+C` copy image · `Ctrl+B` attach to prompt · `G` tidy (Canvas) · `Enter` enlarge in Carousel or edit Canvas notes · `Delete` remove · `Ctrl+Z` undo |
 | Prompt | `Alt+1`–`Alt+4` views · `Ctrl+N` new · `Ctrl+O` drafts · `Ctrl+T` add template sections · `Ctrl+Shift+Enter` sort · `Ctrl+J` find term · `Alt+Up/Down` sections · `Alt+Shift+Up/Down` reorder · `Alt+X` skip · `Alt+H` hint · `Ctrl+Shift+R` review request · `Ctrl+Shift+C` copy · `Ctrl+E` export |
 
 Most action keys can be rebound in `config.toml`; the desktop-level Super+Space summon
@@ -273,8 +289,8 @@ tests and runtime import tests are skipped automatically if `pdftotext` is unava
 
 ## Credits & licences
 
-QuickT is MIT-licensed (see [LICENSE](LICENSE)). Space Grotesk and JetBrains Mono are
-included under the SIL OFL 1.1 (`assets/fonts/*-OFL.txt`); the potion-base-8M Model2Vec
+QuickT is MIT-licensed (see [LICENSE](LICENSE)). Adwaita Sans, JetBrains Mono and Space Grotesk
+are included under the SIL OFL 1.1 (`assets/fonts/*-OFL.txt`); the potion-base-8M Model2Vec
 model is MIT (`assets/model/MODEL-README.md`); bundled Wikipedia extracts are CC BY-SA 4.0
 with per-entry attribution. Dependency and source credits are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). See [docs/DESIGN.md](docs/DESIGN.md) for

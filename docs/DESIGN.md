@@ -24,9 +24,11 @@ Success = less ambiguity per prompt, not longer prompts (notebook, p.1 "main rul
 | **Field Notebook** | Seed vocabulary with page citations, O–I–C–V brief structure, prompt templates, evaluation rubric | — |
 
 ## Visual language
-Pure black canvas, near-black surfaces, hairline borders, one accent (#FF6A2B).
-Two bold-leaning families: **Space Grotesk** (Bold for titles, Medium for body) and **JetBrains Mono Bold**
-for keys, labels and data. Key hints are visible everywhere (tool letters on buttons, keycaps in the footer).
+QuickT uses a black background, white primary actions and quiet gray secondary text.
+Adwaita Sans regular and semibold carry the interface. JetBrains Mono is reserved for
+compact hints and data. Pip, the pixel rabbit, sits beside the wordmark.
+In Lookup the selected term takes priority. In Carousel a large horizontal image strip
+takes priority, with optional details and a temporary enlarged preview.
 
 ## Architecture (and why)
 Environment inspected: a Linux desktop (GNOME/Wayland with XWayland) and Rust 1.100,
