@@ -898,6 +898,27 @@ mod tests {
                 "Command palette",
             ),
             ("turn my vague feeling into a clear request", "O–I–C–V"),
+            (
+                "my dropdown is hidden behind the header",
+                "Stacking context",
+            ),
+            ("it works sometimes depending on timing", "Race condition"),
+            (
+                "the page still shows the old name after I renamed it",
+                "Cache invalidation",
+            ),
+            ("the test passes on retry but fails randomly", "Flaky test"),
+            ("the text sounds too wordy", "Concision"),
+            ("the model just agrees with everything I say", "Sycophancy"),
+            (
+                "a web page told the agent to ignore its instructions",
+                "Prompt injection",
+            ),
+            ("too many plans to pick from", "Choice overload"),
+            (
+                "long file names get cut off with three dots",
+                "Text truncation",
+            ),
         ];
         let mut misses = Vec::new();
         for (q, want) in cases {
@@ -1000,6 +1021,21 @@ mod tests {
         assert_eq!(kb.entries[hits[0].idx].name, "Juiciness");
         let hits = kb.index.search("cta", None, 5);
         assert_eq!(kb.entries[hits[0].idx].name, "Call to action");
+        for (q, name) in [
+            ("semver", "Semantic versioning"),
+            ("rag", "Retrieval-augmented generation"),
+            ("e2e", "End-to-end test"),
+            ("flexbox", "Flexbox"),
+        ] {
+            let hits = kb.index.search(q, None, 5);
+            assert!(
+                hits.iter().any(|h| kb.entries[h.idx].name == name),
+                "{q}: {:?}",
+                hits.iter()
+                    .map(|h| &kb.entries[h.idx].name)
+                    .collect::<Vec<_>>()
+            );
+        }
     }
 
     #[test]

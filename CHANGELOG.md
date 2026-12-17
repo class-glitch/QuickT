@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* Added 87 bundled terms across frontend, engineering, interface patterns, writing and tone, and AI agents, each with a prompt example. 56 cite Wikipedia.
+* Added a Lookup demo GIF to the README (`scripts/demo-gif.sh` re-records it).
+* Added a Flatpak manifest and an AUR `quickt-bin` PKGBUILD under `packaging/`.
+
 ## 1.1.0 — 2026-12-17
 
 * Introduced Pip, monochrome controls and Adwaita Sans. Lookup gives the selected definition more space.

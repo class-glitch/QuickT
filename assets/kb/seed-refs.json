@@ -1,4 +1,15 @@
 {
+  "A/B testing": {
+    "text": "A/B testing (also known as bucket testing, split-run testing or split testing) is a user-experience research method. A/B tests consist of a randomized experiment that usually involves two variants (A and B), although the concept can be also extended to multiple variants of the same variable. It includes application of statistical hypothesis testing or \"two-sample hypothesis testing\" as used in the field of statistics. A/B testing is employed to compare multiple versions of a single variable, for example by testing a subject's response to variant A against variant B, and to determine which of the variants is more effective.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "A/B testing",
+      "url": "https://en.wikipedia.org/wiki/A/B_testing",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1388322095"
+  },
   "Above the fold": {
     "text": "Above the fold is the upper half of the front page of a newspaper or tabloid where an important news story or photograph is often located. Papers are often displayed to customers folded so that only the top half of the front page is visible. Thus, an item that is \"above the fold\" may be one that the editors feel will entice people to buy the paper. Alternatively, it reflects a decision, on the part of the editors, that the article is one of the day's most important. By extension, the space above the fold is also preferred by advertisers, since it is the most prominent and visible even when the newspaper is on stands.",
     "citation": {
@@ -6,7 +17,7 @@
       "title": "Above the fold",
       "url": "https://en.wikipedia.org/wiki/Above_the_fold",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1381099460"
   },
@@ -17,7 +28,7 @@
       "title": "Acceptance testing",
       "url": "https://en.wikipedia.org/wiki/Acceptance_testing",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389986629"
   },
@@ -28,9 +39,20 @@
       "title": "Accessibility",
       "url": "https://en.wikipedia.org/wiki/Accessibility",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391411062"
+  },
+  "Active voice": {
+    "text": "Active voice is a grammatical voice prevalent in many of the world's languages. It is the default voice for clauses that feature a transitive verb in nominative–accusative languages, including English and most Indo-European languages. In these languages, a verb is typically in the active voice when the subject of the verb is the doer of the action. It contrasts with passive voice.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Active voice",
+      "url": "https://en.wikipedia.org/wiki/Active_voice",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1390263058"
   },
   "Aesthetic–usability effect": {
     "text": "The aesthetic–usability effect describes a paradox that people perceive more aesthetic designs as much more intuitive than those considered to be less aesthetically pleasing. It is an example of cognitive bias. The effect has been observed in several experiments and has significant implications regarding the acceptance, use, and performance of a design. Usability and aesthetics are the two most important factors in assessing the overall user experience for an application. Usability and aesthetics are judged by a user's reuse expectations, and then their post-use, or experienced, final judgement. A user's cognitive style can influence how they interact with and perceive an application, which in turn can influence their judgment of the application.",
@@ -39,7 +61,7 @@
       "title": "Aesthetic–usability effect",
       "url": "https://en.wikipedia.org/wiki/Aesthetic%E2%80%93usability_effect",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1344323068"
   },
@@ -50,7 +72,7 @@
       "title": "Affordance",
       "url": "https://en.wikipedia.org/wiki/Affordance",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1382113978"
   },
@@ -61,7 +83,7 @@
       "title": "Analogous colors",
       "url": "https://en.wikipedia.org/wiki/Analogous_colors",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1343106877"
   },
@@ -72,7 +94,7 @@
       "title": "Anticipation (animation)",
       "url": "https://en.wikipedia.org/wiki/Anticipation_(animation)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1381295176"
   },
@@ -83,7 +105,7 @@
       "title": "Art director",
       "url": "https://en.wikipedia.org/wiki/Art_director",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1380252636"
   },
@@ -94,9 +116,31 @@
       "title": "Aspect ratio (image)",
       "url": "https://en.wikipedia.org/wiki/Aspect_ratio_(image)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389590197"
+  },
+  "Atomicity (database systems)": {
+    "text": "In database systems, atomicity (; from Ancient Greek: ἄτομος, romanized: átomos, lit. 'undividable') is the property of a database transaction consisting of an indivisible and irreducible series of database operations such that either all occur, or none occur. It is one of the ACID transaction properties: Atomicity, Consistency, Isolation, Durability.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Atomicity (database systems)",
+      "url": "https://en.wikipedia.org/wiki/Atomicity_(database_systems)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1373829865"
+  },
+  "Backward compatibility": {
+    "text": "In telecommunications and computing, backward compatibility (or backwards compatibility) is a property of an operating system, software, real-world product, or technology that allows for interoperability with an older legacy system, or with input designed for such a system.\n\nModifying a system in a way that does not allow backward compatibility is sometimes called \"breaking\" backward compatibility. Such breaking usually incurs various types of costs, such as switching cost.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Backward compatibility",
+      "url": "https://en.wikipedia.org/wiki/Backward_compatibility",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1390413576"
   },
   "Benchmark (computing)": {
     "text": "In computing, a benchmark is the act of running a computer program, a set of programs, or other operations, in order to assess the relative performance of an object, normally by running a number of standard tests and trials against it.\n\nThe term benchmark is also commonly utilized for the purposes of elaborately designed benchmarking programs themselves.",
@@ -105,7 +149,7 @@
       "title": "Benchmark (computing)",
       "url": "https://en.wikipedia.org/wiki/Benchmark_(computing)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390010985"
   },
@@ -116,7 +160,7 @@
       "title": "Bleed (printing)",
       "url": "https://en.wikipedia.org/wiki/Bleed_(printing)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1385554792"
   },
@@ -127,7 +171,7 @@
       "title": "Breadcrumb navigation",
       "url": "https://en.wikipedia.org/wiki/Breadcrumb_navigation",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391119010"
   },
@@ -138,7 +182,7 @@
       "title": "Brutalist architecture",
       "url": "https://en.wikipedia.org/wiki/Brutalist_architecture",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390073155"
   },
@@ -149,9 +193,31 @@
       "title": "Business simulation game",
       "url": "https://en.wikipedia.org/wiki/Business_simulation_game",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1317575730"
+  },
+  "CSS grid layout": {
+    "text": "In Cascading Style Sheets, CSS grid layout or CSS grid creates complex responsive web design grid layouts more easily and consistently across browsers.  Historically, there have been other methods for controlling web page layout methods, such as tables, floats, and more recently, CSS Flexible Box Layout (flexbox). CSS grid is currently not an official standard (it is a W3C Candidate Recommendation) although it has been adopted by the recent versions of all current major browsers.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "CSS grid layout",
+      "url": "https://en.wikipedia.org/wiki/CSS_grid_layout",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1384320411"
+  },
+  "Cache invalidation": {
+    "text": "Cache invalidation is a process in a computer system whereby entries in a cache are replaced or removed.\n\nIt can be done explicitly, as part of a cache coherence protocol. In such a case, a processor changes a memory location and then invalidates the cached values of that memory location across the rest of the computer system.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Cache invalidation",
+      "url": "https://en.wikipedia.org/wiki/Cache_invalidation",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1188797099"
   },
   "Call to action (marketing)": {
     "text": "Call to action (CTA) is a marketing term for any text designed to prompt an immediate response or encourage an immediate sale. A CTA most often refers to the use of words or phrases that can be incorporated into sales scripts, advertising messages, or web pages, which compel an audience to act in a specific way.",
@@ -160,7 +226,7 @@
       "title": "Call to action (marketing)",
       "url": "https://en.wikipedia.org/wiki/Call_to_action_(marketing)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1385532383"
   },
@@ -171,7 +237,7 @@
       "title": "Cel shading",
       "url": "https://en.wikipedia.org/wiki/Cel_shading",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389650082"
   },
@@ -182,7 +248,7 @@
       "title": "Code refactoring",
       "url": "https://en.wikipedia.org/wiki/Code_refactoring",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384664554"
   },
@@ -193,9 +259,20 @@
       "title": "Cognitive load",
       "url": "https://en.wikipedia.org/wiki/Cognitive_load",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391447062"
+  },
+  "Color blindness": {
+    "text": "Color blindness or color vision deficiency (CVD) is the decreased ability to see color, differences in color, or distinguish shades of color. The severity of color blindness ranges from mostly unnoticeable to full absence of color perception.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Color blindness",
+      "url": "https://en.wikipedia.org/wiki/Color_blindness",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391466213"
   },
   "Color gradient": {
     "text": "In color science, a color gradient (also known as a color ramp or a color progression) specifies a range of position-dependent colors, usually used to fill a region.\n\nIn assigning colors to a set of values, a gradient is a continuous colormap, a type of color scheme.\n\nIn computer graphics, the term swatch has come to mean a palette of active colors.",
@@ -204,7 +281,7 @@
       "title": "Color gradient",
       "url": "https://en.wikipedia.org/wiki/Color_gradient",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391189181"
   },
@@ -215,7 +292,7 @@
       "title": "Color grading",
       "url": "https://en.wikipedia.org/wiki/Color_grading",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1348792627"
   },
@@ -226,7 +303,7 @@
       "title": "Color temperature",
       "url": "https://en.wikipedia.org/wiki/Color_temperature",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390469218"
   },
@@ -237,7 +314,7 @@
       "title": "Colorfulness",
       "url": "https://en.wikipedia.org/wiki/Colorfulness",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388342465"
   },
@@ -248,9 +325,42 @@
       "title": "Complementary colors",
       "url": "https://en.wikipedia.org/wiki/Complementary_colors",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1386730837"
+  },
+  "Concision": {
+    "text": "In common usage and linguistics, concision (also called conciseness, succinctness, terseness, brevity, or laconicism) is a communication principle of eliminating redundancy, generally achieved by using as few words as possible in a sentence while preserving its meaning. More generally, it is achieved through the omission of parts that impart information that was already given, that is obvious or that is irrelevant. Outside of linguistics, a message may be similarly \"dense\" in other forms of communication.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Concision",
+      "url": "https://en.wikipedia.org/wiki/Concision",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1385764272"
+  },
+  "Context menu": {
+    "text": "A context menu (also called contextual, shortcut, and pop up or pop-up menu) is a menu in a graphical user interface (GUI) that appears upon user interaction, such as a right-click mouse operation. A context menu offers a limited set of choices that are available in the current state, or context, of the operating system or application to which the menu belongs. Usually the available choices are actions related to the selected object. From a technical point of view, such a context menu is a graphical control element.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Context menu",
+      "url": "https://en.wikipedia.org/wiki/Context_menu",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1389430051"
+  },
+  "Continuous integration": {
+    "text": "Continuous integration (CI) is the practice of integrating source code changes frequently and ensuring that the integrated codebase is in a workable state. Typically, developers merge changes to an integration branch, and an automated system builds and tests the software system.\n\nOften, the automated process runs on each commit or runs on a schedule such as once a day. Grady Booch first proposed the term CI in 1991, and although he did not advocate integrating multiple times a day, CI later came to include that aspect.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Continuous integration",
+      "url": "https://en.wikipedia.org/wiki/Continuous_integration",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391445992"
   },
   "Contrast (vision)": {
     "text": "Contrast is the difference in luminance or color that makes an object (or its representation in an image or display) distinguishable from a background. Human vision is more sensitive to relative differences than to absolute luminance, so perceived appearance can remain fairly stable despite large changes in illumination.",
@@ -259,9 +369,20 @@
       "title": "Contrast (vision)",
       "url": "https://en.wikipedia.org/wiki/Contrast_(vision)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1382897747"
+  },
+  "Coupling (computer programming)": {
+    "text": "In software engineering, coupling is the degree of interdependence between software modules, a measure of how closely connected two routines or modules are, and the strength of the relationships between modules. Coupling is not binary but multi-dimensional.\n\nCoupling is usually contrasted with cohesion. Low coupling often correlates with high cohesion, and vice versa. Low coupling is often thought to be a sign of a well-structured computer system and a good design, and when combined with high cohesion, supports the general goals of high readability and maintainability.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Coupling (computer programming)",
+      "url": "https://en.wikipedia.org/wiki/Coupling_(computer_programming)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1367462368"
   },
   "Dark pattern": {
     "text": "A dark pattern (also known as a \"deceptive design pattern\") is a user interface that has been carefully crafted to trick users into doing things, such as buying overpriced insurance with their purchase or signing up for recurring bills. User experience designer Harry Brignull coined the neologism on 28 July 2010 with the registration of darkpatterns.org, a \"pattern library with the specific goal of naming and shaming deceptive user interfaces\". The website has since moved to deceptive.design. In 2023, he released the book Deceptive Patterns.",
@@ -270,9 +391,31 @@
       "title": "Dark pattern",
       "url": "https://en.wikipedia.org/wiki/Dark_pattern",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391436068"
+  },
+  "Deadlock (computer science)": {
+    "text": "In concurrent computing, deadlock is any situation in which no member of some group of entities can proceed because each waits for another member, including itself, to take action, such as sending a message or, more commonly, releasing a lock. Deadlocks are a common problem in multiprocessing systems, parallel computing, and distributed systems, because in these contexts systems often use software or hardware locks to arbitrate shared resources and implement process synchronization.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Deadlock (computer science)",
+      "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1387195913"
+  },
+  "Dependency injection": {
+    "text": "In software engineering, dependency injection is a programming technique in which an object or function receives other objects or functions that it requires, as opposed to creating them internally.\n\nFor example: f(g(x)) is better than f(x){ ... g(x) ... }",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Dependency injection",
+      "url": "https://en.wikipedia.org/wiki/Dependency_injection",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391711875"
   },
   "Design system": {
     "text": "In user interface design, a design system is a comprehensive framework of standards, reusable components, and documentation that guides the consistent development of digital products within an organization. It serves as a single source of truth for designers and developers, ensuring consistency and efficiency across projects. A design system may consist of: pattern and component libraries; Style guides for font, color, spacing, component dimensions, and placement; design languages, coded components, brand languages, and documentation. Design systems aid in digital product design and development of products such as mobile applications or websites.",
@@ -281,7 +424,7 @@
       "title": "Design system",
       "url": "https://en.wikipedia.org/wiki/Design_system",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387971841"
   },
@@ -292,7 +435,7 @@
       "title": "Diegesis",
       "url": "https://en.wikipedia.org/wiki/Diegesis",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1368564375"
   },
@@ -303,7 +446,7 @@
       "title": "Learning curve",
       "url": "https://en.wikipedia.org/wiki/Learning_curve",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1385985204"
   },
@@ -314,7 +457,7 @@
       "title": "Diminishing returns",
       "url": "https://en.wikipedia.org/wiki/Diminishing_returns",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1379158067"
   },
@@ -325,9 +468,20 @@
       "title": "Direct manipulation interface",
       "url": "https://en.wikipedia.org/wiki/Direct_manipulation_interface",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388881123"
+  },
+  "Don't repeat yourself": {
+    "text": "\"Don't repeat yourself\" (DRY) is a principle of software development aimed at reducing repetition of information which is likely to change, replacing it with abstractions that are less likely to change, or using data normalization which avoids redundancy in the first place.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Don't repeat yourself",
+      "url": "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1379490532"
   },
   "Drag and drop": {
     "text": "In computer graphical user interfaces, drag and drop is a pointing device gesture in which the user selects a virtual object by \"grabbing\" it and dragging it to a different location or onto another virtual object. In general, it can be used to invoke many kinds of actions, or create various types of associations between two abstract objects.",
@@ -336,7 +490,7 @@
       "title": "Drag and drop",
       "url": "https://en.wikipedia.org/wiki/Drag_and_drop",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389811072"
   },
@@ -347,7 +501,7 @@
       "title": "Drop shadow",
       "url": "https://en.wikipedia.org/wiki/Drop_shadow",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1371645987"
   },
@@ -358,7 +512,7 @@
       "title": "Drop-down list",
       "url": "https://en.wikipedia.org/wiki/Drop-down_list",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1350866634"
   },
@@ -369,7 +523,7 @@
       "title": "Edge case",
       "url": "https://en.wikipedia.org/wiki/Edge_case",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1374044414"
   },
@@ -380,9 +534,53 @@
       "title": "Emergent gameplay",
       "url": "https://en.wikipedia.org/wiki/Emergent_gameplay",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388919074"
+  },
+  "Environment variable": {
+    "text": "An environment variable is a user-definable value that can affect the way running processes will behave on a computer. Environment variables are part of the environment in which a process runs. For example, a running process can query the value of the TEMP environment variable to discover a suitable location to store temporary files, or the HOME or USERPROFILE variable to find the directory structure owned by the user running the process.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Environment variable",
+      "url": "https://en.wikipedia.org/wiki/Environment_variable",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391664018"
+  },
+  "Exponential backoff": {
+    "text": "Exponential backoff is an algorithm that uses feedback to multiplicatively decrease the rate of some process, in order to gradually find an acceptable rate. These algorithms find usage in a wide range of systems and processes, with wireless networks and computer networks being particularly notable.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Exponential backoff",
+      "url": "https://en.wikipedia.org/wiki/Exponential_backoff",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1390948793"
+  },
+  "Fault tolerance": {
+    "text": "Fault tolerance is the ability of a system to contain the propagation of faults (e.g. failed transistor, shorted connector, intermittent data bus). Faults may manifest as errors (e.g. bad data value, missing message) causing incorrect system state. Failure tolerant systems mask errors and maintain failure-free operation in the presence of one or more faulty components. This capability is essential for high-availability, mission-critical, or even life-critical systems.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Fault tolerance",
+      "url": "https://en.wikipedia.org/wiki/Fault_tolerance",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1384403930"
+  },
+  "Feature toggle": {
+    "text": "A feature toggle in software development provides an alternative to maintaining multiple feature branches in source code. A condition within the code enables or disables a feature during runtime. In agile settings the toggle is used in production, to switch on the feature on demand, for some or all the users. Thus, feature toggles do make it easier to release often. Advanced roll out strategies such as canary roll out and A/B testing are easier to handle.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Feature toggle",
+      "url": "https://en.wikipedia.org/wiki/Feature_toggle",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1384674242"
   },
   "Feedback": {
     "text": "Feedback occurs when outputs of a system are routed back as inputs as part of a chain of cause and effect that forms a circuit or loop. The system can then be said to feed back into itself. The notion of cause-and-effect has to be handled carefully when applied to feedback systems:",
@@ -391,7 +589,7 @@
       "title": "Feedback",
       "url": "https://en.wikipedia.org/wiki/Feedback",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387654775"
   },
@@ -402,7 +600,7 @@
       "title": "Fitts's law",
       "url": "https://en.wikipedia.org/wiki/Fitts%27s_law",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391400039"
   },
@@ -413,9 +611,20 @@
       "title": "Flat design",
       "url": "https://en.wikipedia.org/wiki/Flat_design",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390867353"
+  },
+  "Flexbox": {
+    "text": "CSS Flexible Box Layout, commonly known as Flexbox, is a CSS web layout model. It is in the W3C's candidate recommendation (CR) stage. The flex layout allows responsive elements within a container to be automatically arranged  depending on viewport (device screen) size.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Flexbox",
+      "url": "https://en.wikipedia.org/wiki/Flexbox",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1378909525"
   },
   "Flow (psychology)": {
     "text": "Flow in positive psychology, also known colloquially as being \"in the zone\" or focused, is the mental state in which a person performing some activity is fully immersed in a feeling of energized focus, full involvement, and enjoyment in the process of the activity. In essence, flow is characterized by the complete absorption in what one does, and a resulting transformation in one's sense of time. Flow is the bonding together of action and consciousness; the state of finding a balance between a skill and how challenging that task is. It requires a high level of concentration. Flow is used as a coping skill for stress and anxiety when productively pursuing a form of leisure that matches one's skill set.",
@@ -424,7 +633,7 @@
       "title": "Flow (psychology)",
       "url": "https://en.wikipedia.org/wiki/Flow_(psychology)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390828395"
   },
@@ -435,7 +644,7 @@
       "title": "Follow through and overlapping action",
       "url": "https://en.wikipedia.org/wiki/Follow_through_and_overlapping_action",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1382486035"
   },
@@ -446,7 +655,7 @@
       "title": "Typeface anatomy",
       "url": "https://en.wikipedia.org/wiki/Typeface_anatomy",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387382795"
   },
@@ -457,7 +666,7 @@
       "title": "Game balance",
       "url": "https://en.wikipedia.org/wiki/Game_balance",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384337901"
   },
@@ -468,7 +677,7 @@
       "title": "Game feel",
       "url": "https://en.wikipedia.org/wiki/Game_feel",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390297119"
   },
@@ -479,7 +688,7 @@
       "title": "Compulsion loop",
       "url": "https://en.wikipedia.org/wiki/Compulsion_loop",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1369117114"
   },
@@ -490,7 +699,7 @@
       "title": "Gestalt psychology",
       "url": "https://en.wikipedia.org/wiki/Gestalt_psychology",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388674574"
   },
@@ -501,7 +710,7 @@
       "title": "Grid (graphic design)",
       "url": "https://en.wikipedia.org/wiki/Grid_(graphic_design)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1368422947"
   },
@@ -512,9 +721,9 @@
       "title": "Column (typography)",
       "url": "https://en.wikipedia.org/wiki/Column_(typography)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
-    "revision": "1373246504"
+    "revision": "1391979169"
   },
   "HUD (video games)": {
     "text": "In video games, the HUD (heads-up display) is the method by which information is visually displayed to the player as part of a game's user interface. It takes its name from the head-up displays used in modern aircraft.\n\nThe HUD is frequently used to simultaneously display several pieces of information including the player character's health points, items, and an indication of game progression (such as score or level). A HUD may also include elements to aid a player's navigation in the virtual space, such as a mini-map.",
@@ -523,7 +732,7 @@
       "title": "HUD (video games)",
       "url": "https://en.wikipedia.org/wiki/HUD_(video_games)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388203391"
   },
@@ -534,9 +743,9 @@
       "title": "Hallucination (artificial intelligence)",
       "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
-    "revision": "1391268423"
+    "revision": "1391804960"
   },
   "Happy path": {
     "text": "In the context of software or information modeling, a happy path (sometimes called happy flow) is a default scenario featuring no exceptional or error conditions. For example, the happy path for a function validating credit card numbers would be where none of the validation rules raise an error, thus letting execution continue successfully to the end, generating a positive response.\n\nProcess steps for a happy path are also used in the context of a use case. In contrast to the happy path, process steps for alternate flow and exception flow may also be documented.",
@@ -545,7 +754,7 @@
       "title": "Happy path",
       "url": "https://en.wikipedia.org/wiki/Happy_path",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1353926763"
   },
@@ -556,9 +765,20 @@
       "title": "Haptic technology",
       "url": "https://en.wikipedia.org/wiki/Haptic_technology",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
-    "revision": "1389939570"
+    "revision": "1391941510"
+  },
+  "Hedge (linguistics)": {
+    "text": "In linguistics (particularly sub-fields like applied linguistics and pragmatics), a hedge is a word or phrase used in a sentence to express ambiguity, probability, caution, or indecisiveness about the remainder of the sentence, rather than full accuracy, certainty, confidence, or decisiveness. Hedges can also allow speakers and writers to introduce (or occasionally even eliminate) ambiguity in meaning and typicality as a category member.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Hedge (linguistics)",
+      "url": "https://en.wikipedia.org/wiki/Hedge_(linguistics)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1390698055"
   },
   "Heuristic evaluation": {
     "text": "A heuristic evaluation is a usability inspection method for computer software that helps to identify usability problems in the user interface design. It specifically involves evaluators examining the interface and judging its compliance with recognized usability principles (the \"heuristics\").  These evaluation methods are now widely taught and practiced in the new media sector, where user interfaces are often designed in a short space of time on a budget that may restrict the amount of money available to provide for other types of interface testing.",
@@ -567,7 +787,7 @@
       "title": "Heuristic evaluation",
       "url": "https://en.wikipedia.org/wiki/Heuristic_evaluation",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384016266"
   },
@@ -578,7 +798,7 @@
       "title": "Hick's law",
       "url": "https://en.wikipedia.org/wiki/Hick%27s_law",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388373713"
   },
@@ -589,9 +809,20 @@
       "title": "Hue",
       "url": "https://en.wikipedia.org/wiki/Hue",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1373683936"
+  },
+  "Hydration (web development)": {
+    "text": "In web development, hydration or rehydration is a technique in which client-side JavaScript converts a web page that is static from the perspective of the web browser, delivered either through static rendering or server-side rendering, into a dynamic web page by attaching event handlers to the HTML elements in the DOM. Because the HTML is pre-rendered on a server, this allows for a fast \"first contentful paint\" (when useful data is first displayed to the user), but there is a period of time afterward where the page appears to be fully loaded and interactive, but is not until the client-side JavaScript is executed and event handlers have been attached.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Hydration (web development)",
+      "url": "https://en.wikipedia.org/wiki/Hydration_(web_development)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1383569648"
   },
   "Iconography": {
     "text": "Iconography, as a branch of art history, studies the identification, description and interpretation of the content of images: the subjects depicted, the particular compositions and details used to do so, and other elements that are distinct from artistic style. The word iconography comes from the Greek εἰκών (\"image\") and γράφειν (\"to write\" or to draw).",
@@ -600,7 +831,7 @@
       "title": "Iconography",
       "url": "https://en.wikipedia.org/wiki/Iconography",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389426236"
   },
@@ -611,9 +842,20 @@
       "title": "Idempotence",
       "url": "https://en.wikipedia.org/wiki/Idempotence",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389778475"
+  },
+  "Immutable object": {
+    "text": "In object-oriented (OO) and functional programming, an immutable object (unchangeable object) is an object whose state cannot be modified after it is created. This is in contrast to a mutable object (changeable object), which can be modified after it is created. In some cases, an object is considered immutable even if some internally used attributes change, but the object's state appears unchanging from an external point of view. For example, an object that uses memoization to cache the results of expensive computations could still be considered an immutable object.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Immutable object",
+      "url": "https://en.wikipedia.org/wiki/Immutable_object",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1381736317"
   },
   "Inbetweening": {
     "text": "Inbetweening, also known as tweening, is a process in animation that involves creating intermediate frames, called inbetweens, between two keyframes. The intended result is to create the illusion of movement by smoothly transitioning one image into another.",
@@ -622,7 +864,7 @@
       "title": "Inbetweening",
       "url": "https://en.wikipedia.org/wiki/Inbetweening",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1329062308"
   },
@@ -633,9 +875,20 @@
       "title": "Incremental game",
       "url": "https://en.wikipedia.org/wiki/Incremental_game",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388947176"
+  },
+  "Infinite scrolling": {
+    "text": "Infinite scrolling, also known as endless scrolling, is an approach to web design where new material is continually dynamically added to the bottom of the page as the user scrolls downward, leading to the apparent ability to scroll forever. This is in contrast to pagination, where material is divided into discrete pages.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Infinite scrolling",
+      "url": "https://en.wikipedia.org/wiki/Infinite_scrolling",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1390715016"
   },
   "Information architecture": {
     "text": "Information architecture is the structural design of shared information environments, in particular the organisation of websites and software to support usability and findability.\n\nThe term information architecture was coined by Richard Saul Wurman. Since its inception, information architecture has become an emerging community of practice focused on applying principles of design, architecture and information science in digital spaces.",
@@ -644,9 +897,20 @@
       "title": "Information architecture",
       "url": "https://en.wikipedia.org/wiki/Information_architecture",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391202882"
+  },
+  "Integration testing": {
+    "text": "Integration testing is a form of software testing in which multiple software components, modules, or services are tested together to verify they work as expected when combined. The focus is on testing the interactions and data exchange between integrated parts, rather than testing components in isolation.\n\nIntegration testing describes how tests are run at the integration-level to contrast testing at the unit or system level.\n\nOften, integration testing is conducted to evaluate the compliance of a component with functional requirements.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Integration testing",
+      "url": "https://en.wikipedia.org/wiki/Integration_testing",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1340404151"
   },
   "Intelligent agent": {
     "text": "An intelligent agent is an entity that perceives its environment, takes actions autonomously to achieve goals, and may improve its performance through acquiring knowledge. Intelligent agents can range from simple to highly complex. A basic thermostat or control system is considered an intelligent agent, as is a human being, or any other system that meets the same criteria—such as a firm, a state, or a biome.",
@@ -655,9 +919,20 @@
       "title": "Intelligent agent",
       "url": "https://en.wikipedia.org/wiki/Intelligent_agent",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1391316942"
+  },
+  "Inverted pyramid (journalism)": {
+    "text": "The inverted pyramid is a metaphor used by journalists and other writers to illustrate how information should be prioritised and structured in prose (e.g., a news report). It is a common method for writing news stories and has wide adaptability to other kinds of texts, such as blogs, editorial columns and marketing factsheets. It is a way to communicate the basics about a topic in the initial sentences. The inverted pyramid is taught to mass communication and journalism students, and is systematically used in English-language media.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Inverted pyramid (journalism)",
+      "url": "https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1388407309"
   },
   "Isometric video game graphics": {
     "text": "Isometric video game graphics are visuals employed in video games and digital art that produce a three-dimensional (3D) effect through parallel projection; which angles the viewpoint to reveal facets of the environment that would otherwise not be visible from a top-down perspective or side view. Despite the name, isometric computer graphics are rarely truly isometric; i.e., the x, y, and z axes are not necessarily oriented 120° to each other. Instead, a variety of angles are used, with dimetric projection or a 2:1 pixel ratio being the most common. The terms \"isometric 3D\", \"3/4 perspective\", \"3/4 view\", \"2.5D\", and \"pseudo 3D\" are also sometimes used, although these terms can bear slightly different meanings in other contexts.",
@@ -666,7 +941,7 @@
       "title": "Isometric video game graphics",
       "url": "https://en.wikipedia.org/wiki/Isometric_video_game_graphics",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387036503"
   },
@@ -677,7 +952,7 @@
       "title": "Kerning",
       "url": "https://en.wikipedia.org/wiki/Kerning",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389734359"
   },
@@ -688,7 +963,7 @@
       "title": "Keyboard shortcut",
       "url": "https://en.wikipedia.org/wiki/Keyboard_shortcut",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384867310"
   },
@@ -699,9 +974,20 @@
       "title": "Latency (engineering)",
       "url": "https://en.wikipedia.org/wiki/Latency_(engineering)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388433521"
+  },
+  "Lazy loading": {
+    "text": "Lazy loading (also known as asynchronous loading) is a technique used in computer programming, especially web design and web development, to defer initialization of an object until it is needed. It can contribute to efficiency in the program's operation if properly and appropriately used. This makes it ideal in use cases where network content is accessed and initialization times are to be kept at a minimum, such as in the case of web pages. For example, deferring loading of images on a web page until they are needed for viewing can make the initial display of the web page faster. The opposite of lazy loading is eager loading.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Lazy loading",
+      "url": "https://en.wikipedia.org/wiki/Lazy_loading",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1324650611"
   },
   "Leading": {
     "text": "In typography, leading ( LED-ing) is the space between adjacent lines of type; the exact definition varies.",
@@ -710,7 +996,7 @@
       "title": "Leading",
       "url": "https://en.wikipedia.org/wiki/Leading",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1372447358"
   },
@@ -721,7 +1007,7 @@
       "title": "Learnability",
       "url": "https://en.wikipedia.org/wiki/Learnability",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1374816056"
   },
@@ -732,7 +1018,7 @@
       "title": "Letter spacing",
       "url": "https://en.wikipedia.org/wiki/Letter_spacing",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389734224"
   },
@@ -743,7 +1029,7 @@
       "title": "Level (video games)",
       "url": "https://en.wikipedia.org/wiki/Level_(video_games)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388432829"
   },
@@ -754,7 +1040,7 @@
       "title": "Dark mode",
       "url": "https://en.wikipedia.org/wiki/Dark_mode",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390991152"
   },
@@ -765,7 +1051,7 @@
       "title": "Lightness",
       "url": "https://en.wikipedia.org/wiki/Lightness",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1316060177"
   },
@@ -776,9 +1062,20 @@
       "title": "Line length",
       "url": "https://en.wikipedia.org/wiki/Line_length",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1368172355"
+  },
+  "Lint (software)": {
+    "text": "Lint is a Unix utility that performs static program analysis on C language source code.  The software gives its name to modern computing tools responsible for checking for coding style or formatting errors, known as \"linters\" or \"linting tools\", even though the original Lint program performed static program analysis.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Lint (software)",
+      "url": "https://en.wikipedia.org/wiki/Lint_(software)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1388530587"
   },
   "Low poly": {
     "text": "Low poly is a polygon mesh in 3D computer graphics that has a relatively small number of polygons. Low poly meshes occur in real-time applications (e.g. games) as contrast with high poly meshes in animated movies and special effects of the same era. The term low poly is used in both a technical and a descriptive sense; the number of polygons in a mesh is an important factor to optimize for performance but can give an undesirable appearance to the resulting graphics.",
@@ -787,9 +1084,20 @@
       "title": "Low poly",
       "url": "https://en.wikipedia.org/wiki/Low_poly",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1377195192"
+  },
+  "Media queries": {
+    "text": "Media queries is a feature of CSS 3 allowing content rendering to adapt to different conditions such as screen resolution (e.g. mobile and desktop screen size). It became a W3C recommended standard in June 2012, and is a cornerstone technology of responsive web design (RWD).",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Media queries",
+      "url": "https://en.wikipedia.org/wiki/Media_queries",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1389534587"
   },
   "Mental model": {
     "text": "A mental model is an internal representation of external reality: that is, a way of representing reality within the mind. Such models are hypothesized to play a major role in cognition, reasoning and decision-making. The term for this concept was coined in 1943 by Kenneth Craik, who suggested that the mind constructs \"small-scale models\" of reality that it uses to anticipate events. Mental models can help shape behaviour, including approaches to solving problems and performing tasks.",
@@ -798,7 +1106,7 @@
       "title": "Mental model",
       "url": "https://en.wikipedia.org/wiki/Mental_model",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390747892"
   },
@@ -809,9 +1117,20 @@
       "title": "Metagame",
       "url": "https://en.wikipedia.org/wiki/Metagame",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1376533864"
+  },
+  "Minimal reproducible example": {
+    "text": "In computing, a minimal reproducible example (abbreviated MRE) is a collection of source code and other data files that allow a bug or problem to be demonstrated and reproduced. The important feature of a minimal reproducible example is that it is as small and as simple as possible, such that it is just sufficient to demonstrate the problem, but without any additional complexity or dependencies that will make resolution harder. Furthermore, it would probably expose the problem with as low as possible efforts and runtime to allow testing a new software version as efficiently as possible for the problem.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Minimal reproducible example",
+      "url": "https://en.wikipedia.org/wiki/Minimal_reproducible_example",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1365610028"
   },
   "Minimalism": {
     "text": "Minimalism is an art movement that emphasizes reducing art to its essentials, focusing on the object itself and the viewer's experience, with as little mediation from the artist as possible. It emerged in the post-World War II era in Western art, and is often interpreted as a reaction to abstract expressionism and modernism.",
@@ -820,7 +1139,7 @@
       "title": "Minimalism",
       "url": "https://en.wikipedia.org/wiki/Minimalism",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389296840"
   },
@@ -831,9 +1150,20 @@
       "title": "Minimum viable product",
       "url": "https://en.wikipedia.org/wiki/Minimum_viable_product",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390040373"
+  },
+  "Mock object": {
+    "text": "In computer programming, a mock object is an object that imitates a production object in limited ways.\n\nA programmer might use a mock object as a test double for software testing. A mock object can also be used in generic programming.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Mock object",
+      "url": "https://en.wikipedia.org/wiki/Mock_object",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1378873053"
   },
   "Mockup": {
     "text": "In manufacturing and design, a mockup, or mock-up, is a scale or full-size model  of a design or device, used for teaching, demonstration, design evaluation, promotion, and other purposes. A mockup may be a prototype if it provides at least part of the functionality of a system and enables testing of a design.\n\nMock-ups are used by designers mainly to acquire feedback from users. Mock-ups address the idea captured in a popular engineering one-liner: \"You can fix it now on the drafting board with an eraser or you can fix it later on the construction site with a sledge hammer\".",
@@ -842,7 +1172,7 @@
       "title": "Mockup",
       "url": "https://en.wikipedia.org/wiki/Mockup",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1345715455"
   },
@@ -853,9 +1183,20 @@
       "title": "Modal window",
       "url": "https://en.wikipedia.org/wiki/Modal_window",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1383369615"
+  },
+  "Model Context Protocol": {
+    "text": "The Model Context Protocol (MCP) is an open standard and open-source framework introduced by Anthropic in November 2024 to standardize the way artificial intelligence (AI) systems like large language models (LLMs) integrate and share data with external tools, systems, and data sources. MCP provides a standardized interface for reading files, executing functions, and handling contextual prompts. The protocol was adopted by major AI providers, including OpenAI and Google DeepMind. In December 2025, Anthropic donated MCP to the Agentic AI Foundation, a fund under the Linux Foundation.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Model Context Protocol",
+      "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1387401987"
   },
   "Monochrome": {
     "text": "A monochrome or monochromatic image, object or palette is composed of one color (or values of one color). Images using only shades of grey are called grayscale (typically digital) or black-and-white (typically analog). In physics, monochromatic light refers to electromagnetic radiation that contains a narrow band of wavelengths, which is a distinct concept.",
@@ -864,7 +1205,7 @@
       "title": "Monochrome",
       "url": "https://en.wikipedia.org/wiki/Monochrome",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1383862245"
   },
@@ -875,7 +1216,7 @@
       "title": "Monospaced font",
       "url": "https://en.wikipedia.org/wiki/Monospaced_font",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1377821759"
   },
@@ -886,7 +1227,7 @@
       "title": "Mood board",
       "url": "https://en.wikipedia.org/wiki/Mood_board",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1374324687"
   },
@@ -897,7 +1238,7 @@
       "title": "Motion graphic design",
       "url": "https://en.wikipedia.org/wiki/Motion_graphic_design",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1380839406"
   },
@@ -908,9 +1249,20 @@
       "title": "Neumorphism",
       "url": "https://en.wikipedia.org/wiki/Neumorphism",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384041403"
+  },
+  "Observability (software)": {
+    "text": "In software engineering, more specifically in distributed computing, observability is the ability to collect data about programs' execution, modules' internal states, and the communication among components. To improve observability, software engineers use a wide range of logging and tracing techniques to gather telemetry information, and tools to analyze and use it. Observability is foundational to site reliability engineering, as it is the first step in triaging a service outage.\n\nOne of the goals of observability is to minimize the amount of prior knowledge needed to debug an issue.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Observability (software)",
+      "url": "https://en.wikipedia.org/wiki/Observability_(software)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1386003814"
   },
   "Opportunity cost": {
     "text": "In microeconomic theory, the opportunity cost of a choice is the value of the best alternative forgone where, given limited resources, a choice needs to be made between several mutually exclusive alternatives. Assuming the best choice is made, it is the \"cost\" incurred by not enjoying the benefit that would have been had if the second best available choice had been taken instead. The New Oxford American Dictionary defines it as \"the loss of potential gain from other alternatives when one alternative is chosen\".",
@@ -919,9 +1271,31 @@
       "title": "Opportunity cost",
       "url": "https://en.wikipedia.org/wiki/Opportunity_cost",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1386354286"
+  },
+  "Overchoice": {
+    "text": "Overchoice or choice overload is the paradoxical phenomenon in which choosing between a large variety of options can be detrimental to decision making processes. The term was first introduced by Alvin Toffler in his 1970 book, Future Shock.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Overchoice",
+      "url": "https://en.wikipedia.org/wiki/Overchoice",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1374890260"
+  },
+  "Pagination": {
+    "text": "Pagination, also known as paging, is the process of dividing a document into discrete pages, either electronic pages or printed pages.\n\nIn reference to books produced without a computer, pagination can mean the consecutive page numbering to indicate the proper order of the pages, which was rarely found in documents pre-dating 1500, and only became common practice c. 1550, when it replaced foliation, which numbered only the front sides of folios.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Pagination",
+      "url": "https://en.wikipedia.org/wiki/Pagination",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1384680295"
   },
   "Palette (computing)": {
     "text": "In computer graphics, a palette is the set of available colors from which an image can be made.  In some systems, the palette is fixed by the hardware design, and in others it is dynamic, typically implemented via a color lookup table (CLUT), a correspondence table in which selected colors from a certain color space's color reproduction range are assigned an index, by which they can be referenced. By referencing the colors via an index, which takes less information than needed to describe the actual colors in the color space, this technique aims to reduce data usage, including processing, transfer bandwidth, RAM usage, and storage. Images in which colors are indicated by references to a CLUT are called indexed color images.",
@@ -930,7 +1304,7 @@
       "title": "Palette (computing)",
       "url": "https://en.wikipedia.org/wiki/Palette_(computing)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1386925365"
   },
@@ -941,9 +1315,20 @@
       "title": "Parallax scrolling",
       "url": "https://en.wikipedia.org/wiki/Parallax_scrolling",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384510359"
+  },
+  "Parallelism (grammar)": {
+    "text": "In grammar, parallelism, also known as parallel structure or parallel construction, is a balance within one or more sentences of similar phrases or clauses that have the same grammatical structure. The application of parallelism affects readability and may make texts easier to process or comprehend.\n\nParallelism may be accompanied by other figures of speech such as antithesis, anaphora, asyndeton, climax, epistrophe, and symploce.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Parallelism (grammar)",
+      "url": "https://en.wikipedia.org/wiki/Parallelism_(grammar)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1365981967"
   },
   "Particle system": {
     "text": "A particle system is a technique in game physics, motion graphics, and computer graphics that uses many minute sprites, 3D models, or other graphic objects to simulate certain kinds of \"fuzzy\" phenomena, which are otherwise very hard to reproduce with conventional rendering techniques – usually highly chaotic systems, natural phenomena, or processes caused by chemical reactions.",
@@ -952,9 +1337,20 @@
       "title": "Particle system",
       "url": "https://en.wikipedia.org/wiki/Particle_system",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1371961792"
+  },
+  "Peak–end rule": {
+    "text": "The peak–end rule is a psychological heuristic in which people judge an experience largely based on how they felt at its peak (i.e., its most intense point) and at its end, rather than based on the total sum or average of every moment of the experience. The effect occurs regardless of whether the experience is pleasant or unpleasant. To the heuristic, other information aside from that of the peak and end of the experience is not lost, but it is not used. This includes net pleasantness or unpleasantness and how long the experience lasted. The peak–end rule is thereby a specific form of the more general extension neglect and duration neglect.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Peak–end rule",
+      "url": "https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1374517230"
   },
   "Pixel art": {
     "text": "Pixel art is a form of digital art drawn with graphical software where images are built using pixels as the only building block. It is widely associated with the low-resolution graphics from 8-bit and 16-bit era computers, arcade machines and video game consoles, in addition to other limited systems such as LED displays and graphing calculators, which have a limited number of pixels and colors available. The art form is still employed to this day by pixel artists and game studios, even though the technological limitations have since been surpassed.",
@@ -963,9 +1359,20 @@
       "title": "Pixel art",
       "url": "https://en.wikipedia.org/wiki/Pixel_art",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1385997435"
+  },
+  "Plain language": {
+    "text": "Plain language is writing designed to ensure the reader understands as quickly, easily, and completely as possible. Plain language strives to be easy to read, understand, and use. It avoids verbose, convoluted language and jargon. In many countries, laws mandate that public agencies use plain language to increase access to programs and services. The United Nations Convention on the Rights of Persons with Disabilities includes plain language in its definition of communication.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Plain language",
+      "url": "https://en.wikipedia.org/wiki/Plain_language",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1389626242"
   },
   "Principles of grouping": {
     "text": "The principles of grouping (or Gestalt laws of grouping) are a set of principles in psychology, first proposed by Gestalt psychologists to account for the observation that humans naturally perceive objects as organized patterns and objects, a principle known as Prägnanz. The German term Gestalt in psychological contexts means shape, pattern, configuration. Gestalt psychologists argued that these principles exist because the mind has an innate disposition to perceive patterns in the stimulus based on certain rules. These principles are organized into five categories: proximity, similarity, continuity, closure, and connectedness.",
@@ -974,7 +1381,7 @@
       "title": "Principles of grouping",
       "url": "https://en.wikipedia.org/wiki/Principles_of_grouping",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1377537974"
   },
@@ -985,7 +1392,7 @@
       "title": "Progressive disclosure",
       "url": "https://en.wikipedia.org/wiki/Progressive_disclosure",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1307055245"
   },
@@ -996,9 +1403,20 @@
       "title": "Prompt engineering",
       "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
-    "revision": "1391273337"
+    "revision": "1392016786"
+  },
+  "Prompt injection": {
+    "text": "Prompt injection is a cybersecurity exploit and an attack vector in which innocuous-looking inputs (i.e. prompts) are designed to cause unintended behavior in machine learning models, particularly large language models (LLMs). The attack takes advantage of the model's inability to distinguish between developer-defined prompts and user inputs to bypass safeguards and influence model behaviour. While LLMs are designed to follow trusted instructions, they can be manipulated into carrying out unintended responses through carefully crafted inputs.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Prompt injection",
+      "url": "https://en.wikipedia.org/wiki/Prompt_injection",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1389087499"
   },
   "Proof of concept": {
     "text": "A proof of concept (POC or PoC), also known as proof of principle, is an inchoate realization of a certain idea or method in order to demonstrate its feasibility or viability. A proof of concept is usually small and may or may not be complete, but aims to demonstrate in principle that the concept has practical potential without needing to fully develop it.\n\nA proof of value (PoV) is sometimes used along proof of concept, and differs by focusing more on demonstrating the potential customer use case and value, and is usually less in-depth than a proof of concept.",
@@ -1007,7 +1425,7 @@
       "title": "Proof of concept",
       "url": "https://en.wikipedia.org/wiki/Proof_of_concept",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1383466298"
   },
@@ -1018,9 +1436,31 @@
       "title": "Prototype",
       "url": "https://en.wikipedia.org/wiki/Prototype",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388548667"
+  },
+  "Pure function": {
+    "text": "In computer programming, a pure function is a function that has the following properties:\n\nthe function return values are identical for identical arguments (no variation with local static variables, non-local variables, mutable reference arguments or input streams), and\n\nthe function has no side effects (no mutation of non-local variables, mutable reference arguments or input/output streams).\n\nIn other words, a pure function is referentially transparent.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Pure function",
+      "url": "https://en.wikipedia.org/wiki/Pure_function",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1385842487"
+  },
+  "Race condition": {
+    "text": "A race condition or race hazard is the condition of an electronics, software, or other system where the system's substantive behavior is dependent on the sequence or timing of uncontrollable events, leading to unexpected or inconsistent results. It becomes a bug when one or more of the possible behaviors is undesirable.\n\nThe term race condition was in use by 1954, for example in David A. Huffman's doctoral thesis \"The synthesis of sequential switching circuits\".",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Race condition",
+      "url": "https://en.wikipedia.org/wiki/Race_condition",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391336465"
   },
   "Regression testing": {
     "text": "Regression testing (rarely, non-regression testing) is re-running functional and non-functional tests to ensure that previously developed and tested software still performs as expected after a change. If not, that would be called a regression.",
@@ -1029,7 +1469,7 @@
       "title": "Regression testing",
       "url": "https://en.wikipedia.org/wiki/Regression_testing",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1379868633"
   },
@@ -1040,7 +1480,7 @@
       "title": "Reinforcement (psychology)",
       "url": "https://en.wikipedia.org/wiki/Reinforcement_(psychology)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387616270"
   },
@@ -1051,9 +1491,20 @@
       "title": "Responsive web design",
       "url": "https://en.wikipedia.org/wiki/Responsive_web_design",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1386207455"
+  },
+  "Retrieval-augmented generation": {
+    "text": "Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Retrieval-augmented generation",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391273987"
   },
   "Roguelike": {
     "text": "Roguelike (or rogue-like) is a style of role-playing video game traditionally characterized by a dungeon crawl through procedurally generated levels, turn-based gameplay, grid-based movement, and permanent death of the player character. Most roguelikes are based on a high fantasy narrative, reflecting the influence of tabletop role-playing games such as Dungeons & Dragons.",
@@ -1062,9 +1513,20 @@
       "title": "Roguelike",
       "url": "https://en.wikipedia.org/wiki/Roguelike",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390385735"
+  },
+  "Root-cause analysis": {
+    "text": "In science and reliability engineering, root-cause analysis (RCA) is a method of problem solving used for identifying the root causes of faults or problems. It is widely used in IT operations, manufacturing, telecommunications, industrial process control, accident analysis (e.g., in aviation, rail transport, or nuclear plants), medical diagnosis, the healthcare industry (e.g., for epidemiology). Root-cause analysis is a form of inductive inference (first create a theory, or root, based on empirical evidence, or causes) and deductive inference (test the theory, i.e., the underlying causal mechanisms, with empirical data).",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Root-cause analysis",
+      "url": "https://en.wikipedia.org/wiki/Root-cause_analysis",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1384160474"
   },
   "Rubric": {
     "text": "A rubric is a word or section of text that is traditionally written or printed in red ink for emphasis. The word derives from the Latin rubrica, meaning red ochre or red chalk, and originates in medieval illuminated manuscripts from the 13th century or earlier. In these, red letters were used to highlight initial capitals (particularly of psalms), section headings and names of religious significance, a practice known as rubrication, which was a separate stage in the production of a manuscript.",
@@ -1073,9 +1535,20 @@
       "title": "Rubric",
       "url": "https://en.wikipedia.org/wiki/Rubric",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
-    "revision": "1386007679"
+    "revision": "1391979935"
+  },
+  "SQL injection": {
+    "text": "In computing, SQL injection is a code injection technique used to attack data-driven applications, in which malicious SQL statements are inserted into an entry field for execution (e.g. to dump the database contents to the attacker). SQL injection must exploit a security vulnerability in an application's software, for example, when user input is either incorrectly filtered for string literal escape characters embedded in SQL statements or user input is not strongly typed and unexpectedly executed. SQL injection is mostly known as an attack vector for websites but can be used to attack any type of SQL database.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "SQL injection",
+      "url": "https://en.wikipedia.org/wiki/SQL_injection",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1388685220"
   },
   "Sans-serif": {
     "text": "In typography and lettering, a sans-serif, sans serif (), gothic, or simply sans letterform is one that does not have extending features called \"serifs\" at the end of strokes. Sans-serif typefaces tend to have less stroke width variation than serif typefaces. They are often used to convey simplicity and modernity or minimalism. For the purposes of type classification, sans-serif designs are usually divided into these major groups: § Grotesque, § Neo-grotesque, § Geometric, § Humanist, and § Other or mixed.",
@@ -1084,9 +1557,20 @@
       "title": "Sans-serif",
       "url": "https://en.wikipedia.org/wiki/Sans-serif",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390520576"
+  },
+  "Schema migration": {
+    "text": "In software engineering, a schema migration (also database migration, database change management) refers to the management of version-controlled, incremental and sometimes reversible changes to relational database schemas. A schema migration is performed on a database whenever it is necessary to update or revert that database's schema to some newer or older version.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Schema migration",
+      "url": "https://en.wikipedia.org/wiki/Schema_migration",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1355298093"
   },
   "Scope creep": {
     "text": "In project management, scope creep is continuous or uncontrolled growth in a project's scope, generally experienced after the project begins. This can occur when the scope of a project is not properly defined, documented, or controlled. It is generally considered harmful. These harms include overruns in costs, schedule, or both. Though if scope creep is well managed, it can help projects by creating a better final product. Scope creep cannot be entirely prevented, so mitigating its harms is done by managing it after noticing it.",
@@ -1095,9 +1579,31 @@
       "title": "Scope creep",
       "url": "https://en.wikipedia.org/wiki/Scope_creep",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1381211110"
+  },
+  "Screen reader": {
+    "text": "A screen reader is a form of assistive technology (AT) that renders text and image content as speech or braille output. Screen readers are essential to blind people, and are also useful to people who are visually impaired, illiterate, learning-disabled, or otherwise have a print disability. Screen readers are software applications that attempt to convey what people with normal eyesight see on a display to their users via non-visual means, like text-to-speech, earcons, or a braille device. They do this by applying a wide variety of techniques that include, for example, interacting with dedicated accessibility APIs, using various operating system features (like inter-process communication and querying user interface properties), and employing hooking techniques.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Screen reader",
+      "url": "https://en.wikipedia.org/wiki/Screen_reader",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391317705"
+  },
+  "Separation of concerns": {
+    "text": "In computer science and software engineering, separation of concerns (SoC) is a software design pattern stating a complex problem should be divided into distinct \"concerns\" — aspects or issues — that can be analyzed, addressed or managed individually, even when they belong to the same system. This allows focusing on one issue at a time, reducing cognitive load and complexity.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Separation of concerns",
+      "url": "https://en.wikipedia.org/wiki/Separation_of_concerns",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391222561"
   },
   "Serif": {
     "text": "In typography, a serif () is a small line or stroke regularly attached to the end of a larger stroke in a letter or symbol within a particular font or family of fonts. A typeface or \"font family\" making use of serifs is called a serif typeface (or serifed typeface), like so, and a typeface that does not include them is sans-serif. Some typography sources refer to sans-serif typefaces as \"grotesque\" (in German, grotesk) or \"Gothic\" (although this often refers to blackletter type as well). In  German usage, the term Antiqua is used more broadly for serif types.",
@@ -1106,9 +1612,31 @@
       "title": "Serif",
       "url": "https://en.wikipedia.org/wiki/Serif",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389910801"
+  },
+  "Server-side scripting": {
+    "text": "Server-side scripting is a technique used in web development which involves employing scripts on a web server which produces a response customized for each user's (client's) request to the website. Scripts can be written in any of a number of server-side scripting languages that are available. Server-side scripting is distinguished from client-side scripting where embedded scripts, such as JavaScript, are run client-side in a web browser, but both techniques are often used together. The alternative to either or both types of scripting is for the web server itself to deliver a static web page.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Server-side scripting",
+      "url": "https://en.wikipedia.org/wiki/Server-side_scripting",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391060745"
+  },
+  "Side effect (computer science)": {
+    "text": "In computer science, an operation or expression is said to have a side effect if it has any observable effect other than its primary effect of reading the value of its arguments and returning a value to the invoker of the operation. Example side effects include modifying a non-local variable, a static local variable or a mutable argument passed by reference; performing I/O; or calling other functions with side-effects. In the presence of side effects, a program's behaviour may depend on history; that is, the order of evaluation matters. Understanding and debugging a function with side effects requires knowledge about the context and its possible histories.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Side effect (computer science)",
+      "url": "https://en.wikipedia.org/wiki/Side_effect_(computer_science)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1390170889"
   },
   "Sidebar (computing)": {
     "text": "The sidebar is a graphical control element that displays various forms of information to the right or left side of an application window or operating system desktop. Examples of the sidebar can be seen in the Opera web browser, Apache web OpenOffice, LibreOffice, SoftMaker Presentations and File Explorer; in each case, the app exposes various functionalities via the sidebar.",
@@ -1117,7 +1645,7 @@
       "title": "Sidebar (computing)",
       "url": "https://en.wikipedia.org/wiki/Sidebar_(computing)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1343901963"
   },
@@ -1128,9 +1656,20 @@
       "title": "Silhouette",
       "url": "https://en.wikipedia.org/wiki/Silhouette",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390839010"
+  },
+  "Single source of truth": {
+    "text": "In information science and information technology, single source of truth (SSOT) architecture, or single point of truth (SPOT) architecture, for information systems is the practice of structuring information models and associated data schemas such that every data element is mastered (or edited) in only one place, providing data normalization to a canonical form (for example, in database normalization or content transclusion).\n\nThere are several scenarios with respect to copies and updates:",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Single source of truth",
+      "url": "https://en.wikipedia.org/wiki/Single_source_of_truth",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1376840261"
   },
   "Skeuomorph": {
     "text": "A skeuomorph (also spelled skiamorph, ) is a derivative object that retains ornamental design cues (attributes) from structures that were necessary in the original. Skeuomorphs are typically used to make something new feel familiar, thus easier to understand and use. They employ elements that, while essential to the original object, serve no pragmatic purpose in the new system, except for identification. Examples include pottery embellished with imitation rivets reminiscent of similar pots made of metal, or a software calendar that imitates the appearance of binding on a paper desk calendar.",
@@ -1139,7 +1678,7 @@
       "title": "Skeuomorph",
       "url": "https://en.wikipedia.org/wiki/Skeuomorph",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1383321199"
   },
@@ -1150,7 +1689,7 @@
       "title": "Slider (computing)",
       "url": "https://en.wikipedia.org/wiki/Slider_(computing)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1291922016"
   },
@@ -1161,7 +1700,7 @@
       "title": "Smoke testing (software)",
       "url": "https://en.wikipedia.org/wiki/Smoke_testing_(software)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1379070378"
   },
@@ -1172,9 +1711,20 @@
       "title": "Software regression",
       "url": "https://en.wikipedia.org/wiki/Software_regression",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1381369079"
+  },
+  "Software versioning": {
+    "text": "Software versioning is the process of assigning unique version names or unique version numbers to unique states of computer software. A commonly adopted scheme for version numbers is known as semantic versioning (SemVer), which comprises a three-part version number (Major.Minor.Patch), an optional prerelease tag (e.g. alpha, beta), and an optional build meta tag. A fourth number may also be used to denote the software build, as was the case for Adobe Flash. Some companies also rely on the build date, in a system known as calendar versioning, and letters and other characters, such as Lotus 1-2-3 Release 1a.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Software versioning",
+      "url": "https://en.wikipedia.org/wiki/Software_versioning",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1385946761"
   },
   "Sound design": {
     "text": "Sound design is the art and practice of creating auditory elements of media. It involves specifying, acquiring and creating audio using production techniques and equipment or software. It is employed in a variety of disciplines including filmmaking, television production, video game development, theatre, sound recording and reproduction, live performance, sound art, post-production, radio, new media and musical instrument development. Sound design commonly involves performing (see e.g. Foley) and editing of previously composed or recorded audio, such as sound effects and dialogue for the purposes of the medium, but it can also involve creating sounds from scratch through synthesizers. A sound designer is someone who practices sound design.",
@@ -1183,7 +1733,7 @@
       "title": "Sound design",
       "url": "https://en.wikipedia.org/wiki/Sound_design",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1382486118"
   },
@@ -1194,7 +1744,7 @@
       "title": "Specification (technical standard)",
       "url": "https://en.wikipedia.org/wiki/Specification_(technical_standard)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390199510"
   },
@@ -1205,7 +1755,7 @@
       "title": "Sprite (computer graphics)",
       "url": "https://en.wikipedia.org/wiki/Sprite_(computer_graphics)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1355854187"
   },
@@ -1216,9 +1766,20 @@
       "title": "Squash and stretch",
       "url": "https://en.wikipedia.org/wiki/Squash_and_stretch",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1383288454"
+  },
+  "Stack trace": {
+    "text": "In computing, a stack trace (also called stack backtrace or stack traceback) is a report of the active stack frames at a certain point in time during the execution of a program. When a program is run, memory is often dynamically allocated in two places: the stack and the heap. Memory is continuously allocated on a stack but not on a heap. Stack also refers to a programming construct, thus to differentiate it, this stack is referred to as the program's function call stack.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Stack trace",
+      "url": "https://en.wikipedia.org/wiki/Stack_trace",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1383169543"
   },
   "Style guide": {
     "text": "A style guide is a set of standards for the writing, formatting, and design of documents. A book-length style guide is often called a style manual or a manual of style. A short style guide, typically ranging from several to several dozen pages, is often called a style sheet. The standards documented in a style guide are applicable for either general use, or prescribed use in an individual publication, particular organization, or specific field.",
@@ -1227,7 +1788,7 @@
       "title": "Style guide",
       "url": "https://en.wikipedia.org/wiki/Style_guide",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387266240"
   },
@@ -1238,7 +1799,7 @@
       "title": "Tab (interface)",
       "url": "https://en.wikipedia.org/wiki/Tab_(interface)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387822796"
   },
@@ -1249,7 +1810,7 @@
       "title": "Technical debt",
       "url": "https://en.wikipedia.org/wiki/Technical_debt",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390767947"
   },
@@ -1260,7 +1821,7 @@
       "title": "Thumbnail",
       "url": "https://en.wikipedia.org/wiki/Thumbnail",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1367493115"
   },
@@ -1271,9 +1832,20 @@
       "title": "Tile-based video game",
       "url": "https://en.wikipedia.org/wiki/Tile-based_video_game",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1304626311"
+  },
+  "Timeout (computing)": {
+    "text": "In telecommunications and related engineering (including computer networking and programming), the term timeout or time-out has several meanings, including:\n\nA network parameter related to an enforced event designed to occur at the conclusion of a predetermined elapsed time.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Timeout (computing)",
+      "url": "https://en.wikipedia.org/wiki/Timeout_(computing)",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1388539766"
   },
   "Tooltip": {
     "text": "The tooltip (also known as infotip, hint or hover text) is a common graphical user interface (GUI) mouseover element in which, when hovering over a screen element or component, a text box displays information about that element, such as a description of a button's function, what an abbreviation stands for, or the exact absolute time stamp over a relative time (\"… ago\"). In common practice, the tooltip is displayed continuously as long as the user hovers over the element or the text box provided by the tool. It is sometimes possible for the mouse to hover within the text box provided to activate a nested tooltip, and this can continue to any depth, often with multiple text boxes overlapped.",
@@ -1282,9 +1854,20 @@
       "title": "Tooltip",
       "url": "https://en.wikipedia.org/wiki/Tooltip",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389921019"
+  },
+  "Tree shaking": {
+    "text": "In computing, tree shaking is a dead code elimination technique that is applied when bundling code with its dependencies. It is most commonly applied to dynamic languages, in practice most commonly JavaScript/ECMAScript. Often contrasted with traditional single-library dead code elimination techniques common to minifiers, tree shaking eliminates unused functions from across the bundle by starting at the entry point and only including functions that may be executed. It is succinctly described as \"live code inclusion\".",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Tree shaking",
+      "url": "https://en.wikipedia.org/wiki/Tree_shaking",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1365118818"
   },
   "Typeface": {
     "text": "A typeface is a design of letters, numbers and other symbols, to be used in printing or for electronic display. Most typefaces include variations in size (e.g., 24 point), weight (e.g., light, bold), slope (e.g., italic), width (e.g., condensed), and so on. Each of these variations of the typeface is a font.\n\nThere are thousands of typefaces, with new ones being developed constantly.",
@@ -1293,7 +1876,7 @@
       "title": "Typeface",
       "url": "https://en.wikipedia.org/wiki/Typeface",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1382396174"
   },
@@ -1304,7 +1887,7 @@
       "title": "Typography",
       "url": "https://en.wikipedia.org/wiki/Typography",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384007042"
   },
@@ -1315,9 +1898,20 @@
       "title": "Undo",
       "url": "https://en.wikipedia.org/wiki/Undo",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1387327627"
+  },
+  "Unit testing": {
+    "text": "Unit testing, also known as component or module testing, is a form of software testing by which isolated source code is tested to validate expected behavior.\n\nUnit testing describes tests that are run at the unit-level to contrast testing at the integration or system level.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Unit testing",
+      "url": "https://en.wikipedia.org/wiki/Unit_testing",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391202854"
   },
   "Usability testing": {
     "text": "Usability testing is a technique used in user-centered interaction design to evaluate a product by testing it on users. This can be seen as an irreplaceable usability practice, since it gives direct input on how real users use the system. It is more concerned with the design intuitiveness of the product and tested with users who have no prior exposure to it. Such testing is paramount to the success of an end product as a fully functioning application that creates confusion amongst its users will not last for long. This is in contrast with usability inspection methods where experts use different methods to evaluate a user interface without involving users.",
@@ -1326,7 +1920,7 @@
       "title": "Usability testing",
       "url": "https://en.wikipedia.org/wiki/Usability_testing",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384854565"
   },
@@ -1337,7 +1931,7 @@
       "title": "User onboarding",
       "url": "https://en.wikipedia.org/wiki/User_onboarding",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388662110"
   },
@@ -1348,7 +1942,7 @@
       "title": "Vertical slice",
       "url": "https://en.wikipedia.org/wiki/Vertical_slice",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1381428553"
   },
@@ -1359,7 +1953,7 @@
       "title": "Video game programming",
       "url": "https://en.wikipedia.org/wiki/Video_game_programming",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1384354791"
   },
@@ -1370,7 +1964,7 @@
       "title": "Virtual camera system",
       "url": "https://en.wikipedia.org/wiki/Virtual_camera_system",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1388656957"
   },
@@ -1381,9 +1975,20 @@
       "title": "Visual hierarchy",
       "url": "https://en.wikipedia.org/wiki/Visual_hierarchy",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1390613984"
+  },
+  "WAI-ARIA": {
+    "text": "Web Accessibility Initiative – Accessible Rich Internet Applications (WAI-ARIA) is a technical specification published by the World Wide Web Consortium (W3C) that specifies how to increase the accessibility of web pages, in particular, dynamic content, and user interface components developed with Ajax, HTML, JavaScript, and related technologies.\n\nIn the 15 September 2008 working draft, SVG 1.2 Tiny added support for WAI-ARIA. On 20 March 2014, WAI-ARIA 1.0 became a completed W3C Recommendation. 14 December 2017 saw the release of WAI-ARIA 1.1.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "WAI-ARIA",
+      "url": "https://en.wikipedia.org/wiki/WAI-ARIA",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1379367556"
   },
   "Website wireframe": {
     "text": "A website wireframe, also known as a page schematic or screen blueprint, is a visual guide that represents the skeletal framework of a website.\n\nThe term wireframe is taken from other fields that use a skeletal framework to represent 3-dimensional shape and volume.\n\nWireframes are created for the purpose of arranging elements to best accomplish a particular purpose. The purpose is usually driven by a business objective and a creative idea.",
@@ -1392,7 +1997,7 @@
       "title": "Website wireframe",
       "url": "https://en.wikipedia.org/wiki/Website_wireframe",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1366076778"
   },
@@ -1403,7 +2008,7 @@
       "title": "White space (visual arts)",
       "url": "https://en.wikipedia.org/wiki/White_space_(visual_arts)",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1350733941"
   },
@@ -1414,9 +2019,20 @@
       "title": "Widows and orphans",
       "url": "https://en.wikipedia.org/wiki/Widows_and_orphans",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1389582104"
+  },
+  "Word embedding": {
+    "text": "In natural language processing, a word embedding is a representation of a word. The embedding is used in text analysis. Typically, the representation is a real-valued vector that encodes the meaning of the word in such a way that the words that are closer in the vector space are expected to be similar in meaning. Word embeddings can be obtained using language modeling and feature learning techniques, where words or phrases from the vocabulary are mapped to vectors of real numbers.",
+    "citation": {
+      "source": "Wikipedia",
+      "title": "Word embedding",
+      "url": "https://en.wikipedia.org/wiki/Word_embedding",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    "revision": "1391467987"
   },
   "You aren't gonna need it": {
     "text": "\"You aren't gonna need it\" (YAGNI) is a principle which arose from extreme programming (XP) that states a programmer should not add functionality until deemed necessary. Other forms of the phrase include \"You aren't going to need it\"  and \"You ain't gonna need it\".\n\nRon Jeffries, a co-founder of XP, explained the philosophy: \"Always implement things when you actually need them, never when you just foresee that you [will] need them.\"",
@@ -1425,7 +2041,7 @@
       "title": "You aren't gonna need it",
       "url": "https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1374076145"
   },
@@ -1436,7 +2052,7 @@
       "title": "Z-order",
       "url": "https://en.wikipedia.org/wiki/Z-order",
       "license": "CC BY-SA 4.0",
-      "retrieved": "2026-12-15"
+      "retrieved": "2026-12-17"
     },
     "revision": "1374318774"
   }

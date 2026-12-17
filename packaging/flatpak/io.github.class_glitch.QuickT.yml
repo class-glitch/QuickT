@@ -1,0 +1,87 @@
+id: io.github.class_glitch.QuickT
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: quickt
+finish-args:
+  # QuickT renders through X11/XWayland by default (QUICKT_WAYLAND=1 opts into native Wayland).
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+  # Cited Wikipedia references and image URLs dropped on the Board.
+  - --share=network
+  # Prompt export writes into the user's project folders; import reads documents from them.
+  - --filesystem=home
+modules:
+  - name: poppler-utils
+    # Only pdftotext is needed, for PDF terminology import.
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DENABLE_UTILS=ON
+      - -DENABLE_CPP=OFF
+      - -DENABLE_GLIB=OFF
+      - -DENABLE_GOBJECT_INTROSPECTION=OFF
+      - -DENABLE_QT5=OFF
+      - -DENABLE_QT6=OFF
+      - -DENABLE_BOOST=OFF
+      - -DENABLE_NSS3=OFF
+      - -DENABLE_GPGME=OFF
+      - -DENABLE_LIBCURL=OFF
+      - -DENABLE_LIBOPENJPEG=none
+      - -DENABLE_LIBTIFF=OFF
+      - -DBUILD_MANUAL_TESTS=OFF
+      - -DBUILD_GTK_TESTS=OFF
+      - -DBUILD_QT5_TESTS=OFF
+      - -DBUILD_QT6_TESTS=OFF
+      - -DBUILD_CPP_TESTS=OFF
+    cleanup:
+      - /include
+      - /bin/pdfattach
+      - /bin/pdfdetach
+      - /bin/pdffonts
+      - /bin/pdfimages
+      - /bin/pdfinfo
+      - /bin/pdfseparate
+      - /bin/pdftocairo
+      - /bin/pdftohtml
+      - /bin/pdftoppm
+      - /bin/pdftops
+      - /bin/pdfunite
+      - /lib/pkgconfig
+      - /share/man
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-26.12.0.tar.xz
+        sha256: 1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024
+
+  - name: quickt
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/quickt/cargo
+        CARGO_NET_OFFLINE: 'true'
+        # Keep build-machine paths out of the binary.
+        RUSTFLAGS: --remap-path-prefix=/run/build/quickt=/quickt
+    build-commands:
+      - cargo --offline build --release --locked
+      - install -Dm755 target/release/quickt -t /app/bin/
+      - install -Dm644 assets/model/model.safetensors assets/model/config.json assets/model/tokenizer.json
+        assets/model/MODEL-README.md -t /app/share/quickt/model/
+      - install -Dm644 packaging/quickt.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - sed -e 's|@BIN@|quickt|' -e "s|^Icon=.*|Icon=${FLATPAK_ID}|" packaging/quickt.desktop > quickt.desktop
+      - install -Dm644 quickt.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/
+      - install -Dm644 LICENSE THIRD_PARTY_NOTICES.md assets/fonts/AdwaitaSans-OFL.txt assets/fonts/JetBrainsMono-OFL.txt
+        -t /app/share/licenses/${FLATPAK_ID}/
+    sources:
+      - type: git
+        url: https://github.com/class-glitch/QuickT.git
+        tag: v1.1.0
+        commit: ff04b81bda780fb4ba17de5ebfc34cbf7e3304c3
+      - type: file
+        path: io.github.class_glitch.QuickT.metainfo.xml
+      - cargo-sources.json

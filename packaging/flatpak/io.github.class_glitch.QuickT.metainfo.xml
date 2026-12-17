@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.class_glitch.QuickT</id>
+  <name>QuickT</name>
+  <summary>Find the exact term to tell your AI</summary>
+  <developer id="io.github.class_glitch">
+    <name>class-glitch</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Describe what you mean in plain words and QuickT finds the precise term, with a
+      definition, a ready-to-paste prompt phrase and a cited reference. Search runs offline.
+    </p>
+    <p>The same keyboard-first window also has:</p>
+    <ul>
+      <li>Lookup: semantic search across design, frontend, engineering, writing and AI agent vocabulary</li>
+      <li>Sketch: a fast canvas with shapes, arrows, text and sticky notes</li>
+      <li>Board: a reference library with notes on what to borrow and what to avoid</li>
+      <li>Prompt Architect: structure, critique and export prompts for AI agents</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.class_glitch.QuickT.desktop</launchable>
+  <url type="homepage">https://github.com/class-glitch/QuickT</url>
+  <url type="bugtracker">https://github.com/class-glitch/QuickT/issues</url>
+  <url type="vcs-browser">https://github.com/class-glitch/QuickT</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Lookup finding a term from a plain-language description</caption>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/lookup.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Sketch canvas</caption>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/sketch.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Reference Board</caption>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/board.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Prompt Architect</caption>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/prompt.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f2f2f2</color>
+    <color type="primary" scheme_preference="dark">#111111</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <provides>
+    <binary>quickt</binary>
+  </provides>
+  <releases>
+    <release version="1.1.0" date="2026-12-17">
+      <description>
+        <p>Adwaita Sans and monochrome controls, a larger Board carousel with hover preview and keyboard zoom, typo-tolerant search, offline related terms and a fix for a Unicode search crash.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-16">
+      <description>
+        <p>First public release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,8 +1,19 @@
 # QuickT
 
-**Version 1.1.0** — a summonable, keyboard-first companion for talking to AI agents precisely:
+**Describe it vaguely, get the exact term to tell your AI.**
+
+![Typing vague descriptions into QuickT Lookup and getting Visual hierarchy, Stacking context and Sycophancy](docs/demo-lookup.gif)
+
+Type what you mean in plain words, such as *"the eye doesn't know where to look first"*,
+and QuickT finds the precise term (**visual hierarchy**). You also get a definition, a
+ready-to-paste prompt phrase and a cited reference. It covers 359 terms across design,
+frontend, engineering, writing and AI agents. Search runs fully offline in under a
+millisecond, and QuickT opens with Super+Space.
+
+When the right word isn't enough, the same window lets you sketch the idea, collect
+references and write the prompt:
 **find the right words → sketch the idea → collect references → write and check the prompt → export it.**
-Black, fast, offline-first, free. Built in Rust for Linux (GNOME tested).
+Version 1.1.0. Black, fast, free. Built in Rust for Linux (GNOME tested).
 
 | Mode | Key | What it does |
 |---|---|---|
@@ -66,6 +77,24 @@ and SHA-256 checksum to `target/`. Extract it and launch `bin/quickt`. Keep `sha
 to `bin/` for offline search. This uses the same user data as the installed app unless you
 set `QUICKT_HOME` to a separate directory.
 
+### Packages
+
+* **AUR (Arch):** `packaging/aur/` holds a `quickt-bin` PKGBUILD that installs the
+  release tarball. Install it with `makepkg -si` from that folder.
+* **Flatpak:** `packaging/flatpak/` holds the manifest for
+  `io.github.class_glitch.QuickT`. To build and install it locally:
+
+  ```bash
+  cd packaging/flatpak
+  flatpak run org.flatpak.Builder --user --install --force-clean build io.github.class_glitch.QuickT.yml
+  ```
+
+  The sandbox can't add a GNOME shortcut, so bind
+  `flatpak run io.github.class_glitch.QuickT` to Super+Space in Settings → Keyboard →
+  Custom Shortcuts. Flatpak data lives in `~/.var/app/io.github.class_glitch.QuickT/`,
+  separate from a `./install.sh` install. After changing `Cargo.lock`, regenerate the crate
+  list with `packaging/flatpak/cargo-sources.py Cargo.lock packaging/flatpak/cargo-sources.json`.
+
 ## Where things live
 
 * Data: `~/.local/share/quickt/` — `kb.json` (your terms, reviewed references, review queue),
@@ -84,8 +113,9 @@ set `QUICKT_HOME` to a separate directory.
 
 ## Knowledge base
 
-QuickT opens with 272 entries, including the *Field Notebook*, design and development
-terms, interaction patterns, game vocabulary and prompt templates. Browse the list with
+QuickT opens with 359 entries, including the *Field Notebook*, design, frontend and
+engineering terms, interaction patterns, writing and tone, AI agent vocabulary, game
+vocabulary and prompt templates. Browse the list with
 an empty search. Try `visul hierachy`, `early button press` or `everything feels cramped`.
 Lookup searches names, aliases, definitions, categories and example wording. Related terms
 use the local model when available and shared vocabulary and categories otherwise.

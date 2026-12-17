@@ -1,0 +1,35 @@
+# Maintainer: class-glitch <287906523+class-glitch@users.noreply.github.com>
+pkgname=quickt-bin
+pkgver=1.1.0
+pkgrel=1
+pkgdesc='Summonable offline companion for finding the exact term to tell your AI, sketching and writing prompts'
+arch=('x86_64')
+url='https://github.com/class-glitch/QuickT'
+license=('MIT' 'OFL-1.1')
+# The binary dlopens the X11, xkbcommon, Wayland and GL libraries at runtime.
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libx11' 'libxcursor' 'libxi' 'libxkbcommon'
+         'libxkbcommon-x11' 'wayland' 'curl' 'hicolor-icon-theme')
+optdepends=('poppler: PDF terminology import (pdftotext)'
+            'zenity: file picker for import'
+            'wl-clipboard: clipboard under native Wayland')
+provides=('quickt')
+conflicts=('quickt')
+source=("https://github.com/class-glitch/QuickT/releases/download/v${pkgver}/quickt-${pkgver}-linux-x86_64.tar.gz"
+        "quickt-${pkgver}.desktop::https://raw.githubusercontent.com/class-glitch/QuickT/v${pkgver}/packaging/quickt.desktop"
+        "quickt-${pkgver}.svg::https://raw.githubusercontent.com/class-glitch/QuickT/v${pkgver}/packaging/quickt.svg")
+sha256sums=('21290add929e6e144810fb1b90177930b853bf3653edc911306b74acd3334e90'
+            '86edc5441c4b5366b5b01ac09533b7cd88fd38c3a220d9af9dbd0e70284cc72e'
+            '506456c8c1f0f3a7f04a7e28eb1941ff175a565ebe6c3878c84ef912397c5534')
+
+package() {
+  cd "quickt-${pkgver}-linux-x86_64"
+  install -Dm755 bin/quickt -t "${pkgdir}/usr/bin/"
+  # QuickT looks for its model in ../share/quickt/model relative to the binary.
+  install -Dm644 share/quickt/model/* -t "${pkgdir}/usr/share/quickt/model/"
+  install -Dm644 docs/SHORTCUTS.md docs/NOTEBOOK.md docs/examples/notebook.md CHANGELOG.md \
+    -t "${pkgdir}/usr/share/doc/quickt/"
+  install -Dm644 LICENSE THIRD_PARTY_NOTICES.md licenses/*.txt -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+  sed 's|@BIN@|quickt|' "${srcdir}/quickt-${pkgver}.desktop" > quickt.desktop
+  install -Dm644 quickt.desktop "${pkgdir}/usr/share/applications/quickt.desktop"
+  install -Dm644 "${srcdir}/quickt-${pkgver}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/quickt.svg"
+}
