@@ -26,5 +26,6 @@ Press F1 for shortcuts. The sample Markdown notebook is in docs/examples.
 Drag-and-drop works without Zenity. PDF import requires pdftotext and timeout.
 TXT
 tar -C "$staging" -czf "target/$name.tar.gz" "$name"
-sha256sum "target/$name.tar.gz" > "target/$name.tar.gz.sha256"
+# Bare file name so `sha256sum -c` works beside the downloaded tarball.
+(cd target && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
 cat "target/$name.tar.gz.sha256"
