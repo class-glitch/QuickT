@@ -79,13 +79,16 @@ Run-Script 'notebook' (Join-Path $out 'h-notebook') 'notebook'
 Run-Script 'carousel' (Join-Path $out 'h-carousel') 'carousel'
 Run-Script 'smoke' (Join-Path $out 'h-smoke') 'smoke'
 Run-Script 'import-formats' (Join-Path $out 'h-import-formats') 'import-formats'
-if (Get-Command pdftotext -ErrorAction SilentlyContinue) {
+# Expected layouts are Poppler's; Xpdf's pdftotext (e.g. from Git for Windows) differs.
+$poppler = (Get-Command pdftotext -ErrorAction SilentlyContinue) -and
+    ((cmd /c 'pdftotext -v 2>&1' | Out-String) -match 'Poppler')
+if ($poppler) {
     $h = Join-Path $out 'h-import'
     Run-Script 'import-terms' $h 'import-terms'
     Run-Script 'import-restart' $h 'import-restart'
     Run-Script 'import-pdf-formats' (Join-Path $out 'h-import-pdf') 'import-pdf-formats'
 } else {
-    Say '  PDF import scripts: skipped (pdftotext from Poppler is not installed)'
+    Say '  PDF import scripts: skipped (Poppler pdftotext is not on PATH)'
 }
 Run-Script 'sketch' (Join-Path $out 'h-sketch') 'sketch'
 Run-Script 'shortcuts' (Join-Path $out 'h-shortcuts') 'shortcuts'

@@ -2395,11 +2395,12 @@ mod tests {
         );
         assert!(document.terms.iter().all(|t| !t.name.starts_with("Do not")));
 
-        if std::process::Command::new("pdftotext")
+        // Expected layouts are Poppler's; Xpdf's pdftotext (shipped with Git for Windows) differs.
+        let poppler = std::process::Command::new("pdftotext")
             .arg("-v")
             .output()
-            .is_err()
-        {
+            .is_ok_and(|o| String::from_utf8_lossy(&o.stderr).contains("Poppler"));
+        if !poppler {
             return;
         }
         let pdf = read_file(&root.join("pdf-formats.pdf")).unwrap();
