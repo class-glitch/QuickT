@@ -22,7 +22,7 @@ test -f "$tmp/data/quickt/licenses/THIRD_PARTY_NOTICES.md"
 test -f "$tmp/data/quickt/licenses/MODEL-README.md"
 version=$(env HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" \
   "$tmp/home/.local/bin/quickt" --version)
-[[ "$version" == "quickt 1.1.0" ]]
+[[ "$version" == "quickt 1.2.0" ]]
 echo "keep" > "$tmp/data/quickt/user-data"
 env HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" \
   PATH="$tmp/bin:$PATH" ./uninstall.sh >/dev/null

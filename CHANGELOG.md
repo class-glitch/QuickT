@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-17
 
 * Added 87 bundled terms across frontend, engineering, interface patterns, writing and tone, and AI agents, each with a prompt example. 56 cite Wikipedia.
 * Added a Lookup demo GIF to the README (`scripts/demo-gif.sh` re-records it).

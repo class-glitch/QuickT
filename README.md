@@ -13,7 +13,7 @@ millisecond, and QuickT opens with Super+Space.
 When the right word isn't enough, the same window lets you sketch the idea, collect
 references and write the prompt:
 **find the right words → sketch the idea → collect references → write and check the prompt → export it.**
-Version 1.1.0. Black, fast, free. Built in Rust for Linux (GNOME tested).
+Version 1.2.0. Black, fast, free. Built in Rust for Linux (GNOME tested).
 
 | Mode | Key | What it does |
 |---|---|---|
@@ -35,7 +35,7 @@ Version 1.1.0. Black, fast, free. Built in Rust for Linux (GNOME tested).
   `QUICKT_WAYLAND=1` but is not the tested default. macOS and Windows are not supported.
 * An OpenGL-capable graphics driver (QuickT draws through `glow`/OpenGL).
 * Rust **1.95 or newer** (the bundled `eframe`/`egui` 0.38 dependencies declare MSRV 1.95;
-  edition 2024) and Cargo only if building from source. The 1.1.0 build was compiled and
+  edition 2024) and Cargo only if building from source. The 1.2.0 build was compiled and
   tested with Rust 1.100.0. A C linker and the usual OpenGL/X11 or Wayland development
   libraries may be needed by the Rust toolchain.
 * Optional runtime tools:

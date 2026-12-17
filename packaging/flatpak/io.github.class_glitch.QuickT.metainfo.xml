@@ -28,19 +28,19 @@
   <screenshots>
     <screenshot type="default">
       <caption>Lookup finding a term from a plain-language description</caption>
-      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/lookup.png</image>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.2.0/docs/screenshots/lookup.png</image>
     </screenshot>
     <screenshot>
       <caption>Sketch canvas</caption>
-      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/sketch.png</image>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.2.0/docs/screenshots/sketch.png</image>
     </screenshot>
     <screenshot>
       <caption>Reference Board</caption>
-      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/board.png</image>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.2.0/docs/screenshots/board.png</image>
     </screenshot>
     <screenshot>
       <caption>Prompt Architect</caption>
-      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.1.0/docs/screenshots/prompt.png</image>
+      <image>https://raw.githubusercontent.com/class-glitch/QuickT/v1.2.0/docs/screenshots/prompt.png</image>
     </screenshot>
   </screenshots>
   <branding>
@@ -59,6 +59,11 @@
     <binary>quickt</binary>
   </provides>
   <releases>
+    <release version="1.2.0" date="2026-12-17">
+      <description>
+        <p>87 new terms across frontend, engineering, interface patterns, writing and tone, and AI agents, each with a prompt example.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-17">
       <description>
         <p>Adwaita Sans and monochrome controls, a larger Board carousel with hover preview and keyboard zoom, typo-tolerant search, offline related terms and a fix for a Unicode search crash.</p>
