@@ -81,6 +81,7 @@ modules:
       - type: git
         url: https://github.com/class-glitch/QuickT.git
         tag: v1.2.0
+        commit: 6f0ee2779df2ea712fcd9be84220cab9b7c1184f
       - type: file
         path: io.github.class_glitch.QuickT.metainfo.xml
       - cargo-sources.json
