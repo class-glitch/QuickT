@@ -95,6 +95,26 @@ set `QUICKT_HOME` to a separate directory.
   separate from a `./install.sh` install. After changing `Cargo.lock`, regenerate the crate
   list with `packaging/flatpak/cargo-sources.py Cargo.lock packaging/flatpak/cargo-sources.json`.
 
+### Windows (preview)
+
+Every push runs the `windows` GitHub Actions workflow (`.github/workflows/windows.yml`):
+clippy, the unit tests, a release build, and `packaging/windows/package.ps1`. Download
+the `quickt-windows-x64` artifact from the run. It contains `quickt.exe`, the model, and
+`install.cmd`, `uninstall.cmd` and `run-tests.cmd` (wrappers for the `.ps1` scripts), plus
+`README-Windows.txt`.
+
+* `install.cmd` copies QuickT to `%LOCALAPPDATA%\Programs\QuickT` and adds a Start Menu
+  shortcut with the hotkey **Ctrl+Alt+F12** (Windows doesn't allow Space in shortcut
+  hotkeys). Pressing it again hides QuickT. `uninstall.cmd` removes the app and keeps
+  your data.
+* Data lives in `%LOCALAPPDATA%\QuickT` and settings in `%APPDATA%\QuickT\config.toml`.
+  `QUICKT_HOME` overrides both.
+* `run-tests.cmd` runs the scripted UI tests with a throwaway `QUICKT_HOME` in `%TEMP%`
+  and saves `quickt-test-results.zip` on the Desktop. Scripted tests can't run in CI
+  because GitHub's Windows runners have no OpenGL 3 driver.
+* The build is unsigned, so SmartScreen warns about it. PDF import needs Poppler's
+  `pdftotext` on `PATH`.
+
 ## Where things live
 
 * Data: `~/.local/share/quickt/` — `kb.json` (your terms, reviewed references, review queue),
@@ -313,7 +333,7 @@ tests and runtime import tests are skipped automatically if `pdftotext` is unava
 * The semantic search model is a small bundled static model; search quality is bounded by
   it and falls back to lexical search if the model is missing.
 * The GNOME Super+Space binding is installed through `gsettings`; other desktops need a
-  manual shortcut. Native Wayland and non-Linux platforms are untested.
+  manual shortcut. Native Wayland and macOS are untested; Windows is a preview build.
 * This release was tested on one Linux desktop environment. No software is completely
   bug-free; see [CHANGELOG.md](CHANGELOG.md) for verified fixes and remaining caveats.
 

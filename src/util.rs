@@ -19,18 +19,33 @@ impl Paths {
                 config: base.join("config"),
             };
         }
-        let home = std::env::var("HOME")
-            .map(PathBuf::from)
-            .unwrap_or_else(|_| PathBuf::from("/tmp"));
-        let data_root = std::env::var("XDG_DATA_HOME")
-            .map(PathBuf::from)
-            .unwrap_or_else(|_| home.join(".local/share"));
-        let config_root = std::env::var("XDG_CONFIG_HOME")
-            .map(PathBuf::from)
-            .unwrap_or_else(|_| home.join(".config"));
-        Paths {
-            data: data_root.join("quickt"),
-            config: config_root.join("quickt"),
+        #[cfg(windows)]
+        {
+            let home = home_dir().unwrap_or_else(std::env::temp_dir);
+            let data_root = std::env::var("LOCALAPPDATA")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| home.join("AppData").join("Local"));
+            let config_root = std::env::var("APPDATA")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| home.join("AppData").join("Roaming"));
+            Paths {
+                data: data_root.join("QuickT"),
+                config: config_root.join("QuickT"),
+            }
+        }
+        #[cfg(not(windows))]
+        {
+            let home = home_dir().unwrap_or_else(|| PathBuf::from("/tmp"));
+            let data_root = std::env::var("XDG_DATA_HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| home.join(".local/share"));
+            let config_root = std::env::var("XDG_CONFIG_HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|_| home.join(".config"));
+            Paths {
+                data: data_root.join("quickt"),
+                config: config_root.join("quickt"),
+            }
         }
     }
     pub fn ensure(&self) -> std::io::Result<()> {
@@ -260,6 +275,7 @@ pub fn slug(s: &str) -> String {
     if k.is_empty() { "untitled".into() } else { k }
 }
 
+#[cfg(target_os = "linux")]
 unsafe extern "C" {
     fn malloc_trim(pad: usize) -> i32;
 }
@@ -267,14 +283,50 @@ unsafe extern "C" {
 /// Hand freed heap pages back to the OS after large transient allocations (image decoding).
 pub fn release_memory() {
     // SAFETY: glibc's malloc_trim only releases free memory; always safe to call.
+    #[cfg(target_os = "linux")]
     unsafe {
         malloc_trim(0);
     }
 }
 
+/// The user's home directory: `HOME`, then `USERPROFILE` (Windows).
+pub fn home_dir() -> Option<PathBuf> {
+    pick_home(
+        std::env::var("HOME").ok(),
+        std::env::var("USERPROFILE").ok(),
+    )
+}
+
+fn pick_home(home: Option<String>, profile: Option<String>) -> Option<PathBuf> {
+    home.filter(|h| !h.is_empty())
+        .or(profile.filter(|p| !p.is_empty()))
+        .map(PathBuf::from)
+}
+
+/// A command for a helper tool; on Windows it never opens a console window.
+pub fn command(program: impl AsRef<std::ffi::OsStr>) -> std::process::Command {
+    #[allow(unused_mut)]
+    let mut cmd = std::process::Command::new(program);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    cmd
+}
+
 /// Open a path or URL with the desktop default handler, detached.
 pub fn open_external(target: &str) {
-    let _ = std::process::Command::new("xdg-open")
+    #[cfg(windows)]
+    let mut cmd = {
+        let mut c = command("rundll32");
+        c.arg("url.dll,FileProtocolHandler");
+        c
+    };
+    #[cfg(not(windows))]
+    let mut cmd = std::process::Command::new("xdg-open");
+    let _ = cmd
         .arg(target)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
@@ -285,6 +337,14 @@ pub fn open_external(target: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn home_prefers_home_then_userprofile() {
+        let s = |v: &str| Some(v.to_string());
+        assert_eq!(pick_home(s("/h"), s("C:\\U")), Some(PathBuf::from("/h")));
+        assert_eq!(pick_home(None, s("C:\\U")), Some(PathBuf::from("C:\\U")));
+        assert_eq!(pick_home(s(""), s("C:\\U")), Some(PathBuf::from("C:\\U")));
+        assert_eq!(pick_home(None, None), None);
+    }
     #[test]
     fn dates() {
         assert_eq!(date_string(0), "1970-01-01");

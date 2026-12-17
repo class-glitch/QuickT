@@ -1,3 +1,7 @@
+#![cfg_attr(
+    all(windows, not(debug_assertions), not(test)),
+    windows_subsystem = "windows"
+)]
 mod app;
 mod board;
 mod brief_legacy;
@@ -18,8 +22,7 @@ mod updates;
 mod util;
 
 use std::io::{BufRead, BufReader, Read, Write};
-use std::os::unix::net::{UnixListener, UnixStream};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -32,27 +35,90 @@ USAGE:
   quickt --bench         headless benchmarks (knowledge base, search, export)
   quickt --version
 
-Data:   ~/.local/share/quickt   Config: ~/.config/quickt/config.toml
 ";
 
-fn socket_path() -> PathBuf {
-    let dir = std::env::var("XDG_RUNTIME_DIR")
-        .map(PathBuf::from)
-        .unwrap_or_else(|_| std::env::temp_dir());
-    let tag = std::env::var("QUICKT_HOME")
+#[cfg(not(windows))]
+const DATA_HELP: &str = "Data:   ~/.local/share/quickt   Config: ~/.config/quickt/config.toml\n";
+#[cfg(windows)]
+const DATA_HELP: &str = "Data:   %LOCALAPPDATA%\\QuickT   Config: %APPDATA%\\QuickT\\config.toml\n";
+
+/// Single-instance endpoint: a Unix socket, or on Windows a localhost TCP listener whose
+/// port is published in a file in the data dir. The protocol is the same on both.
+#[cfg(unix)]
+mod ipc {
+    use std::path::{Path, PathBuf};
+    pub type Listener = std::os::unix::net::UnixListener;
+    pub type Stream = std::os::unix::net::UnixStream;
+
+    pub fn endpoint() -> PathBuf {
+        let dir = std::env::var("XDG_RUNTIME_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| std::env::temp_dir());
+        dir.join(format!("quickt{}.sock", super::endpoint_tag()))
+    }
+    pub fn connect(ep: &Path) -> std::io::Result<Stream> {
+        Stream::connect(ep)
+    }
+    pub fn bind(ep: &Path) -> std::io::Result<Listener> {
+        let _ = std::fs::remove_file(ep);
+        Listener::bind(ep).or_else(|e| {
+            eprintln!("quickt: cannot create {}: {e}", ep.display());
+            // Still usable without single-instance support.
+            Listener::bind(std::env::temp_dir().join(format!("quickt-{}.sock", std::process::id())))
+        })
+    }
+}
+
+#[cfg(windows)]
+mod ipc {
+    use std::net::{Ipv4Addr, SocketAddr};
+    use std::path::{Path, PathBuf};
+    use std::time::Duration;
+    pub type Listener = std::net::TcpListener;
+    pub type Stream = std::net::TcpStream;
+
+    pub fn endpoint() -> PathBuf {
+        crate::util::Paths::resolve()
+            .data
+            .join(format!("quickt{}.port", super::endpoint_tag()))
+    }
+    pub fn connect(ep: &Path) -> std::io::Result<Stream> {
+        let port: u16 = std::fs::read_to_string(ep)?
+            .trim()
+            .parse()
+            .map_err(std::io::Error::other)?;
+        let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, port));
+        Stream::connect_timeout(&addr, Duration::from_millis(500))
+    }
+    pub fn bind(ep: &Path) -> std::io::Result<Listener> {
+        let listener = Listener::bind((Ipv4Addr::LOCALHOST, 0))?;
+        let port = listener.local_addr()?.port();
+        let published = ep
+            .parent()
+            .map_or(Ok(()), std::fs::create_dir_all)
+            .and_then(|_| std::fs::write(ep, port.to_string()));
+        if let Err(e) = published {
+            // Still usable without single-instance support.
+            eprintln!("quickt: cannot write {}: {e}", ep.display());
+        }
+        Ok(listener)
+    }
+}
+
+fn endpoint_tag() -> String {
+    std::env::var("QUICKT_HOME")
         .map(|h| {
             format!(
                 "-{:x}",
                 h.len() * 31 + h.bytes().map(|b| b as usize).sum::<usize>()
             )
         })
-        .unwrap_or_default();
-    dir.join(format!("quickt{tag}.sock"))
+        .unwrap_or_default()
 }
 
 enum Summon {
     /// We are the only instance: keep the listener.
-    Primary(UnixListener),
+    Primary(ipc::Listener),
     /// The running, focused instance was dismissed: exit.
     Dismissed,
 }
@@ -61,9 +127,12 @@ enum Summon {
 /// focused that's a toggle-off; otherwise this launch takes over (a fresh window is the only
 /// reliable way to get focus on GNOME/Wayland).
 fn summon() -> Summon {
-    let path = socket_path();
-    if let Ok(mut s) = UnixStream::connect(&path) {
-        let _ = s.set_read_timeout(Some(Duration::from_secs(4)));
+    summon_at(&ipc::endpoint(), Duration::from_secs(4))
+}
+
+fn summon_at(ep: &Path, wait: Duration) -> Summon {
+    if let Ok(mut s) = ipc::connect(ep) {
+        let _ = s.set_read_timeout(Some(wait));
         let _ = s.write_all(b"summon\n");
         let mut reader = BufReader::new(s);
         let mut reply = String::new();
@@ -79,24 +148,11 @@ fn summon() -> Summon {
         }
         std::thread::sleep(Duration::from_millis(30));
     }
-    let _ = std::fs::remove_file(&path);
-    match UnixListener::bind(&path) {
-        Ok(l) => Summon::Primary(l),
-        Err(e) => {
-            eprintln!("quickt: cannot create {}: {e}", path.display());
-            // Still usable without single-instance support.
-            Summon::Primary(
-                UnixListener::bind(
-                    std::env::temp_dir().join(format!("quickt-{}.sock", std::process::id())),
-                )
-                .expect("socket"),
-            )
-        }
-    }
+    Summon::Primary(ipc::bind(ep).expect("single-instance listener"))
 }
 
 fn serve_ipc(
-    listener: UnixListener,
+    listener: ipc::Listener,
     tx: std::sync::mpsc::Sender<app::AppCmd>,
     focused: Arc<AtomicBool>,
     ctx_slot: Arc<std::sync::Mutex<Option<eframe::egui::Context>>>,
@@ -226,13 +282,14 @@ fn main() {
             .cloned()
     };
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        print!("{HELP}");
+        print!("{HELP}{DATA_HELP}");
         return;
     }
     if args.iter().any(|a| a == "--version") {
         println!("quickt {}", env!("CARGO_PKG_VERSION"));
         return;
     }
+    #[cfg(target_os = "linux")]
     if let (Some(i), true) = (
         args.iter().position(|a| a == "--clip-serve"),
         args.len() >= 4,
@@ -288,7 +345,6 @@ fn main() {
     let ctx_slot = Arc::new(std::sync::Mutex::new(None));
     serve_ipc(listener, tx, focused.clone(), ctx_slot.clone());
 
-    let use_x11 = std::env::var("DISPLAY").is_ok() && std::env::var("QUICKT_WAYLAND").is_err();
     let mut options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_title("QuickT")
@@ -308,7 +364,8 @@ fn main() {
         // do not need vsync.
         options.glow_options.vsync = false;
     }
-    if use_x11 {
+    #[cfg(target_os = "linux")]
+    if std::env::var("DISPLAY").is_ok() && std::env::var("QUICKT_WAYLAND").is_err() {
         // X11 via XWayland: reliable file drag-and-drop, centring and focus on GNOME.
         options.event_loop_builder = Some(Box::new(|b| {
             use winit::platform::x11::EventLoopBuilderExtX11;
@@ -326,7 +383,7 @@ fn main() {
             Ok(Box::new(ExitTracker { app, ec }))
         }),
     );
-    let _ = std::fs::remove_file(socket_path());
+    let _ = std::fs::remove_file(ipc::endpoint());
     if let Err(e) = res {
         eprintln!("quickt: {e}");
         std::process::exit(1);
@@ -381,5 +438,46 @@ fn build_seed_refs(out: &str) {
             eprintln!("fetch failed: {e}");
             std::process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn round_trip(focused: bool) -> (bool, bool) {
+        let dir = std::env::temp_dir().join(format!("quickt-ipc-{}-{focused}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let ep = dir.join(if cfg!(windows) { "q.port" } else { "q.sock" });
+        let listener = ipc::bind(&ep).unwrap();
+        let (tx, rx) = std::sync::mpsc::channel();
+        serve_ipc(
+            listener,
+            tx,
+            Arc::new(AtomicBool::new(focused)),
+            Arc::new(std::sync::Mutex::new(None)),
+        );
+        // The old instance never exits here, so the short wait ends the hand-off.
+        let dismissed = matches!(
+            summon_at(&ep, Duration::from_millis(300)),
+            Summon::Dismissed
+        );
+        let closed = matches!(
+            rx.recv_timeout(Duration::from_secs(2)),
+            Ok(app::AppCmd::Close)
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+        (dismissed, closed)
+    }
+
+    #[test]
+    fn summon_dismisses_focused_instance() {
+        assert_eq!(round_trip(true), (true, true));
+    }
+
+    #[test]
+    fn summon_takes_over_unfocused_instance() {
+        assert_eq!(round_trip(false), (false, true));
     }
 }

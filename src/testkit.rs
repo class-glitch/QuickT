@@ -430,7 +430,7 @@ impl Runner {
             "expect-file" => {
                 // expect-file PROBE_KEY_OR_PATH [suffix]
                 let (a, b) = rest.split_once(' ').unwrap_or((rest, ""));
-                let base = if a.starts_with('/') {
+                let base = if std::path::Path::new(a).is_absolute() {
                     a.to_string()
                 } else {
                     app.probe(a)

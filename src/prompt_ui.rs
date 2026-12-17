@@ -458,8 +458,11 @@ impl Prompt {
                     if !default_dir.is_empty() {
                         default_dir.to_string()
                     } else {
-                        std::env::var("HOME")
-                            .map(|h| format!("{h}/Projects/"))
+                        crate::util::home_dir()
+                            .map(|h| {
+                                let sep = std::path::MAIN_SEPARATOR;
+                                format!("{}{sep}Projects{sep}", h.display())
+                            })
                             .unwrap_or_default()
                     }
                 });
@@ -2339,7 +2342,7 @@ impl Prompt {
             let hint = if valid {
                 format!(
                     "→ {}/quickt-prompts/…",
-                    self.export_path.trim().trim_end_matches('/')
+                    self.export_path.trim().trim_end_matches(is_sep)
                 )
             } else {
                 "Folder does not exist".to_string()
@@ -2862,13 +2865,21 @@ impl Prompt {
 }
 
 /// Complete the last path component against existing directories (shell-like Tab).
+/// Path separators accepted in typed paths: `/`, plus `\\` on Windows.
+fn is_sep(c: char) -> bool {
+    c == '/' || (cfg!(windows) && c == '\\')
+}
+
 pub fn complete_dir(input: &str) -> Option<String> {
-    let expanded = if let Some(rest) = input.strip_prefix("~/") {
-        format!("{}/{}", std::env::var("HOME").ok()?, rest)
+    let home_rest = input
+        .strip_prefix('~')
+        .filter(|rest| rest.starts_with(is_sep));
+    let expanded = if let Some(rest) = home_rest {
+        format!("{}{rest}", crate::util::home_dir()?.display())
     } else {
         input.to_string()
     };
-    let i = expanded.rfind('/')?;
+    let i = expanded.rfind(is_sep)?;
     let (parent, prefix) = (&expanded[..=i], &expanded[i + 1..]);
     let mut names: Vec<String> = std::fs::read_dir(parent)
         .ok()?
@@ -2880,7 +2891,7 @@ pub fn complete_dir(input: &str) -> Option<String> {
     names.sort();
     match names.len() {
         0 => None,
-        1 => Some(format!("{parent}{}/", names[0])),
+        1 => Some(format!("{parent}{}{}", names[0], &expanded[i..=i])),
         _ => {
             let mut common = names[0].clone();
             for n in &names[1..] {
@@ -2967,6 +2978,19 @@ mod tests {
             format!("{b}/alpha-")
         );
         assert!(complete_dir(&format!("{b}/zz")).is_none());
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn dir_completion_backslashes() {
+        let base = std::env::temp_dir().join(format!("quickt-compw-{}", std::process::id()));
+        std::fs::create_dir_all(base.join("beta")).unwrap();
+        let b = base.to_string_lossy();
+        assert_eq!(
+            complete_dir(&format!("{b}\\be")).unwrap(),
+            format!("{b}\\beta\\")
+        );
         let _ = std::fs::remove_dir_all(&base);
     }
 }

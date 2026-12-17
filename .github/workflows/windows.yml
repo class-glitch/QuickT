@@ -1,0 +1,64 @@
+name: windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal -c clippy,rustfmt
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check PowerShell scripts parse
+        shell: powershell
+        run: |
+          $bad = 0
+          foreach ($f in Get-ChildItem packaging\windows\*.ps1) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors) | Out-Null
+            foreach ($e in $errors) { Write-Host "$($f.Name):$($e.Extent.StartLineNumber): $($e.Message)"; $bad++ }
+          }
+          if ($bad) { exit 1 }
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Unit tests
+        run: cargo test --release --locked
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Package
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\package.ps1
+
+      - name: Smoke-check the packaged exe
+        shell: powershell
+        run: |
+          $out = & target\quickt-windows-x64\quickt.exe --version 2>&1 | Out-String
+          Write-Host $out
+          if ($out -notmatch '^quickt ') { exit 1 }
+          if (-not (Test-Path target\quickt-windows-x64\model\model.safetensors)) { exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quickt-windows-x64
+          path: target/quickt-windows-x64/
+          if-no-files-found: error

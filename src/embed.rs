@@ -11,6 +11,7 @@ pub fn model_dir_candidates(data_dir: &std::path::Path) -> Vec<PathBuf> {
     if let Ok(exe) = std::env::current_exe()
         && let Some(dir) = exe.parent()
     {
+        v.push(dir.join("model"));
         v.push(dir.join("../share/quickt/model"));
         v.push(dir.join("../../assets/model"));
     }

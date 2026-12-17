@@ -35,3 +35,14 @@ Prompt Architect) for writing precise prompts to AI agents.
   labelled **Needs review**; PDF support uses Poppler `pdftotext` plus `timeout`.
 - Scripted runs disable vsync in `src/main.rs`; keep that so a background window cannot
   throttle frame delivery and turn synthetic clicks into long presses.
+- Windows: single-instance IPC is a localhost TCP listener whose port goes in
+  `quickt.port` in the data dir (`ipc` module in `src/main.rs`). Clipboard copies call
+  `arboard` directly (no `--clip-serve` helper), the file picker uses PowerShell, and the
+  PDF timeout is a `try_wait` loop. Spawn helper tools through `util::command()` so no
+  console window flashes. Packaging and test scripts live in `packaging/windows/`, and
+  CI is `.github/workflows/windows.yml`. Scripted UI tests run only on a real PC
+  (`run-tests.ps1`), because CI runners lack OpenGL 3.
+- Local Windows-target clippy needs `rustup target add x86_64-pc-windows-msvc`.
+  `esaxx-rs` wants MSVC `cl.exe`/`lib.exe`, so point `CXX_`/`CC_`/`AR_x86_64_pc_windows_msvc`
+  at a stub that only creates its `-Fo`/`-out:` file (check only, no linking), and use a
+  separate `CARGO_TARGET_DIR`.

@@ -1558,7 +1558,7 @@ fn download(url: &str, refs: &Path, id: u64) -> Result<Imported, String> {
         return Err("only http(s) links can be imported".into());
     }
     let tmp = refs.join(format!(".download-{id}-{}", util::now_secs()));
-    let out = std::process::Command::new("curl")
+    let out = util::command("curl")
         .args([
             "-sSL",
             "--fail",

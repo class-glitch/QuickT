@@ -3,7 +3,9 @@ use crate::util::{norm_key, slug};
 use std::collections::{HashMap, HashSet};
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+#[cfg(not(windows))]
+use std::process::Command;
+use std::process::Stdio;
 
 const MAX_INPUT: u64 = 20 * 1024 * 1024;
 const MAX_TEXT: u64 = 1024 * 1024;
@@ -195,6 +197,40 @@ impl Document {
     }
 }
 
+#[cfg(windows)]
+pub fn pick_file() -> Result<Option<PathBuf>, String> {
+    // A top-most owner keeps the dialog in front of QuickT.
+    const SCRIPT: &str = "Add-Type -AssemblyName System.Windows.Forms;\
+        [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;\
+        $owner = New-Object System.Windows.Forms.Form -Property @{TopMost = $true};\
+        $d = New-Object System.Windows.Forms.OpenFileDialog;\
+        $d.Title = 'Import terminology';\
+        $d.Filter = 'Documents (*.md;*.markdown;*.pdf)|*.md;*.markdown;*.pdf';\
+        if ($d.ShowDialog($owner) -eq 'OK') { [Console]::Out.Write($d.FileName) }";
+    let out = crate::util::command("powershell")
+        .args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-STA",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            SCRIPT,
+        ])
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|_| "File selection needs PowerShell. You can still drop a file into Lookup.")?;
+    if !out.status.success() {
+        return Err("Couldn't open the file picker. Drop a file into Lookup instead.".into());
+    }
+    let picked = String::from_utf8_lossy(&out.stdout)
+        .trim_start_matches('\u{feff}')
+        .trim()
+        .to_string();
+    Ok((!picked.is_empty()).then(|| PathBuf::from(picked)))
+}
+
+#[cfg(not(windows))]
 pub fn pick_file() -> Result<Option<PathBuf>, String> {
     let out = Command::new("zenity")
         .args([
@@ -244,18 +280,43 @@ pub fn read_file(path: &Path) -> Result<Document, String> {
     }
     let mut bytes = Vec::new();
     if pdf {
+        bytes = pdf_text(&path)?;
+    } else {
+        std::fs::File::open(&path)
+            .and_then(|file| file.take(MAX_TEXT + 1).read_to_end(&mut bytes))
+            .map_err(|e| format!("Can't read Markdown: {e}"))?;
+    }
+    if bytes.len() as u64 > MAX_TEXT || bytes.contains(&0) {
+        return Err("Import requires text under 1 MiB.".into());
+    }
+    let text = std::str::from_utf8(&bytes).map_err(|_| "Import requires UTF-8 text.")?;
+    if pdf && text.trim().is_empty() {
+        return Err("This PDF has no text layer. Scanned PDFs need OCR before import.".into());
+    }
+    let mut doc = parse(text.trim_start_matches('\u{feff}'), pdf);
+    doc.name = name;
+    doc.finish();
+    if doc.terms.len() > MAX_TERMS {
+        return Err("This document has more than 250 terms. Split it into smaller files.".into());
+    }
+    Ok(doc)
+}
+
+const PDF_ARGS: [&str; 4] = ["-layout", "-enc", "UTF-8", "-q"];
+
+fn pdf_failed() -> String {
+    "Couldn't read the PDF. It may be damaged or password-protected.".into()
+}
+
+/// Text layer of a PDF via Poppler `pdftotext`, capped at `MAX_TEXT + 1` bytes and 10 s.
+#[cfg(not(windows))]
+fn pdf_text(path: &Path) -> Result<Vec<u8>, String> {
+    let mut bytes = Vec::new();
+    {
         let mut child = Command::new("timeout")
-            .args([
-                "-k",
-                "1s",
-                "10s",
-                "pdftotext",
-                "-layout",
-                "-enc",
-                "UTF-8",
-                "-q",
-            ])
-            .arg(&path)
+            .args(["-k", "1s", "10s", "pdftotext"])
+            .args(PDF_ARGS)
+            .arg(path)
             .arg("-")
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
@@ -277,31 +338,65 @@ pub fn read_file(path: &Path) -> Result<Document, String> {
             Some(0) => {}
             Some(127) => return Err("PDF import needs pdftotext (Poppler).".into()),
             Some(124 | 137) => return Err("PDF extraction timed out.".into()),
-            _ => {
-                return Err(
-                    "Couldn't read the PDF. It may be damaged or password-protected.".into(),
-                );
-            }
+            _ => return Err(pdf_failed()),
         }
-    } else {
-        std::fs::File::open(&path)
-            .and_then(|file| file.take(MAX_TEXT + 1).read_to_end(&mut bytes))
-            .map_err(|e| format!("Can't read Markdown: {e}"))?;
     }
-    if bytes.len() as u64 > MAX_TEXT || bytes.contains(&0) {
-        return Err("Import requires text under 1 MiB.".into());
+    Ok(bytes)
+}
+
+#[cfg(windows)]
+fn pdf_text(path: &Path) -> Result<Vec<u8>, String> {
+    use std::time::{Duration, Instant};
+    // canonicalize() yields `\\?\C:\...`; Poppler expects a plain drive path.
+    let plain = path.to_string_lossy();
+    let plain = match plain.strip_prefix(r"\\?\") {
+        Some(rest) if !rest.starts_with("UNC\\") => rest,
+        _ => &plain,
+    };
+    let mut child = crate::util::command("pdftotext")
+        .args(PDF_ARGS)
+        .arg(plain)
+        .arg("-")
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|e| match e.kind() {
+            std::io::ErrorKind::NotFound => "PDF import needs pdftotext (Poppler).".to_string(),
+            _ => format!("Can't start PDF extraction: {e}"),
+        })?;
+    let stdout = child.stdout.take().unwrap();
+    // Read on a thread so the timeout below still fires if pdftotext hangs. Dropping the
+    // pipe after the cap makes an oversized extraction stop instead of blocking.
+    let reader = std::thread::spawn(move || {
+        let mut bytes = Vec::new();
+        let result = stdout.take(MAX_TEXT + 1).read_to_end(&mut bytes);
+        (bytes, result)
+    });
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(20)),
+            Ok(None) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err("PDF extraction timed out.".into());
+            }
+            Err(e) => return Err(format!("Can't read PDF: {e}")),
+        }
+    };
+    let (bytes, result) = reader
+        .join()
+        .map_err(|_| "Can't read PDF: reader failed".to_string())?;
+    result.map_err(|e| format!("Can't read PDF: {e}"))?;
+    if bytes.len() as u64 > MAX_TEXT {
+        return Err("Extracted PDF text exceeds 1 MiB.".into());
     }
-    let text = std::str::from_utf8(&bytes).map_err(|_| "Import requires UTF-8 text.")?;
-    if pdf && text.trim().is_empty() {
-        return Err("This PDF has no text layer. Scanned PDFs need OCR before import.".into());
+    if !status.success() {
+        return Err(pdf_failed());
     }
-    let mut doc = parse(text.trim_start_matches('\u{feff}'), pdf);
-    doc.name = name;
-    doc.finish();
-    if doc.terms.len() > MAX_TERMS {
-        return Err("This document has more than 250 terms. Split it into smaller files.".into());
-    }
-    Ok(doc)
+    Ok(bytes)
 }
 
 // ---------------------------------------------------------------- shared text helpers
@@ -2300,7 +2395,11 @@ mod tests {
         );
         assert!(document.terms.iter().all(|t| !t.name.starts_with("Do not")));
 
-        if Command::new("pdftotext").arg("-v").output().is_err() {
+        if std::process::Command::new("pdftotext")
+            .arg("-v")
+            .output()
+            .is_err()
+        {
             return;
         }
         let pdf = read_file(&root.join("pdf-formats.pdf")).unwrap();

@@ -3,7 +3,6 @@
 //! goes into the review queue unless the user enabled auto-accept.
 use crate::kb::{Citation, Extract};
 use crate::util;
-use std::process::Command;
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{
     Arc,
@@ -184,7 +183,7 @@ enum Fetch {
 }
 
 fn fetch(url: &str) -> Fetch {
-    let out = Command::new("curl")
+    let out = crate::util::command("curl")
         .args([
             "-sS",
             "--max-time",
